@@ -31,12 +31,32 @@ input,select{width:100%;margin:7px 0;padding:13px;border:0;border-radius:11px;ba
 .bar i{display:block;height:10px;border-radius:6px;background:#2f80ed;min-width:3px}
 .mnav{display:flex;align-items:center;justify-content:space-between}
 .mnav button{width:44px}
-.cols{display:grid;grid-template-columns:repeat(6,1fr);align-items:end;gap:6px;min-height:142px;margin-top:12px;padding-top:18px}
-.cols div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;font-size:11px;color:#9db0c7;min-width:0}
-.cols .col-val{font-size:10px;font-weight:700;color:#e2e8f0;line-height:1.15;margin-bottom:4px;word-break:break-word;font-variant-numeric:tabular-nums}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);align-items:end;gap:12px;min-height:148px;margin-top:12px;padding-top:18px}
+.cols div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;font-size:12px;color:#9db0c7;min-width:0}
+.cols .col-val{font-size:12px;font-weight:700;color:#e2e8f0;line-height:1.2;margin-bottom:5px;word-break:break-word;font-variant-numeric:tabular-nums}
 .cols .cur .col-val{color:#6fb0ff}
-.cols i{display:block;width:100%;max-width:34px;background:#2f80ed;border-radius:6px 6px 0 0;margin-bottom:5px}
+.cols i{display:block;width:100%;max-width:48px;background:#2f80ed;border-radius:8px 8px 0 0;margin-bottom:6px}
 .cols .cur i{background:#6fb0ff}
+
+.detail-3m{margin-top:14px}
+.top-cat-banner{background:#162f4e;border:1px solid #6fb0ff40;border-radius:14px;padding:11px 13px;margin-bottom:12px;font-size:13px}
+.top-cat-banner b{color:#6fb0ff}
+.m-cmp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.m-cmp-box{background:#162f4e;border-radius:12px;padding:9px;text-align:center;font-size:12px}
+.m-cmp-box .lbl{color:#9db0c7;font-size:11px}
+.m-cmp-box .val{font-weight:700;color:#fff;margin-top:2px;font-size:13px;font-variant-numeric:tabular-nums}
+.delta-up{color:#ff7b7b;font-weight:700}
+.delta-dn{color:#6ee79a;font-weight:700}
+.delta-flat{color:#9db0c7;font-weight:700}
+.cat-3m-list{display:flex;flex-direction:column;gap:8px}
+.cat-3m-card{background:#162f4e;border:1px solid #ffffff10;border-radius:14px;padding:10px 12px;font-size:13px}
+.cat-3m-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.cat-3m-name{font-weight:700;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cat-3m-sum{font-weight:700;color:#6fb0ff;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cat-3m-months{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:11px;color:#cbd5e1}
+.cat-3m-mcell{background:#0f223a;border-radius:9px;padding:6px 7px;text-align:center;font-variant-numeric:tabular-nums}
+.cat-3m-mcell .m-amt{display:block;font-weight:700;color:#fff;margin-top:2px}
+.cat-3m-mcell .m-chg{display:block;margin-top:2px;font-size:10px}
 
 /* ---------- Category Manager & Icon Picker ---------- */
 .cat-mgr-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
@@ -706,10 +726,15 @@ function renderStats() {
 
   const [cy, cm] = cur.split("-").map(Number);
   const months = [];
-  for (let i = 5; i >= 0; i--) {
+  for (let i = 2; i >= 0; i--) {
     const dte = new Date(cy, cm - 1 - i, 1);
     const key = `${dte.getFullYear()}-${pad(dte.getMonth() + 1)}`;
-    months.push({ key, label: "T" + (dte.getMonth() + 1), v: sumWhere(x => x.d.slice(0, 7) === key) });
+    months.push({
+      key,
+      label: `T${dte.getMonth() + 1}/${String(dte.getFullYear()).slice(-2)}`,
+      shortLabel: "T" + (dte.getMonth() + 1),
+      v: sumWhere(x => x.d.slice(0, 7) === key)
+    });
   }
   const mm = Math.max(...months.map(x => x.v), 1);
   const shortMoney = v => {
@@ -718,7 +743,75 @@ function renderStats() {
     if (v >= 1000) return Math.round(v / 1000).toLocaleString("vi-VN") + "k";
     return Math.round(v).toLocaleString("vi-VN");
   };
-  const cols = months.map(x => `<div class="${x.key === cur ? "cur" : ""}"><span class="col-val" title="${mo(x.v)}">${shortMoney(x.v)}</span><i style="height:${Math.max(x.v / mm * 76, x.v ? 4 : 0)}px"></i><span>${x.label}</span></div>`).join("");
+  const cols = months.map(x => `<div class="${x.key === cur ? "cur" : ""}"><span class="col-val" title="${mo(x.v)}">${shortMoney(x.v)}</span><i style="height:${Math.max(x.v / mm * 80, x.v ? 4 : 0)}px"></i><span>${x.shortLabel}</span></div>`).join("");
+
+  const fmtPctDelta = (currVal, prevVal) => {
+    if (prevVal === 0 && currVal === 0) return `<span class="delta-flat">0%</span>`;
+    if (prevVal === 0 && currVal > 0) return `<span class="delta-up">Mới (+100%+)</span>`;
+    const diffPct = ((currVal - prevVal) / prevVal) * 100;
+    const rounded = Math.abs(diffPct).toFixed(1).replace(".", ",") + "%";
+    if (Math.abs(diffPct) < 0.05) return `<span class="delta-flat">0%</span>`;
+    if (diffPct > 0) return `<span class="delta-up">▲ +${rounded}</span>`;
+    return `<span class="delta-dn">▼ -${rounded}</span>`;
+  };
+
+  const monthKeys3 = new Set(months.map(m => m.key));
+  const rows3m = list.filter(x => monthKeys3.has(x.d.slice(0, 7)));
+  const total3m = rows3m.reduce((s, x) => s + x.a, 0);
+
+  const cat3mMap = {};
+  rows3m.forEach(x => {
+    const mk = x.d.slice(0, 7);
+    if (!cat3mMap[x.c]) {
+      cat3mMap[x.c] = { total: 0, byMonth: { [months[0].key]: 0, [months[1].key]: 0, [months[2].key]: 0 } };
+    }
+    cat3mMap[x.c].total += x.a;
+    cat3mMap[x.c].byMonth[mk] = (cat3mMap[x.c].byMonth[mk] || 0) + x.a;
+  });
+
+  const sorted3mCats = Object.entries(cat3mMap).sort((a, b) => b[1].total - a[1].total);
+  const top3mCat = sorted3mCats[0] || null;
+
+  const totalCmpHtml = months.map((m, idx) => {
+    let chgHtml = `<span class="delta-flat">Mốc đầu</span>`;
+    if (idx > 0) {
+      chgHtml = `${fmtPctDelta(m.v, months[idx - 1].v)} <span class="small">vs ${months[idx - 1].shortLabel}</span>`;
+    }
+    return `<div class="m-cmp-box">
+      <div class="lbl">${esc(m.label)}</div>
+      <div class="val">${shortMoney(m.v)}</div>
+      <div class="m-chg">${chgHtml}</div>
+    </div>`;
+  }).join("");
+
+  const cat3mHtml = sorted3mCats.length
+    ? sorted3mCats.map(([cName, info], i) => {
+        const m0 = info.byMonth[months[0].key] || 0;
+        const m1 = info.byMonth[months[1].key] || 0;
+        const m2 = info.byMonth[months[2].key] || 0;
+        const cells = [
+          { lbl: months[0].shortLabel, val: m0, chg: `<span class="delta-flat">Mốc đầu</span>` },
+          { lbl: months[1].shortLabel, val: m1, chg: `${fmtPctDelta(m1, m0)} vs ${months[0].shortLabel}` },
+          { lbl: months[2].shortLabel, val: m2, chg: `${fmtPctDelta(m2, m1)} vs ${months[1].shortLabel}` }
+        ].map(cell => `<div class="cat-3m-mcell">
+          <span>${esc(cell.lbl)}</span>
+          <span class="m-amt">${shortMoney(cell.val)}</span>
+          <span class="m-chg">${cell.chg}</span>
+        </div>`).join("");
+
+        return `<div class="cat-3m-card">
+          <div class="cat-3m-head">
+            <span class="cat-3m-name">${i === 0 ? "👑 " : ""}${esc(formatCatDisplay(cName))}</span>
+            <span class="cat-3m-sum">Tổng: ${mo(info.total)}</span>
+          </div>
+          <div class="cat-3m-months">${cells}</div>
+        </div>`;
+      }).join("")
+    : `<div class="small" style="text-align:center;padding:12px">Chưa có khoản chi nào trong 3 tháng này.</div>`;
+
+  const topBannerHtml = top3mCat
+    ? `<div class="top-cat-banner">🏆 Chi nhiều nhất 3 tháng (${esc(months[0].label)} – ${esc(months[2].label)}): <b>${esc(formatCatDisplay(top3mCat[0]))}</b> (${mo(top3mCat[1].total)} / ${mo(total3m)})</div>`
+    : `<div class="top-cat-banner">🏆 Chưa có hạng mục chi tiêu nào trong 3 tháng gần nhất.</div>`;
 
   requestAnimationFrame(() => drawCategoryPie(sorted, total));
 
@@ -737,7 +830,16 @@ function renderStats() {
     </div>
     <div class="pie-legend">${legendHtml}</div>
   </div>
-  <div class="card"><b>6 tháng gần nhất</b><div class="cols">${cols}</div></div>`;
+  <div class="card">
+    <b>3 tháng gần nhất</b>
+    <div class="cols">${cols}</div>
+    <div class="detail-3m">
+      <div class="small" style="margin-bottom:6px"><b>Thống kê chi tiết 3 tháng (${esc(months[0].label)} – ${esc(months[2].label)})</b></div>
+      ${topBannerHtml}
+      <div class="m-cmp-grid">${totalCmpHtml}</div>
+      <div class="cat-3m-list">${cat3mHtml}</div>
+    </div>
+  </div>`;
 }
 
 function renderBackup() {
