@@ -54,6 +54,19 @@ input,select{width:100%;margin:7px 0;padding:13px;border:0;border-radius:11px;ba
 .cat-mini-btn.save-c{background:#2f80ed}
 .cat-mini-btn.del-c{background:#6b2230}
 
+
+/* ---------- Pie Chart / Category Breakdown ---------- */
+.pie-card{background:#10243d;border-radius:20px;padding:17px;margin:14px 0}
+.pie-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}
+.pie-canvas-wrap{position:relative;width:100%;max-width:540px;margin:6px auto 12px;border-radius:16px;background:#0b1b30;border:1px solid #ffffff12;padding:8px;overflow:hidden}
+#pie-cv{display:block;width:100%;height:auto}
+.pie-legend{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.pie-row{display:grid;grid-template-columns:14px 1fr auto auto;gap:10px;align-items:center;background:#162f4e;border:1px solid #ffffff10;border-radius:12px;padding:8px 11px;font-size:13px}
+.pie-dot{width:12px;height:12px;border-radius:50%;flex:none}
+.pie-name{font-weight:600;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pie-pct{color:#9db0c7;font-weight:700;font-variant-numeric:tabular-nums}
+.pie-amt{color:#fff;font-weight:700;font-variant-numeric:tabular-nums}
+
 /* ---------- Calendar View ---------- */
 .cal-wrap{position:relative;background:#10243d;border-radius:24px;padding:16px 12px 20px;margin:14px 0;overflow:hidden}
 .cal-head{display:grid;grid-template-columns:36px repeat(7,1fr) 36px;align-items:center;text-align:center;font-size:13px;font-weight:bold;color:#9db0c7;margin-bottom:14px;position:relative;z-index:2}
@@ -557,15 +570,162 @@ function shiftMonth(k) {
   cur = `${y}-${pad(m)}`; render();
 }
 
+const PIE_PALETTE = [
+  "#4f81bd", "#c0504d", "#9bbb59", "#8064a2",
+  "#4bacc6", "#f79646", "#e5989b", "#76b041",
+  "#f4a261", "#6c8ebf", "#b56576", "#52b788"
+];
+
+function drawCategoryPie(sorted, total) {
+  const cv = $("pie-cv");
+  if (!cv) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const cssW = Math.min(cv.parentElement ? cv.parentElement.clientWidth - 16 : 520, 520);
+  const cssH = 260;
+  cv.width = Math.round(cssW * dpr);
+  cv.height = Math.round(cssH * dpr);
+  cv.style.width = cssW + "px";
+  cv.style.height = cssH + "px";
+
+  const ctx = cv.getContext("2d");
+  ctx.save();
+  ctx.scale(dpr, dpr);
+  ctx.clearRect(0, 0, cssW, cssH);
+
+  if (!sorted.length || !(total > 0)) {
+    ctx.fillStyle = "#9db0c7";
+    ctx.font = "14px system-ui, Arial, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("Chưa có dữ liệu để vẽ biểu đồ tròn", cssW / 2, cssH / 2);
+    ctx.restore();
+    return;
+  }
+
+  const cx = cssW * 0.56;
+  const cy = cssH * 0.50;
+  const rx = Math.min(cssW * 0.24, 118);
+  const ry = rx * 0.72;
+  const depth = 11;
+
+  // Prepare slices
+  let startAngle = -Math.PI / 2;
+  const slices = sorted.map(([c, v], i) => {
+    const angle = (v / total) * Math.PI * 2;
+    const midAngle = startAngle + angle / 2;
+    const pct = (v / total) * 100;
+    const color = PIE_PALETTE[i % PIE_PALETTE.length];
+    const s = { name: c, label: formatCatDisplay(c), val: v, pct, startAngle, endAngle: startAngle + angle, midAngle, color };
+    startAngle += angle;
+    return s;
+  });
+
+  // 3D rim for front-facing portion
+  for (let yOff = depth; yOff >= 1; yOff--) {
+    slices.forEach(s => {
+      ctx.beginPath();
+      ctx.ellipse(cx, cy + yOff, rx, ry, 0, s.startAngle, s.endAngle);
+      ctx.strokeStyle = s.color;
+      ctx.globalAlpha = yOff === depth ? 0.45 : 0.28;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    });
+  }
+  ctx.globalAlpha = 1;
+
+  // Draw pie top slices
+  slices.forEach(s => {
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.ellipse(cx, cy, rx, ry, 0, s.startAngle, s.endAngle);
+    ctx.closePath();
+    ctx.fillStyle = s.color;
+    ctx.fill();
+    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = "#0b1b30";
+    ctx.stroke();
+  });
+
+  // Leader lines & callout labels
+  const leftSlices = [];
+  const rightSlices = [];
+  slices.forEach(s => {
+    const cosA = Math.cos(s.midAngle);
+    if (cosA < 0) leftSlices.push(s);
+    else rightSlices.push(s);
+  });
+
+  const placeCallouts = (group, side) => {
+    if (!group.length) return;
+    const padTop = 24;
+    const padBot = cssH - 22;
+    const step = group.length > 1 ? Math.min(34, (padBot - padTop) / (group.length - 1)) : 0;
+    const baseY = group.length === 1 ? cy : padTop;
+
+    group.forEach((s, idx) => {
+      const ly = Math.min(padBot, Math.max(padTop, baseY + idx * step));
+      const px = cx + Math.cos(s.midAngle) * rx * 0.72;
+      const py = cy + Math.sin(s.midAngle) * ry * 0.72;
+      const elbowX = side === "left" ? Math.max(96, cx - rx - 22) : Math.min(cssW - 96, cx + rx + 22);
+      const endX = side === "left" ? 12 : cssW - 12;
+
+      // Dot on slice
+      ctx.beginPath();
+      ctx.arc(px, py, 2.8, 0, Math.PI * 2);
+      ctx.fillStyle = "#e5e7eb";
+      ctx.fill();
+
+      // Leader polyline
+      ctx.beginPath();
+      ctx.moveTo(px, py);
+      ctx.lineTo(elbowX, ly);
+      ctx.lineTo(endX, ly);
+      ctx.strokeStyle = "#94a3b8";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      // Label text (name + %)
+      const pctTxt = s.pct.toFixed(1).replace(".", ",") + "%";
+      ctx.font = "600 11px system-ui, Arial, sans-serif";
+      ctx.fillStyle = "#f1f5f9";
+      if (side === "left") {
+        ctx.textAlign = "left";
+        ctx.fillText(s.label, endX, ly - 9);
+        ctx.fillStyle = "#9db0c7";
+        ctx.font = "700 11px system-ui, Arial, sans-serif";
+        ctx.fillText(pctTxt, endX, ly + 11);
+      } else {
+        ctx.textAlign = "right";
+        ctx.fillText(s.label, endX, ly - 9);
+        ctx.fillStyle = "#9db0c7";
+        ctx.font = "700 11px system-ui, Arial, sans-serif";
+        ctx.fillText(pctTxt, endX, ly + 11);
+      }
+    });
+  };
+
+  placeCallouts(leftSlices, "left");
+  placeCallouts(rightSlices, "right");
+  ctx.restore();
+}
+
 function renderStats() {
   const rows = list.filter(x => x.d.slice(0, 7) === cur);
   const total = rows.reduce((s, x) => s + x.a, 0);
   const catTotals = {};
   rows.forEach(x => catTotals[x.c] = (catTotals[x.c] || 0) + x.a);
   const sorted = Object.entries(catTotals).sort((a, b) => b[1] - a[1]);
-  const max = sorted.length ? sorted[0][1] : 1;
-  const bars = sorted.length
-    ? sorted.map(([c, v]) => `<div class="bar"><span>${esc(formatCatDisplay(c))}</span><i style="width:${v / max * 100}%"></i><span>${mo(v)}</span></div>`).join("")
+
+  const legendHtml = sorted.length
+    ? sorted.map(([c, v], i) => {
+        const pct = total > 0 ? ((v / total) * 100).toFixed(1).replace(".", ",") + "%" : "0,0%";
+        const dotColor = PIE_PALETTE[i % PIE_PALETTE.length];
+        return `<div class="pie-row">
+          <span class="pie-dot" style="background:${dotColor}"></span>
+          <span class="pie-name">${esc(formatCatDisplay(c))}</span>
+          <span class="pie-pct">${pct}</span>
+          <span class="pie-amt">${mo(v)}</span>
+        </div>`;
+      }).join("")
     : '<div class="empty">Tháng này chưa có khoản chi</div>';
 
   const [cy, cm] = cur.split("-").map(Number);
@@ -578,12 +738,23 @@ function renderStats() {
   const mm = Math.max(...months.map(x => x.v), 1);
   const cols = months.map(x => `<div class="${x.key === cur ? "cur" : ""}"><i style="height:${Math.max(x.v / mm * 90, x.v ? 3 : 0)}px"></i>${x.label}</div>`).join("");
 
+  requestAnimationFrame(() => drawCategoryPie(sorted, total));
+
   return `<div class="card">
     <div class="mnav"><button onclick="shiftMonth(-1)" aria-label="Tháng trước">‹</button><b>Tháng ${cm}/${cy}</b><button onclick="shiftMonth(1)" aria-label="Tháng sau">›</button></div>
     <h2 style="margin:12px 0 0">${mo(total)}</h2>
     <div class="small">${rows.length} khoản chi</div>
   </div>
-  <div class="card"><b>Theo hạng mục</b>${bars}</div>
+  <div class="pie-card">
+    <div class="pie-head">
+      <b>Tỷ trọng theo hạng mục</b>
+      <span class="small">${sorted.length} hạng mục</span>
+    </div>
+    <div class="pie-canvas-wrap">
+      <canvas id="pie-cv"></canvas>
+    </div>
+    <div class="pie-legend">${legendHtml}</div>
+  </div>
   <div class="card"><b>6 tháng gần nhất</b><div class="cols">${cols}</div></div>`;
 }
 
