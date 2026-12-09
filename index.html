@@ -1,0 +1,16 @@
+<!doctype html><html lang="vi"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chi tiêu của tôi</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111;color:#fff;font:16px Arial;padding:18px;max-width:600px;margin:auto}h1{font-size:27px}button{border:0;border-radius:14px;padding:13px 16px;font-weight:bold}#add{float:right;background:#fff;color:#111}.card{background:#1d1d1d;border-radius:18px;padding:12px;margin:14px 0}.card img{width:100%;max-height:300px;object-fit:cover;border-radius:13px}.money{font-size:22px;font-weight:bold;margin-top:10px}.muted{color:#aaa;font-size:13px;margin-top:6px}input,textarea{width:100%;padding:13px;margin:7px 0;border:0;border-radius:12px;background:#292929;color:#fff;font-size:16px}dialog{background:#181818;color:white;border:0;border-radius:20px;width:92%;max-width:480px}menu{padding:0;display:flex;gap:8px}menu button{flex:1}.save{background:#fff;color:#111}.empty{text-align:center;color:#999;margin:60px 0}
+</style>
+<h1>Chi tiêu <button id="add">＋ Thêm</button></h1><p id="total" class="muted"></p><main id="list"></main>
+<dialog id="box"><form method="dialog"><h2>Thêm khoản chi</h2>
+<input id="photo" type="file" accept="image/*" capture="environment">
+<input id="amount" type="number" placeholder="Số tiền (đ)" required>
+<textarea id="note" placeholder="Ghi chú"></textarea>
+<menu><button value="cancel">Hủy</button><button class="save" id="save">Lưu</button></menu></form></dialog>
+<script>
+let data=JSON.parse(localStorage.expenses||'[]'),box=document.querySelector('#box');
+function show(){list.innerHTML='';let sum=0;data.forEach((x,i)=>{sum+=+x.a;let d=document.createElement('article');d.className='card';d.innerHTML=(x.p?`<img src="${x.p}">`:'')+`<div class=money>${(+x.a).toLocaleString('vi-VN')} đ</div><div>${x.n||''}</div><div class=muted>${x.t}</div><button onclick="del(${i})">Xóa</button>`;list.append(d)});total.textContent=`Tổng: ${sum.toLocaleString('vi-VN')} đ`;if(!data.length)list.innerHTML='<div class=empty>Chưa có khoản chi nào</div>'}
+add.onclick=()=>box.showModal();save.onclick=()=>{let f=photo.files[0],r=new FileReader();r.onload=()=>{data.unshift({a:amount.value,n:note.value,p:r.result,t:new Date().toLocaleString('vi-VN')});localStorage.expenses=JSON.stringify(data);show();box.close()};f?r.readAsDataURL(f):r.onload()};
+function del(i){if(confirm('Xóa khoản chi này?')){data.splice(i,1);localStorage.expenses=JSON.stringify(data);show()}}show();
+</script>
