@@ -27,7 +27,6 @@ dialog{background:#10243d;color:#fff;border:0;border-radius:20px;width:92%;max-w
 dialog::backdrop{background:#000a}
 input,select{width:100%;margin:7px 0;padding:13px;border:0;border-radius:11px;background:#1b3656;color:#fff;font:inherit}
 .empty{text-align:center;color:#9db0c7;padding:40px}
-#vi{width:100%;max-height:50vh;object-fit:contain;border-radius:15px}
 .bar{display:grid;grid-template-columns:90px 1fr auto;gap:10px;align-items:center;margin:10px 0;font-size:14px}
 .bar i{display:block;height:10px;border-radius:6px;background:#2f80ed;min-width:3px}
 .mnav{display:flex;align-items:center;justify-content:space-between}
@@ -69,40 +68,66 @@ input,select{width:100%;margin:7px 0;padding:13px;border:0;border-radius:11px;ba
 .dg-cat{position:absolute;top:7px;left:7px;z-index:2;background:#2f80ed;color:#fff;font-size:11px;font-weight:bold;padding:3px 8px;border-radius:10px;max-width:calc(100% - 14px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dg-amt{position:absolute;bottom:7px;left:0;right:0;z-index:2;text-align:center;font-size:13px;font-weight:bold;color:#fff;text-shadow:0 1px 3px #000}
 
-/* ---------- Expense Entry Modal (Image 2 Style) ---------- */
-#f{width:100%;max-width:520px;height:100%;max-height:none;margin:0 auto;border-radius:0;background:#101012;color:#fff;padding:calc(12px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom));overflow-y:auto}
+/* ---------- Expense Entry Modal (Compact) ---------- */
+#f{width:100%;max-width:520px;height:100%;max-height:none;margin:0 auto;border-radius:0;background:#101012;color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom));overflow-y:auto}
 #f::backdrop{background:#000c}
-#f[open]{display:flex;flex-direction:column;justify-content:space-between;gap:10px}
-.ef-hero{position:relative;width:100%;min-height:175px;max-height:240px;flex:0 1 auto;border-radius:26px;overflow:hidden;background:#1b1b20;display:flex;flex-direction:column;justify-content:space-between;padding:12px}
+#f[open]{display:flex;flex-direction:column;justify-content:flex-start;gap:8px}
+.ef-hero{position:relative;width:100%;height:152px;flex:none;border-radius:24px;overflow:hidden;background:#1b1b20;display:flex;flex-direction:column;justify-content:space-between;padding:10px}
 .ef-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
 .ef-scrim{position:absolute;inset:0;background:linear-gradient(to bottom,#0007 0%,#0004 45%,#000b 100%);z-index:1;pointer-events:none}
 .ef-top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:8px}
-.ef-pill{background:#2d2a2c99;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#e5e5ea;border-radius:999px;padding:8px 15px;font-size:14px;font-weight:600;border:1px solid #fff2}
+.ef-pill{background:#2d2a2c99;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#e5e5ea;border-radius:999px;padding:6px 13px;font-size:13px;font-weight:600;border:1px solid #fff2}
 .ef-photo-acts{display:flex;gap:6px}
-.ef-chip{background:#2d2a2c99;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:600;border:1px solid #fff2}
+.ef-chip{background:#2d2a2c99;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;border-radius:999px;padding:6px 11px;font-size:12px;font-weight:600;border:1px solid #fff2}
 .ef-chip.rm{background:#6b2230cc}
-.ef-center{position:relative;z-index:2;margin:auto 0;background:#2f2426b8;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid #fff2;border-radius:22px;padding:12px 14px;text-align:center}
-.ef-amt-row{display:flex;align-items:baseline;justify-content:center;gap:8px;min-height:42px}
-.ef-minus{color:#ff6b6b;font-size:24px;font-weight:800}
-.ef-amt-val{font-size:32px;font-weight:800;letter-spacing:.5px;color:#fff;word-break:break-all}
-.ef-unit{font-size:20px;font-weight:700;color:#d1d1d6}
-.ef-note-box{margin-top:8px;display:flex;align-items:center;gap:8px;background:#1c191b99;border-radius:14px;padding:6px 12px;border:1px solid #fff1}
-.ef-note-box span{color:#a1a1aa;font-size:14px}
-.ef-note-box input{margin:0;padding:4px 2px;background:none;border-radius:0;color:#fff;font-size:14px;text-align:center}
+.ef-center{position:relative;z-index:2;margin:auto 0 0;background:#2f2426c4;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid #fff2;border-radius:18px;padding:8px 12px;text-align:center}
+.ef-amt-row{display:flex;align-items:baseline;justify-content:center;gap:7px;min-height:34px}
+.ef-minus{color:#ff6b6b;font-size:20px;font-weight:800}
+.ef-amt-val{font-size:27px;font-weight:800;letter-spacing:.3px;color:#fff;word-break:break-all}
+.ef-unit{font-size:17px;font-weight:700;color:#d1d1d6}
+.ef-note-box{margin-top:6px;display:flex;align-items:center;gap:6px;background:#1c191ba8;border-radius:12px;padding:4px 10px;border:1px solid #fff1}
+.ef-note-box span{color:#a1a1aa;font-size:13px}
+.ef-note-box input{margin:0;padding:2px 4px;background:none;border-radius:0;color:#fff;font-size:13px;text-align:center}
 .ef-note-box input::placeholder{color:#a1a1aa}
-.ef-tags{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
-.ef-sel-pill{position:relative;display:inline-flex;align-items:center;background:#18261d;color:#6ee79a;border:1px solid #2b4735;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700}
+.ef-meta-row{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap}
+.ef-sel-pill{position:relative;display:inline-flex;align-items:center;background:#18261d;color:#6ee79a;border:1px solid #2b4735;border-radius:999px;padding:6px 13px;font-size:13px;font-weight:700}
 .ef-sel-pill select{position:absolute;inset:0;opacity:0;cursor:pointer;margin:0;padding:0;width:100%;height:100%}
-.ef-date-pill{position:relative;display:inline-flex;align-items:center;justify-content:center;align-self:center;background:#1c1c20;color:#e5e5ea;border:1px solid #ffffff1a;border-radius:999px;padding:7px 16px;font-size:13px;font-weight:600}
+.ef-date-pill{position:relative;display:inline-flex;align-items:center;justify-content:center;background:#1c1c20;color:#e5e5ea;border:1px solid #ffffff1a;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600}
 .ef-date-pill input[type="date"]{position:absolute;inset:0;opacity:0;cursor:pointer;margin:0;padding:0;width:100%;height:100%}
-.ef-pad{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:auto}
-.ef-key{background:#1e1e22;color:#fff;border-radius:16px;padding:13px 6px;font-size:19px;font-weight:600;line-height:1.1;border:1px solid #ffffff0d;transition:transform .08s,background .12s}
+.ef-pad{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:2px}
+.ef-key{background:#1e1e22;color:#fff;border-radius:15px;padding:11px 6px;font-size:18px;font-weight:600;line-height:1.1;border:1px solid #ffffff0d;transition:transform .08s,background .12s}
 .ef-key:active{transform:scale(.95);background:#2d2d34}
-.ef-key.op{background:#2a191b;color:#ff7b7b;font-size:20px}
-.ef-key.fn{background:#232328;color:#d1d1d6;font-size:17px}
-.ef-key.ok{grid-row:span 2;background:#d96b6b;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:15px;font-weight:700}
-.ef-key.ok svg{width:22px;height:22px;stroke:#fff;stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.ef-key.wide{grid-column:span 2}
+.ef-key.op{background:#2a191b;color:#ff7b7b;font-size:19px}
+.ef-key.fn{background:#232328;color:#d1d1d6;font-size:16px}
+.ef-key.ok{grid-row:span 2;background:#d96b6b;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:14px;font-weight:700}
+.ef-key.ok svg{width:20px;height:20px;stroke:#fff;stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- Detail / Viewer Modal (Image 2 Style) ---------- */
+#v{width:100%;max-width:520px;height:100%;max-height:none;margin:0 auto;border-radius:0;background:#101012;color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom));overflow-y:auto}
+#v::backdrop{background:#000c}
+#v[open]{display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.vd-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.vd-acts{display:inline-flex;align-items:center;background:#1e1e22;border:1px solid #ffffff14;border-radius:999px;padding:4px;gap:2px}
+.vd-acts button{background:none;color:#e5e5ea;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600}
+.vd-acts button:active{background:#2f2f36}
+.vd-acts button.del-txt{color:#ff7b7b}
+.vd-x{width:42px;height:42px;border-radius:50%;background:#1e1e22;border:1px solid #ffffff14;color:#fff;padding:0;font-size:18px;display:grid;place-items:center}
+.vd-time-wrap{text-align:center}
+.vd-time{display:inline-flex;align-items:center;gap:6px;background:#1c1c20;border:1px solid #ffffff12;color:#b8b8c2;border-radius:999px;padding:6px 14px;font-size:13px}
+.vd-stage{position:relative;flex:1;min-height:280px;max-height:58svh;width:100%;border-radius:26px;overflow:hidden;background:#18181c;display:flex;flex-direction:column;justify-content:space-between;padding:14px}
+.vd-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.vd-scrim{position:absolute;inset:0;background:linear-gradient(to bottom,#0005 0%,#0002 40%,#000b 100%);z-index:1;pointer-events:none}
+.vd-tags{position:relative;z-index:2;display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.vd-cat{background:#4d7c58d9;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700}
+.vd-noimg-box{position:relative;z-index:2;margin:auto;text-align:center;color:#9db0c7;padding:24px;font-size:14px}
+.vd-overlay{position:relative;z-index:2;background:#2f2928b8;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid #ffffff1f;border-radius:22px;padding:14px 18px;text-align:center;max-width:92%;align-self:center}
+.vd-amt-row{display:flex;align-items:baseline;justify-content:center;gap:8px}
+.vd-minus{color:#ff6b6b;font-size:22px;font-weight:800}
+.vd-amt{font-size:30px;font-weight:800;color:#fff;letter-spacing:.3px}
+.vd-unit{font-size:20px;font-weight:700;color:#d1d1d6}
+.vd-note{margin-top:4px;font-size:14px;color:#e5e5ea;word-break:break-word}
+.vd-foot{text-align:center}
+.vd-badge{display:inline-flex;align-items:center;gap:6px;background:#1c1c20;border:1px solid #ffffff12;color:#b8b8c2;border-radius:12px;padding:6px 12px;font-size:13px;font-weight:600}
 
 /* ---------- Camera Modal ---------- */
 #cm{width:100%;max-width:none;height:100%;max-height:none;margin:0;border-radius:0;background:#111114;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);overflow:hidden}
@@ -153,7 +178,7 @@ input,select{width:100%;margin:7px 0;padding:13px;border:0;border-radius:11px;ba
   <button class="plus" id="dg-add" aria-label="Thêm khoản chi ngày này">+</button>
 </dialog>
 
-<!-- Expense Entry Modal (Image 2 Style) -->
+<!-- Expense Entry Modal (Compact) -->
 <dialog id="f">
   <div class="ef-hero">
     <img id="pv" class="ef-bg" alt="" hidden>
@@ -182,7 +207,7 @@ input,select{width:100%;margin:7px 0;padding:13px;border:0;border-radius:11px;ba
   <input id="cam" type="file" accept="image/*" capture="environment" hidden>
   <input id="gal" type="file" accept="image/*" hidden>
 
-  <div class="ef-tags">
+  <div class="ef-meta-row">
     <label class="ef-sel-pill">
       <span id="ct-lbl">🛒 Ăn uống ▾</span>
       <select id="ct">
@@ -194,12 +219,11 @@ input,select{width:100%;margin:7px 0;padding:13px;border:0;border-radius:11px;ba
         <option value="Khác">Khác</option>
       </select>
     </label>
+    <label class="ef-date-pill">
+      <span id="dt-lbl">📅 Hôm nay ▾</span>
+      <input id="dt" type="date">
+    </label>
   </div>
-
-  <label class="ef-date-pill">
-    <span id="dt-lbl">📅 Hôm nay ▾</span>
-    <input id="dt" type="date">
-  </label>
 
   <div class="ef-pad" id="keypad">
     <button type="button" class="ef-key fn" data-k="C">C</button>
@@ -220,7 +244,7 @@ input,select{width:100%;margin:7px 0;padding:13px;border:0;border-radius:11px;ba
     <button type="button" class="ef-key" data-k="1">1</button>
     <button type="button" class="ef-key" data-k="2">2</button>
     <button type="button" class="ef-key" data-k="3">3</button>
-    <button type="button" id="sv" type="button" class="ef-key ok">
+    <button type="button" id="sv" class="ef-key ok">
       <svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
       <span>Xong</span>
     </button>
@@ -230,13 +254,39 @@ input,select{width:100%;margin:7px 0;padding:13px;border:0;border-radius:11px;ba
   </div>
 </dialog>
 
+<!-- Detail / Viewer Modal (Image 2 Style) -->
 <dialog id="v">
-  <img id="vi" alt="" hidden>
-  <p id="info"></p>
-  <div class="row">
-    <button id="ed">Sửa</button>
-    <button id="del" class="danger">Xóa</button>
-    <button id="cl">Đóng</button>
+  <div class="vd-top">
+    <div class="vd-acts">
+      <button type="button" id="ed">Sửa</button>
+      <button type="button" id="del" class="del-txt">Xóa</button>
+    </div>
+    <button type="button" id="cl" class="vd-x" aria-label="Đóng">✕</button>
+  </div>
+
+  <div class="vd-time-wrap">
+    <div class="vd-time" id="vd-time">📅 ngày 9 tháng 12, 2026</div>
+  </div>
+
+  <div class="vd-stage">
+    <img id="vi" class="vd-img" alt="" hidden>
+    <div class="vd-scrim" id="vd-scrim" hidden></div>
+    <div class="vd-tags">
+      <span class="vd-cat" id="vd-cat">🛒 Ăn uống</span>
+    </div>
+    <div class="vd-noimg-box" id="vd-noimg" hidden>Không có ảnh đính kèm</div>
+    <div class="vd-overlay">
+      <div class="vd-amt-row">
+        <span class="vd-minus">-</span>
+        <span class="vd-amt" id="vd-amt">0</span>
+        <span class="vd-unit">đ</span>
+      </div>
+      <div class="vd-note" id="vd-note"></div>
+    </div>
+  </div>
+
+  <div class="vd-foot">
+    <span class="vd-badge" id="vd-counter">🖼️ 1/1</span>
   </div>
 </dialog>
 
@@ -259,6 +309,7 @@ input,select{width:100%;margin:7px 0;padding:13px;border:0;border-radius:11px;ba
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const mo = n => Math.round(n).toLocaleString("vi-VN") + " đ";
+const numFmt = n => Math.round(n).toLocaleString("vi-VN");
 const pad = n => String(n).padStart(2, "0");
 const today = () => { const z = new Date(); return `${z.getFullYear()}-${pad(z.getMonth()+1)}-${pad(z.getDate())}`; };
 const fmtDay = d => d === today() ? "Hôm nay" : d.split("-").reverse().join("/");
@@ -280,7 +331,7 @@ const put = r => wrap(store("readwrite").put(r));
 const remove = id => wrap(store("readwrite").delete(id));
 
 /* ---------- State ---------- */
-let list = [], tab = "l", cur = today().slice(0, 7), urls = [], dgUrls = [], pvUrl = null;
+let list = [], tab = "l", cur = today().slice(0, 7), urls = [], dgUrls = [], pvUrl = null, viUrl = null;
 let E = null, PH = null, V = null, activeDay = null, expr = "";
 
 async function load() {
@@ -525,13 +576,38 @@ async function save() {
   $("f").close(); await load();
 }
 
-/* ---------- Detail ---------- */
+/* ---------- Detail / Viewer (Image 2 Style) ---------- */
+function fmtFullDate(d, ts) {
+  const [y, m, day] = d.split("-").map(Number);
+  let timeStr = "";
+  if (ts) {
+    const dt = new Date(ts);
+    if (!Number.isNaN(dt.getTime())) timeStr = `lúc ${pad(dt.getHours())}:${pad(dt.getMinutes())} `;
+  }
+  return `${timeStr}ngày ${day} tháng ${m}, ${y}`;
+}
 function showItem(id) {
   V = list.find(x => x.id === id); if (!V) return;
-  $("vi").hidden = !V.p;
-  if (V.p) $("vi").src = URL.createObjectURL(V.p);
-  $("info").innerHTML = `<b>${mo(V.a)}</b><br>Hạng mục: ${esc(V.c)}<br>Ghi chú: ${esc(V.n) || "Không có"}<br>Ngày: ${fmtDay(V.d)}`;
-  $("v").showModal();
+  if (viUrl) { URL.revokeObjectURL(viUrl); viUrl = null; }
+
+  const hasPhoto = Boolean(V.p);
+  $("vi").hidden = $("vd-scrim").hidden = !hasPhoto;
+  $("vd-noimg").hidden = hasPhoto;
+  if (hasPhoto) {
+    viUrl = URL.createObjectURL(V.p);
+    $("vi").src = viUrl;
+  }
+
+  $("vd-time").textContent = `📅 ${fmtFullDate(V.d, V.ts)}`;
+  $("vd-cat").textContent = `${CAT_ICONS[V.c] || "📌"} ${V.c}`;
+  $("vd-amt").textContent = numFmt(V.a);
+  $("vd-note").textContent = V.n || "Không ghi chú";
+
+  const dayItems = list.filter(x => x.d === V.d);
+  const idx = dayItems.findIndex(x => x.id === V.id);
+  $("vd-counter").textContent = `🖼️ ${idx >= 0 ? idx + 1 : 1}/${Math.max(dayItems.length, 1)}`;
+
+  if (!$("v").open) $("v").showModal();
 }
 
 /* ---------- Backup ---------- */
