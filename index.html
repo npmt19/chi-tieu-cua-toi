@@ -417,14 +417,17 @@ function getCatIcon(name) {
 function formatCatDisplay(name) {
   return `${getCatIcon(name)} ${name}`;
 }
+const ADD_CAT_VAL = "__add__";
 function rebuildCategorySelect(selectedName) {
   const sel = $("ct");
-  const currentVal = selectedName || sel.value || (cats[0] && cats[0].name) || "Khác";
+  const currentVal = selectedName || (sel.value && sel.value !== ADD_CAT_VAL ? sel.value : "") || (cats[0] && cats[0].name) || "Khác";
   const allNames = cats.map(c => c.name);
   if (currentVal && !allNames.includes(currentVal)) {
     allNames.unshift(currentVal);
   }
-  sel.innerHTML = allNames.map(name => `<option value="${esc(name)}">${esc(formatCatDisplay(name))}</option>`).join("");
+  const opts = allNames.map(name => `<option value="${esc(name)}">${esc(formatCatDisplay(name))}</option>`);
+  opts.push(`<option value="${ADD_CAT_VAL}">➕ Thêm</option>`);
+  sel.innerHTML = opts.join("");
   sel.value = allNames.includes(currentVal) ? currentVal : (allNames[0] || "");
   syncCatLabel();
 }
@@ -768,7 +771,9 @@ function prepareForm(x, defaultDate) {
   expr = x ? String(Math.round(x.a)) : "";
   updateAmtDisplay();
   $("nt").value = x ? x.n : "";
-  rebuildCategorySelect(x ? x.c : (cats[0] && cats[0].name) || "Khác");
+  const initCat = x ? x.c : (cats[0] && cats[0].name) || "Khác";
+  prevCatVal = initCat;
+  rebuildCategorySelect(initCat);
   $("dt").value = x ? x.d : (defaultDate || today());
   syncDateLabel();
   setPhoto(x ? x.p : null);
@@ -790,7 +795,7 @@ async function save() {
   const a = evalExpr();
   if (!(a > 0)) return alert("Nhập số tiền lớn hơn 0");
   const r = E ? { ...E } : { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 8), ts: Date.now() };
-  Object.assign(r, { a, n: $("nt").value.trim(), c: $("ct").value, d: $("dt").value || today(), p: PH || null });
+  Object.assign(r, { a, n: $("nt").value.trim(), c: ($("ct").value && $("ct").value !== ADD_CAT_VAL) ? $("ct").value : ((cats[0] && cats[0].name) || "Khác"), d: $("dt").value || today(), p: PH || null });
   try { await put(r); } catch { return alert("Không lưu được. Bộ nhớ trình duyệt có thể đã đầy."); }
   $("f").close(); await load();
 }
@@ -1012,7 +1017,21 @@ $("c").onclick = openCam;
 $("g").onclick = () => $("gal").click();
 $("cam").onchange = $("gal").onchange = pick;
 $("rp").onclick = () => setPhoto(null);
-$("ct").onchange = syncCatLabel;
+let prevCatVal = (cats[0] && cats[0].name) || "Khác";
+$("ct").addEventListener("focus", () => {
+  if ($("ct").value && $("ct").value !== ADD_CAT_VAL) prevCatVal = $("ct").value;
+});
+$("ct").onchange = () => {
+  if ($("ct").value === ADD_CAT_VAL) {
+    const fallback = cats.some(c => c.name === prevCatVal) ? prevCatVal : ((cats[0] && cats[0].name) || "");
+    $("ct").value = fallback;
+    syncCatLabel();
+    openCatManager();
+    return;
+  }
+  prevCatVal = $("ct").value;
+  syncCatLabel();
+};
 $("dt").onchange = syncDateLabel;
 $("open-cat-mgr").onclick = openCatManager;
 $("cmgr-close").onclick = () => $("cmgr").close();
