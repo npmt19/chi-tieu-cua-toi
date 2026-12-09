@@ -145,13 +145,16 @@ input,select{width:100%;margin:7px 0;padding:13px;border:0;border-radius:11px;ba
 .ef-sel-pill select{position:absolute;inset:0;opacity:0;cursor:pointer;margin:0;padding:0;width:100%;height:100%}
 .ef-date-pill{position:relative;display:inline-flex;align-items:center;justify-content:center;background:#1c1c20;color:#e5e5ea;border:1px solid #ffffff1a;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600}
 .ef-date-pill input[type="date"]{position:absolute;inset:0;opacity:0;cursor:pointer;margin:0;padding:0;width:100%;height:100%}
-.ef-pad{flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:7px;touch-action:none;user-select:none}
-.ef-key{background:#1e1e22;color:#fff;border-radius:15px;padding:11px 6px;font-size:18px;font-weight:600;line-height:1.1;border:1px solid #ffffff0d;transition:transform .08s,background .12s}
-.ef-key:active{transform:scale(.95);background:#2d2d34}
-.ef-key.op{background:#2a191b;color:#ff7b7b;font-size:19px}
-.ef-key.fn{background:#232328;color:#d1d1d6;font-size:16px}
-.ef-key.ok{grid-row:span 2;background:#d96b6b;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:14px;font-weight:700}
-.ef-key.ok svg{width:20px;height:20px;stroke:#fff;stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.ef-pad{flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.ef-key{background:#1e1e22;color:#fff;border-radius:15px;min-height:48px;padding:12px 6px;font-size:19px;font-weight:600;line-height:1.1;border:1px solid #ffffff0d;display:flex;align-items:center;justify-content:center;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .06s,background .1s}
+.ef-key:active,.ef-key.is-down{transform:scale(.95);background:#33333c}
+.ef-key.op{background:#2a191b;color:#ff7b7b;font-size:20px}
+.ef-key.op:active,.ef-key.op.is-down{background:#3d2226}
+.ef-key.fn{background:#232328;color:#d1d1d6;font-size:17px}
+.ef-key.ok{grid-row:span 2;background:#d96b6b;color:#fff;flex-direction:column;gap:3px;font-size:14px;font-weight:700}
+.ef-key.ok:active,.ef-key.ok.is-down{background:#e47b7b}
+.ef-key.ok svg{width:20px;height:20px;stroke:#fff;stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.ef-key span,.ef-key svg{pointer-events:none}
 
 /* ---------- Detail / Viewer Modal ---------- */
 #v{width:100%;max-width:520px;height:100dvh;max-height:none;margin:0 auto;border-radius:0;background:#101012;color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom));overflow-y:auto}
@@ -218,28 +221,34 @@ input,select{width:100%;margin:7px 0;padding:13px;border:0;border-radius:11px;ba
 .acc-av-prev{width:54px;height:54px;border-radius:50%;background:#1e3f68;border:2px solid #6fb0ff66;display:grid;place-items:center;overflow:hidden;flex:none;font-size:24px}
 .acc-av-prev img{width:100%;height:100%;object-fit:cover;display:block}
 
-/* ---------- Roast / Sassy Feedback Popup ---------- */
-.roast-toast{position:fixed;left:50%;top:max(18px,env(safe-area-inset-top));transform:translate(-50%,-130%);width:min(calc(100% - 28px),520px);background:#172d49;border:1.5px solid #ff7b7b88;border-radius:20px;padding:14px 16px;box-shadow:0 14px 34px #000c;z-index:999;display:flex;align-items:flex-start;gap:12px;opacity:0;pointer-events:none;transition:transform .32s cubic-bezier(.22,1,.36,1),opacity .25s ease}
-.roast-toast.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
-.roast-toast.tone-care{border-color:#6ee79a88;background:#132f35}
-.roast-toast.tone-hype{border-color:#6fb0ff99;background:#142d4c}
-.roast-ico{font-size:28px;line-height:1.1;flex:none;margin-top:2px}
-.roast-body{flex:1;min-width:0}
-.roast-tag{font-size:11px;font-weight:800;letter-spacing:.3px;text-transform:uppercase;color:#ff9b9b;margin-bottom:3px}
+/* ---------- Center Roast / Reminder Modal Popup ---------- */
+.roast-backdrop{position:fixed;inset:0;background:#000b;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);z-index:1100;display:none;align-items:center;justify-content:center;padding:20px}
+.roast-backdrop.show{display:flex}
+.roast-toast{position:relative;width:min(100%,420px);background:#172d49;border:1.5px solid #ff7b7b99;border-radius:24px;padding:22px 20px 20px;box-shadow:0 20px 46px #000d;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;animation:roastPopIn .2s cubic-bezier(.22,1,.36,1)}
+@keyframes roastPopIn{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
+.roast-toast.tone-care{border-color:#6ee79a99;background:#132f35}
+.roast-toast.tone-hype{border-color:#6fb0ffaa;background:#142d4c}
+.roast-ico{width:54px;height:54px;border-radius:50%;background:#ffffff12;display:grid;place-items:center;font-size:30px;line-height:1}
+.roast-body{width:100%}
+.roast-tag{font-size:11px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:#ff9b9b;margin-bottom:6px}
 .roast-toast.tone-care .roast-tag{color:#6ee79a}
 .roast-toast.tone-hype .roast-tag{color:#6fb0ff}
-.roast-msg{font-size:14px;font-weight:600;color:#fff;line-height:1.42}
-.roast-close{flex:none;width:30px;height:30px;border-radius:50%;padding:0;background:#ffffff14;color:#cbd5e1;font-size:14px;display:grid;place-items:center}
+.roast-msg{font-size:16px;font-weight:600;color:#fff;line-height:1.5}
+.roast-close-btn{width:100%;margin-top:4px;padding:12px 18px;border-radius:14px;background:#2f80ed;color:#fff;font-size:15px;font-weight:700}
+.roast-toast.tone-care .roast-close-btn{background:#247a57}
+.roast-toast.tone-hype .roast-close-btn{background:#2f80ed}
 </style>
 </head>
 <body>
-<div id="roast-toast" class="roast-toast" role="status" aria-live="polite">
-  <div id="roast-ico" class="roast-ico">👀</div>
-  <div class="roast-body">
-    <div id="roast-tag" class="roast-tag">Cảnh báo ví tiền</div>
-    <div id="roast-msg" class="roast-msg"></div>
+<div id="roast-backdrop" class="roast-backdrop" role="dialog" aria-modal="true" aria-labelledby="roast-tag">
+  <div id="roast-toast" class="roast-toast">
+    <div id="roast-ico" class="roast-ico">👀</div>
+    <div class="roast-body">
+      <div id="roast-tag" class="roast-tag">Cảnh báo ví tiền</div>
+      <div id="roast-msg" class="roast-msg"></div>
+    </div>
+    <button type="button" id="roast-close" class="roast-close-btn">Đóng</button>
   </div>
-  <button type="button" id="roast-close" class="roast-close" aria-label="Đóng">✕</button>
 </div>
 
 <div class="top-head">
@@ -342,6 +351,7 @@ input,select{width:100%;margin:7px 0;padding:13px;border:0;border-radius:11px;ba
 
     <button type="button" class="ef-key" data-k="0">0</button>
     <button type="button" class="ef-key" data-k="000">000</button>
+    <button type="button" class="ef-key fn" data-k="=">=</button>
   </div>
 </dialog>
 
@@ -793,6 +803,12 @@ function classifyCategoryForRoast(catName, noteText) {
 let roastTimer = null;
 let lastRoastMsg = "";
 
+function hideRoastFeedback() {
+  clearTimeout(roastTimer);
+  roastTimer = null;
+  $("roast-backdrop").classList.remove("show");
+}
+
 function showRoastFeedback(catName, amount, noteText) {
   const groupKey = classifyCategoryForRoast(catName, noteText);
   const pack = ROAST_BANK[groupKey] || ROAST_BANK.misc;
@@ -805,6 +821,9 @@ function showRoastFeedback(catName, amount, noteText) {
   }
   lastRoastMsg = msg;
 
+  clearTimeout(roastTimer);
+  roastTimer = null;
+
   const toast = $("roast-toast");
   toast.className = "roast-toast";
   if (pack.tone === "care") toast.classList.add("tone-care");
@@ -814,9 +833,7 @@ function showRoastFeedback(catName, amount, noteText) {
   $("roast-tag").textContent = `${pack.tag} · ${catName}`;
   $("roast-msg").textContent = msg;
 
-  requestAnimationFrame(() => toast.classList.add("show"));
-  clearTimeout(roastTimer);
-  roastTimer = setTimeout(() => toast.classList.remove("show"), 6500);
+  $("roast-backdrop").classList.add("show");
 }
 
 /* ---------- IndexedDB ---------- */
@@ -1522,7 +1539,15 @@ function evalExpr() {
 }
 function pressKey(k) {
   if (k === "C") { expr = ""; return updateAmtDisplay(); }
-  if (k === "back") { expr = expr.slice(0, -1); return updateAmtDisplay(); }
+  if (k === "back") {
+    expr = expr.length > 0 ? expr.slice(0, -1) : "";
+    return updateAmtDisplay();
+  }
+  if (k === "=") {
+    const res = evalExpr();
+    expr = res > 0 ? String(res) : "";
+    return updateAmtDisplay();
+  }
   const ops = ["+", "-", "*", "/"];
   if (ops.includes(k)) {
     if (!expr) return;
@@ -1532,12 +1557,18 @@ function pressKey(k) {
   }
   if (k === "000") {
     if (!expr || ops.includes(expr.slice(-1))) return;
-    if (expr.length + 3 <= 15) expr += "000";
+    const curNum = expr.split(/[+\-*/]/).pop() || "";
+    if (!curNum || curNum === "0") return;
+    if (expr.length + 3 <= 18) expr += "000";
     return updateAmtDisplay();
   }
-  if (expr === "0" && k === "0") return;
-  if (expr === "0" && /[1-9]/.test(k)) expr = k;
-  else if (expr.length < 15) expr += k;
+  const curNum = expr.split(/[+\-*/]/).pop() || "";
+  if (curNum === "0") {
+    if (k === "0") return;
+    expr = expr.slice(0, -1) + k;
+    return updateAmtDisplay();
+  }
+  if (expr.length < 18) expr += k;
   updateAmtDisplay();
 }
 function prepareForm(x, defaultDate) {
@@ -1807,16 +1838,16 @@ $("fl").onclick = async () => {
 };
 
 /* ---------- Events ---------- */
-$("roast-close").onclick = () => {
-  clearTimeout(roastTimer);
-  $("roast-toast").classList.remove("show");
-};
+$("roast-close").onclick = hideRoastFeedback;
 $("tl").onclick = () => { tab = "l"; render(); };
 $("ts").onclick = () => { tab = "s"; render(); };
 $("tb").onclick = () => { tab = "b"; render(); };
 $("o").onclick = () => { prepareForm(); openCam(); };
 $("x").onclick = () => $("f").close();
-$("sv").onclick = save;
+$("sv").onclick = e => {
+  e.stopPropagation();
+  save();
+};
 $("c").onclick = openCam;
 $("g").onclick = () => $("gal").click();
 $("cam").onchange = $("gal").onchange = pick;
@@ -1885,17 +1916,49 @@ $("cat-list").onclick = e => {
 };
 $("f").addEventListener("gesturestart", e => e.preventDefault(), { passive: false });
 $("f").addEventListener("dblclick", e => e.preventDefault());
-let lastTapTime = 0;
-$("keypad").addEventListener("touchstart", e => {
-  if (e.touches.length > 1) { e.preventDefault(); return; }
-  const now = Date.now();
-  if (now - lastTapTime < 280) e.preventDefault();
-  lastTapTime = now;
-}, { passive: false });
-$("keypad").onclick = e => {
-  const b = e.target.closest("[data-k]");
-  if (b) pressKey(b.dataset.k);
-};
+
+let activeKeyEl = null;
+let lastPointerPressAt = 0;
+
+function clearActiveKey() {
+  if (activeKeyEl) {
+    activeKeyEl.classList.remove("is-down");
+    activeKeyEl = null;
+  }
+}
+
+$("keypad").addEventListener("pointerdown", e => {
+  const btn = e.target.closest("button.ef-key");
+  if (!btn) return;
+  if (document.activeElement && typeof document.activeElement.blur === "function") {
+    document.activeElement.blur();
+  }
+  e.preventDefault();
+  clearActiveKey();
+  activeKeyEl = btn;
+  btn.classList.add("is-down");
+  lastPointerPressAt = Date.now();
+  if (btn.id === "sv") {
+    save();
+  } else if (btn.dataset.k) {
+    pressKey(btn.dataset.k);
+  }
+});
+
+$("keypad").addEventListener("pointerup", clearActiveKey);
+$("keypad").addEventListener("pointercancel", clearActiveKey);
+$("keypad").addEventListener("pointerleave", clearActiveKey);
+
+$("keypad").addEventListener("click", e => {
+  if (Date.now() - lastPointerPressAt < 450) {
+    e.preventDefault();
+    return;
+  }
+  const btn = e.target.closest("button.ef-key");
+  if (!btn) return;
+  if (btn.id === "sv") save();
+  else if (btn.dataset.k) pressKey(btn.dataset.k);
+});
 $("cl").onclick = () => $("v").close();
 $("vd-prev").onclick = () => stepDayItem(-1);
 $("vd-next").onclick = () => stepDayItem(1);
