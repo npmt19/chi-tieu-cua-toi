@@ -202,6 +202,13 @@ input,select{width:100%;margin:7px 0;padding:13px;border:0;border-radius:11px;ba
 #shot span{display:block;width:100%;height:100%;border-radius:50%;background:#fff;border:4px solid #111114}
 .libbtn{margin-top:34px;background:#2b1534;color:#e24bf0;border-radius:30px;padding:16px 34px;font-size:18px}
 .skip{background:none;color:#8e8e96;font-size:17px;margin-top:14px;font-weight:normal}
+
+/* ---------- Account Section & Modal ---------- */
+.acc-row{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#162f4e;border:1px solid #ffffff12;border-radius:14px;padding:12px 14px;margin-top:10px}
+.acc-val{font-weight:700;color:#6fb0ff;font-size:15px}
+.acc-edit-form{display:flex;gap:8px;align-items:center;margin-top:10px}
+.acc-edit-form input{flex:1;margin:0;padding:10px 12px;border-radius:12px}
+
 </style>
 </head>
 <body>
@@ -318,6 +325,22 @@ input,select{width:100%;margin:7px 0;padding:13px;border:0;border-radius:11px;ba
   <div class="cat-list" id="cat-list"></div>
 </dialog>
 
+<!-- Account Modal -->
+<dialog id="amgr">
+  <div class="cat-mgr-top">
+    <b>Tài khoản</b>
+    <button type="button" id="amgr-close" style="padding:7px 12px;font-size:13px">Xong</button>
+  </div>
+  <div class="small">Tên hiển thị sẽ xuất hiện ở lời chào đầu trang (ví dụ: Chào buổi tối, tên người dùng).</div>
+  <div class="acc-edit-form">
+    <input id="acc-name-inp" placeholder="Nhập tên muốn hiển thị..." maxlength="40">
+    <button type="button" id="acc-save-btn" class="save" style="padding:10px 14px;font-size:13px">Lưu</button>
+  </div>
+  <div class="row" style="margin-top:10px">
+    <button type="button" id="acc-clear-btn" style="font-size:13px">Xóa tên</button>
+  </div>
+</dialog>
+
 <!-- Detail / Viewer Modal -->
 <dialog id="v">
   <div class="vd-top">
@@ -421,6 +444,36 @@ function loadCats() {
   } catch {}
   return DEFAULT_CATS.map(c => ({ ...c }));
 }
+const USER_STORAGE_KEY = "chitieu_username_v1";
+function loadUserName() {
+  try {
+    const v = localStorage.getItem(USER_STORAGE_KEY);
+    return typeof v === "string" ? v.trim() : "";
+  } catch {
+    return "";
+  }
+}
+let userName = loadUserName();
+function saveUserName(val) {
+  userName = (val || "").trim();
+  try {
+    if (userName) localStorage.setItem(USER_STORAGE_KEY, userName);
+    else localStorage.removeItem(USER_STORAGE_KEY);
+  } catch {}
+  updateGreeting();
+  render();
+}
+function updateGreeting() {
+  const h = new Date().getHours();
+  const base = h < 11 ? "Chào buổi sáng" : h < 14 ? "Chào buổi trưa" : h < 18 ? "Chào buổi chiều" : "Chào buổi tối";
+  $("hi").textContent = userName ? `${base}, ${userName}` : base;
+}
+function openAccountModal() {
+  $("acc-name-inp").value = userName;
+  if (!$("amgr").open) $("amgr").showModal();
+  setTimeout(() => $("acc-name-inp").focus(), 40);
+}
+
 let cats = loadCats();
 let newCatIcon = "☕";
 let pickerTarget = { type: "new" };
@@ -844,7 +897,16 @@ function renderStats() {
 
 function renderBackup() {
   return `<div class="card">
-    <b>Hạng mục chi tiêu (${cats.length})</b>
+    <b>Tài khoản</b>
+    <div class="acc-row">
+      <div>
+        <div class="small">Tên hiển thị</div>
+        <div class="acc-val">${userName ? esc(userName) : "Chưa đặt tên"}</div>
+      </div>
+      <button id="open-acc-modal" class="on" style="padding:9px 14px;font-size:13px">${userName ? "Đổi tên" : "Đặt tên"}</button>
+    </div>
+  </div>
+  <div class="card"> (${cats.length})</b>
     <p class="small">Thêm, đổi tên, đổi icon hoặc xóa hạng mục để dùng cho các khoản chi.</p>
     <div class="row"><button id="open-cat-tab" class="on">Chỉnh sửa hạng mục</button></div>
   </div>
@@ -1308,6 +1370,12 @@ $("ct").onchange = () => {
   syncCatLabel();
 };
 $("dt").onchange = syncDateLabel;
+$("amgr-close").onclick = () => $("amgr").close();
+$("acc-save-btn").onclick = () => { saveUserName($("acc-name-inp").value); $("amgr").close(); };
+$("acc-clear-btn").onclick = () => { saveUserName(""); $("amgr").close(); };
+$("acc-name-inp").addEventListener("keydown", e => {
+  if (e.key === "Enter") { e.preventDefault(); saveUserName($("acc-name-inp").value); $("amgr").close(); }
+});
 $("cmgr-close").onclick = () => $("cmgr").close();
 $("add-cat-btn").onclick = addCategory;
 $("new-cat-name").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); addCategory(); } });
@@ -1366,6 +1434,7 @@ $("a").onclick = e => {
     prepareForm(null, d);
     return openCam();
   }
+  if (e.target.id === "open-acc-modal") openAccountModal();
   if (e.target.id === "open-cat-tab") openCatManager();
   if (e.target.id === "exp") exportData();
   if (e.target.id === "imb") $("imp").click();
@@ -1381,13 +1450,12 @@ $("dg-grid").onclick = e => {
 /* ---------- Init ---------- */
 (async () => {
   rebuildCategorySelect();
-  const h = new Date().getHours();
-  $("hi").textContent = h < 11 ? "Chào buổi sáng" : h < 14 ? "Chào buổi trưa" : h < 18 ? "Chào buổi chiều" : "Chào buổi tối";
+  updateGreeting();
   try { db = await open(); } catch { $("a").innerHTML = '<div class="empty">Trình duyệt không cho lưu dữ liệu (có thể đang ở chế độ ẩn danh).</div>'; return; }
   if (navigator.storage?.persist) navigator.storage.persist();
   await checkCamPermission();
   await load();
-  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js", { scope: "./" }).catch(() => {});
 })();
 </script>
 </body>
