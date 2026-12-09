@@ -20,14 +20,9 @@ h1{margin:2px 0 0}
 .tabs,.photo,menu,.row{display:flex;gap:8px;padding:0;margin:8px 0 0}
 .tabs{margin-top:0}
 .tabs button,.photo button,menu button,.row button{flex:1}
-.day{display:flex;justify-content:space-between;margin:18px 0 2px;color:#9db0c7;font-size:14px}
-.item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #29415c;cursor:pointer}
-.item img{width:60px;height:60px;object-fit:cover;border-radius:14px}
-.item .grow{flex:1;min-width:0}
-.item .note{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .money{font-size:18px;font-weight:bold}
 .small{color:#9db0c7;font-size:13px}
-.plus{position:fixed;right:max(24px,calc(50% - 276px));bottom:calc(24px + env(safe-area-inset-bottom));border-radius:50%;width:60px;height:60px;font-size:28px;padding:0;box-shadow:0 6px 18px #0008}
+.plus{position:fixed;right:max(24px,calc(50% - 276px));bottom:calc(24px + env(safe-area-inset-bottom));border-radius:50%;width:60px;height:60px;font-size:28px;padding:0;box-shadow:0 6px 18px #0008;z-index:5}
 dialog{background:#10243d;color:#fff;border:0;border-radius:20px;width:92%;max-width:430px}
 dialog::backdrop{background:#000a}
 input,select{width:100%;margin:7px 0;padding:13px;border:0;border-radius:11px;background:#1b3656;color:#fff;font:inherit}
@@ -42,6 +37,40 @@ input,select{width:100%;margin:7px 0;padding:13px;border:0;border-radius:11px;ba
 .cols div{flex:1;text-align:center;font-size:12px;color:#9db0c7}
 .cols i{display:block;background:#2f80ed;border-radius:6px 6px 0 0;margin-bottom:4px}
 .cols .cur i{background:#6fb0ff}
+
+/* ---------- Calendar View ---------- */
+.cal-wrap{position:relative;background:#10243d;border-radius:24px;padding:16px 12px 20px;margin:14px 0;overflow:hidden}
+.cal-head{display:grid;grid-template-columns:36px repeat(7,1fr) 36px;align-items:center;text-align:center;font-size:13px;font-weight:bold;color:#9db0c7;margin-bottom:14px;position:relative;z-index:2}
+.cal-head button{background:none;padding:6px;color:#6fb0ff;font-size:18px}
+.cal-wm{position:absolute;inset:0;display:grid;place-items:center;font-size:170px;font-weight:900;color:#fff;opacity:.05;pointer-events:none;user-select:none;letter-spacing:-6px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:12px 4px;position:relative;z-index:2}
+.cday{display:flex;flex-direction:column;align-items:center;gap:4px;background:none;padding:2px 0;color:#9db0c7;font-weight:normal}
+.cring{position:relative;width:42px;height:42px;border-radius:50%;background:#183152;display:grid;place-items:center;color:#587394;font-size:18px;transition:transform .12s}
+.cday:active .cring{transform:scale(.92)}
+.cday.has .cring{border:2px solid #6fb0ff;background:#1e3f68;color:#fff}
+.cday.has img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.cbadge{position:absolute;bottom:-5px;left:50%;transform:translateX(-50%);background:#6fb0ff;color:#071426;font-size:10px;font-weight:800;padding:1px 6px;border-radius:9px;line-height:1.2;white-space:nowrap}
+.cnum{font-size:13px;margin-top:2px;color:#9db0c7}
+.cday.has .cnum,.cday.td .cnum{color:#6fb0ff;font-weight:bold}
+.cdot{width:4px;height:4px;border-radius:50%;background:#6fb0ff;margin-top:-2px}
+.cal-foot{text-align:center;color:#9db0c7;font-size:12px;margin-top:14px;position:relative;z-index:2}
+
+/* ---------- Day Gallery Modal ---------- */
+#dg{width:100%;max-width:600px;height:100%;max-height:none;margin:0 auto;border-radius:0;background:#071426;padding:calc(14px + env(safe-area-inset-top)) 16px calc(90px + env(safe-area-inset-bottom));overflow-y:auto}
+#dg[open]{display:block}
+.dg-top{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;text-align:center;margin-bottom:18px}
+.dg-close{width:42px;height:42px;border-radius:50%;background:#193657;padding:0;font-size:18px;display:grid;place-items:center}
+.dg-title{font-size:19px;font-weight:bold;margin:2px 0}
+.dg-sum{color:#ff7b7b;font-weight:bold;font-size:15px}
+.dg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.dg-card{position:relative;aspect-ratio:1/1.05;border-radius:16px;overflow:hidden;background:#10243d;cursor:pointer;border:1px solid #29415c}
+.dg-card img{width:100%;height:100%;object-fit:cover;display:block}
+.dg-card::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#000c 0%,transparent 48%,transparent 100%);pointer-events:none}
+.dg-noimg{height:100%;display:flex;align-items:center;justify-content:center;padding:34px 8px 28px;text-align:center;font-size:12px;color:#9db0c7;word-break:break-word}
+.dg-cat{position:absolute;top:7px;left:7px;z-index:2;background:#2f80ed;color:#fff;font-size:11px;font-weight:bold;padding:3px 8px;border-radius:10px;max-width:calc(100% - 14px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dg-amt{position:absolute;bottom:7px;left:0;right:0;z-index:2;text-align:center;font-size:13px;font-weight:bold;color:#fff;text-shadow:0 1px 3px #000}
+
+/* ---------- Camera Modal ---------- */
 #cm{width:100%;max-width:none;height:100%;max-height:none;margin:0;border-radius:0;background:#111114;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);overflow:hidden}
 #cm[open]{display:flex;flex-direction:column;align-items:center}
 .ctop{width:100%;padding:14px 16px}
@@ -75,6 +104,21 @@ input,select{width:100%;margin:7px 0;padding:13px;border:0;border-radius:11px;ba
 <main id="a"></main>
 <button class="plus" id="o" aria-label="Thêm khoản chi">+</button>
 
+<!-- Day Gallery Modal -->
+<dialog id="dg">
+  <div class="dg-top">
+    <button id="dg-close" class="dg-close" aria-label="Đóng">✕</button>
+    <div>
+      <div class="small" id="dg-wd"></div>
+      <div class="dg-title" id="dg-date"></div>
+      <div class="dg-sum" id="dg-total"></div>
+    </div>
+    <div></div>
+  </div>
+  <div class="dg-grid" id="dg-grid"></div>
+  <button class="plus" id="dg-add" aria-label="Thêm khoản chi ngày này">+</button>
+</dialog>
+
 <dialog id="f">
   <h2 id="ft">Thêm khoản chi</h2>
   <div class="photo">
@@ -107,6 +151,7 @@ input,select{width:100%;margin:7px 0;padding:13px;border:0;border-radius:11px;ba
     <button id="cl">Đóng</button>
   </div>
 </dialog>
+
 <dialog id="cm">
   <div class="ctop"><button id="ccancel" class="pill">Hủy</button></div>
   <div id="vf">
@@ -129,6 +174,7 @@ const mo = n => Math.round(n).toLocaleString("vi-VN") + " đ";
 const pad = n => String(n).padStart(2, "0");
 const today = () => { const z = new Date(); return `${z.getFullYear()}-${pad(z.getMonth()+1)}-${pad(z.getDate())}`; };
 const fmtDay = d => d === today() ? "Hôm nay" : d.split("-").reverse().join("/");
+const WEEKDAYS = ["Chủ Nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"];
 
 /* ---------- IndexedDB ---------- */
 let db;
@@ -145,13 +191,14 @@ const put = r => wrap(store("readwrite").put(r));
 const remove = id => wrap(store("readwrite").delete(id));
 
 /* ---------- State ---------- */
-let list = [], tab = "l", cur = today().slice(0, 7), urls = [];
-let E = null, PH = null, V = null;
+let list = [], tab = "l", cur = today().slice(0, 7), urls = [], dgUrls = [];
+let E = null, PH = null, V = null, activeDay = null;
 
 async function load() {
   list = await getAll();
   list.sort((a, b) => b.d.localeCompare(a.d) || b.ts - a.ts);
   render();
+  if ($("dg").open && activeDay) openDayGallery(activeDay);
 }
 
 function sumWhere(fn) { return list.reduce((s, x) => fn(x) ? s + x.a : s, 0); }
@@ -164,21 +211,96 @@ function render() {
   $("tl").className = tab === "l" ? "on" : "";
   $("ts").className = tab === "s" ? "on" : "";
   $("tb").className = tab === "b" ? "on" : "";
-  $("a").innerHTML = tab === "l" ? renderList() : tab === "s" ? renderStats() : renderBackup();
+  $("a").innerHTML = tab === "l" ? renderCalendar() : tab === "s" ? renderStats() : renderBackup();
 }
 
-function renderList() {
-  if (!list.length) return '<div class="empty">Chưa có khoản chi.<br>Bấm + để thêm khoản đầu tiên.</div>';
-  const days = {};
-  list.forEach(x => (days[x.d] ||= []).push(x));
-  return Object.keys(days).map(d => {
-    const items = days[d].map(x => {
-      let img = "";
-      if (x.p) { const u = URL.createObjectURL(x.p); urls.push(u); img = `<img src="${u}" alt="">`; }
-      return `<div class="item" data-id="${esc(x.id)}">${img}<div class="grow"><div class="money">${mo(x.a)}</div><div class="note">${esc(x.n) || "Không ghi chú"}</div><span class="small">${esc(x.c)}</span></div></div>`;
-    }).join("");
-    return `<div class="day"><span>${fmtDay(d)}</span><span>${mo(days[d].reduce((s, x) => s + x.a, 0))}</span></div>${items}`;
-  }).join("");
+/* ---------- Calendar Home ---------- */
+function renderCalendar() {
+  const [cy, cm] = cur.split("-").map(Number);
+  const firstDay = new Date(cy, cm - 1, 1).getDay();
+  const offset = (firstDay + 6) % 7;
+  const daysInMonth = new Date(cy, cm, 0).getDate();
+  const td = today();
+
+  const byDay = {};
+  list.forEach(x => {
+    if (x.d.slice(0, 7) === cur) (byDay[x.d] ||= []).push(x);
+  });
+
+  let cells = "";
+  for (let i = 0; i < offset; i++) cells += `<div></div>`;
+
+  for (let d = 1; d <= daysInMonth; d++) {
+    const dateStr = `${cy}-${pad(cm)}-${pad(d)}`;
+    const items = byDay[dateStr] || [];
+    const has = items.length > 0;
+    const isTd = dateStr === td;
+    const isPastOrToday = dateStr <= td;
+
+    let inner = "";
+    if (has) {
+      const withPhoto = items.find(x => x.p);
+      if (withPhoto) {
+        const u = URL.createObjectURL(withPhoto.p);
+        urls.push(u);
+        inner += `<img src="${u}" alt="">`;
+      } else {
+        inner += `<span>•</span>`;
+      }
+      if (items.length > 1 || !withPhoto) {
+        inner += `<span class="cbadge">${withPhoto ? "+" + (items.length - 1) : items.length}</span>`;
+      }
+    } else if (isPastOrToday) {
+      inner = `+`;
+    }
+
+    cells += `<button type="button" class="cday ${has ? "has" : ""} ${isTd ? "td" : ""}" data-day="${dateStr}">
+      <div class="cring">${inner}</div>
+      <span class="cnum">${d}</span>
+      ${isTd ? '<span class="cdot"></span>' : ''}
+    </button>`;
+  }
+
+  return `<div class="cal-wrap">
+    <div class="cal-wm">${cm}</div>
+    <div class="cal-head">
+      <button type="button" onclick="shiftMonth(-1)" aria-label="Tháng trước">‹</button>
+      <span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span>CN</span>
+      <button type="button" onclick="shiftMonth(1)" aria-label="Tháng sau">›</button>
+    </div>
+    <div class="cal-grid">${cells}</div>
+    <div class="cal-foot">Tháng ${cm}/${cy} · Bấm vào ngày để xem ảnh hoặc thêm chi tiêu</div>
+  </div>`;
+}
+
+/* ---------- Day Gallery Modal ---------- */
+function openDayGallery(dateStr) {
+  activeDay = dateStr;
+  dgUrls.forEach(URL.revokeObjectURL); dgUrls = [];
+  const items = list.filter(x => x.d === dateStr);
+  const [y, m, d] = dateStr.split("-").map(Number);
+  const dtObj = new Date(y, m - 1, d);
+  const total = items.reduce((s, x) => s + x.a, 0);
+
+  $("dg-wd").textContent = WEEKDAYS[dtObj.getDay()];
+  $("dg-date").textContent = `${d} thg ${m}, ${y}`;
+  $("dg-total").textContent = `↗ ${mo(total)}`;
+
+  $("dg-grid").innerHTML = items.length ? items.map(x => {
+    let media = `<div class="dg-noimg">${esc(x.n) || "Không có ảnh"}</div>`;
+    if (x.p) {
+      const u = URL.createObjectURL(x.p);
+      dgUrls.push(u);
+      media = `<img src="${u}" alt="">`;
+    }
+    return `<div class="dg-card" data-id="${esc(x.id)}">
+      <span class="dg-cat">${esc(x.c)}</span>
+      ${media}
+      <span class="dg-amt">-${mo(x.a)}</span>
+    </div>`;
+  }).join("") : `<div class="empty" style="grid-column:1/-1">Ngày này chưa có khoản chi nào.</div>`;
+
+  if (!$("dg").open) $("dg").showModal();
 }
 
 function shiftMonth(k) {
@@ -232,16 +354,16 @@ function setPhoto(b) {
   if (b) { $("pv").src = URL.createObjectURL(b); }
   $("pv").hidden = $("rp").hidden = !b;
 }
-function prepareForm(x) {
+function prepareForm(x, defaultDate) {
   E = x || null;
   $("ft").textContent = x ? "Sửa khoản chi" : "Thêm khoản chi";
   $("amt").value = x ? x.a : "";
   $("nt").value = x ? x.n : "";
   $("ct").value = x ? x.c : "Ăn uống";
-  $("dt").value = x ? x.d : today();
+  $("dt").value = x ? x.d : (defaultDate || today());
   setPhoto(x ? x.p : null);
 }
-function openForm(x) { prepareForm(x); $("f").showModal(); }
+function openForm(x, defaultDate) { prepareForm(x, defaultDate); $("f").showModal(); }
 async function resize(file) {
   const bmp = await createImageBitmap(file);
   const w = Math.min(bmp.width, 1200), h = bmp.height * w / bmp.width;
@@ -388,10 +510,25 @@ $("del").onclick = async () => {
   await remove(V.id); $("v").close(); load();
 };
 $("imp").onchange = e => { const f = e.target.files[0]; e.target.value = ""; if (f) importData(f); };
+
 $("a").onclick = e => {
-  const it = e.target.closest(".item"); if (it) return showItem(it.dataset.id);
+  const cday = e.target.closest(".cday");
+  if (cday) {
+    const d = cday.dataset.day;
+    const hasItems = list.some(x => x.d === d);
+    if (hasItems) return openDayGallery(d);
+    prepareForm(null, d);
+    return openCam();
+  }
   if (e.target.id === "exp") exportData();
   if (e.target.id === "imb") $("imp").click();
+};
+
+$("dg-close").onclick = () => { activeDay = null; $("dg").close(); };
+$("dg-add").onclick = () => { prepareForm(null, activeDay); openCam(); };
+$("dg-grid").onclick = e => {
+  const card = e.target.closest(".dg-card");
+  if (card) showItem(card.dataset.id);
 };
 
 /* ---------- Init ---------- */
