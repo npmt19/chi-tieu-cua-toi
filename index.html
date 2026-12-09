@@ -1,9 +1,301 @@
-<!doctype html><html lang=vi><meta name=viewport content="width=device-width,initial-scale=1"><title>Chi tiêu của tôi</title><style>
-*{box-sizing:border-box}body{margin:auto;max-width:600px;padding:20px;background:#071426;color:#fff;font:16px Arial}button{border:0;border-radius:13px;padding:12px;background:#193657;color:#fff;font-weight:bold}.on,.save,.plus{background:#2f80ed}.box,.card{background:#10243d;border-radius:20px;padding:17px;margin:14px 0}.box b{font-size:28px}.tabs,.photo,menu{display:flex;gap:8px}.tabs button,.photo button,menu button{flex:1}.item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #29415c}.item img{width:68px;height:68px;object-fit:cover;border-radius:14px}.money{font-size:19px;font-weight:bold}.small{color:#9db0c7;font-size:13px;margin-top:5px}.plus{position:fixed;right:24px;bottom:65px;border-radius:50%;width:60px;height:60px;font-size:28px}dialog{background:#10243d;color:#fff;border:0;border-radius:20px;width:92%;max-width:430px}input,textarea,select{width:100%;margin:7px 0;padding:13px;border:0;border-radius:11px;background:#1b3656;color:#fff;font-size:16px}.empty{text-align:center;color:#9db0c7;padding:40px}#v img{width:100%;max-height:65vh;object-fit:contain;border-radius:15px}#v p{line-height:1.7}
-</style><div class=small>Chào buổi tối</div><h1>Chi tiêu của tôi</h1><div class=box>Đã chi hôm nay<br><b id=t>0 đ</b><div id=m class=small></div></div><div class=tabs><button id=l class=on>Chi tiêu</button><button id=q>Thống kê</button></div><main id=a></main><button class=plus id=o>+</button><dialog id=f><h2>Thêm khoản chi</h2><div class=photo><button id=c>📷 Chụp ảnh</button><button id=g>🖼️ Thư viện</button></div><input id=cam type=file accept="image/*" capture=environment hidden><input id=gal type=file accept="image/*" hidden><div id=nm class=small>Chưa chọn ảnh</div><input id=amt type=number placeholder="Số tiền (đ)"><input id=nt placeholder="Ghi chú"><select id=ct><option>Ăn uống</option><option>Đi lại</option><option>Mua sắm</option><option>Hóa đơn</option><option>Sức khỏe</option><option>Khác</option></select><menu><button id=x>Hủy</button><button id=sv class=save>Lưu</button></menu></dialog><dialog id=v><img id=vi><p id=info></p><button id=cl>Đóng</button></dialog><script>
-let d=JSON.parse(localStorage.expenses||"[]"),F=null,$=x=>document.getElementById(x),mo=n=>Number(n).toLocaleString("vi-VN")+" đ";
-function show(){let z=new Date(),t=0,n=0;d.forEach(x=>{let q=new Date(x.ts);if(q.toDateString()==z.toDateString())t+=+x.a;if(q.getMonth()==z.getMonth()&&q.getFullYear()==z.getFullYear())n+=+x.a});$("t").textContent=mo(t);$("m").textContent="Tháng này: "+mo(n);$("a").innerHTML=d.length?d.map((x,i)=>`<div class=item>${x.p?`<img src="${x.p}" onclick="see(${i})">`:""}<div><b>${mo(x.a)}</b><div>${x.n||"Không ghi chú"}</div><span class=small>${x.t} · ${x.c}</span></div></div>`).join(""):"<div class=empty>Chưa có khoản chi</div>"}
-function see(i){let x=d[i];$("vi").src=x.p;$("info").innerHTML=`<b>${mo(x.a)}</b><br>Hạng mục: ${x.c}<br>Ghi chú: ${x.n||"Không có"}<br>${x.t}`;$("v").showModal()}
-function resize(file,done){let r=new FileReader;r.onload=()=>{let im=new Image;im.onload=()=>{let w=Math.min(im.width,1200),h=im.height*w/im.width,cv=document.createElement("canvas");cv.width=w;cv.height=h;cv.getContext("2d").drawImage(im,0,0,w,h);done(cv.toDataURL("image/jpeg",.72))};im.src=r.result};r.readAsDataURL(file)}
-function pick(e){F=e.target.files[0];$("nm").textContent=F?F.name:"Chưa chọn ảnh"}$("o").onclick=()=>f.showModal();$("x").onclick=()=>f.close();$("c").onclick=()=>cam.click();$("g").onclick=()=>gal.click();cam.onchange=pick;gal.onchange=pick;$("sv").onclick=()=>{if(!amt.value)return alert("Nhập số tiền");let z={a:amt.value,n:nt.value,c:ct.value,ts:Date.now(),t:new Date().toLocaleString("vi-VN")};F?resize(F,p=>{z.p=p;d.unshift(z);localStorage.expenses=JSON.stringify(d);f.close();show();F=null}):(d.unshift(z),localStorage.expenses=JSON.stringify(d),f.close(),show())};$("cl").onclick=()=>v.close();$("l").onclick=()=>{l.className="on";q.className="";show()};$("q").onclick=()=>{q.className="on";l.className="";let s=d.reduce((x,y)=>x+ +y.a,0);$("a").innerHTML=`<div class=card>Tổng tất cả<h2>${mo(s)}</h2><div>${d.length} khoản chi</div></div>`};show()
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071426">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Chi tiêu của tôi</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:600px;padding:20px 20px 110px;background:#071426;color:#fff;font:16px/1.4 system-ui,Arial,sans-serif}
+button{border:0;border-radius:13px;padding:12px;background:#193657;color:#fff;font:inherit;font-weight:bold;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #6fb0ff;outline-offset:2px}
+.on,.save,.plus{background:#2f80ed}
+.danger{background:#6b2230}
+h1{margin:2px 0 0}
+.box,.card{background:#10243d;border-radius:20px;padding:17px;margin:14px 0}
+.box b{font-size:28px}
+.tabs,.photo,menu,.row{display:flex;gap:8px;padding:0;margin:8px 0 0}
+.tabs{margin-top:0}
+.tabs button,.photo button,menu button,.row button{flex:1}
+.day{display:flex;justify-content:space-between;margin:18px 0 2px;color:#9db0c7;font-size:14px}
+.item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #29415c;cursor:pointer}
+.item img{width:60px;height:60px;object-fit:cover;border-radius:14px}
+.item .grow{flex:1;min-width:0}
+.item .note{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.money{font-size:18px;font-weight:bold}
+.small{color:#9db0c7;font-size:13px}
+.plus{position:fixed;right:max(24px,calc(50% - 276px));bottom:calc(24px + env(safe-area-inset-bottom));border-radius:50%;width:60px;height:60px;font-size:28px;padding:0;box-shadow:0 6px 18px #0008}
+dialog{background:#10243d;color:#fff;border:0;border-radius:20px;width:92%;max-width:430px}
+dialog::backdrop{background:#000a}
+input,select{width:100%;margin:7px 0;padding:13px;border:0;border-radius:11px;background:#1b3656;color:#fff;font:inherit}
+.empty{text-align:center;color:#9db0c7;padding:40px}
+#vi,#pv{width:100%;max-height:50vh;object-fit:contain;border-radius:15px}
+#pv{max-height:160px;margin-top:8px}
+.bar{display:grid;grid-template-columns:90px 1fr auto;gap:10px;align-items:center;margin:10px 0;font-size:14px}
+.bar i{display:block;height:10px;border-radius:6px;background:#2f80ed;min-width:3px}
+.mnav{display:flex;align-items:center;justify-content:space-between}
+.mnav button{width:44px}
+.cols{display:flex;align-items:flex-end;gap:8px;height:120px;margin-top:10px}
+.cols div{flex:1;text-align:center;font-size:12px;color:#9db0c7}
+.cols i{display:block;background:#2f80ed;border-radius:6px 6px 0 0;margin-bottom:4px}
+.cols .cur i{background:#6fb0ff}
+</style>
+</head>
+<body>
+<div class="small" id="hi"></div>
+<h1>Chi tiêu của tôi</h1>
+<div class="box">Đã chi hôm nay<br><b id="t">0 đ</b><div id="m" class="small"></div></div>
+<div class="tabs">
+  <button id="tl" class="on">Chi tiêu</button>
+  <button id="ts">Thống kê</button>
+  <button id="tb">Sao lưu</button>
+</div>
+<main id="a"></main>
+<button class="plus" id="o" aria-label="Thêm khoản chi">+</button>
+
+<dialog id="f">
+  <h2 id="ft">Thêm khoản chi</h2>
+  <div class="photo">
+    <button id="c" type="button">📷 Chụp ảnh</button>
+    <button id="g" type="button">🖼️ Thư viện</button>
+  </div>
+  <input id="cam" type="file" accept="image/*" capture="environment" hidden>
+  <input id="gal" type="file" accept="image/*" hidden>
+  <img id="pv" alt="" hidden>
+  <button id="rp" type="button" hidden style="margin-top:8px;width:100%">Bỏ ảnh</button>
+  <input id="amt" type="number" inputmode="numeric" min="0" placeholder="Số tiền (đ)">
+  <input id="nt" placeholder="Ghi chú">
+  <select id="ct">
+    <option>Ăn uống</option><option>Đi lại</option><option>Mua sắm</option>
+    <option>Hóa đơn</option><option>Sức khỏe</option><option>Khác</option>
+  </select>
+  <input id="dt" type="date">
+  <menu>
+    <button id="x" type="button">Hủy</button>
+    <button id="sv" type="button" class="save">Lưu</button>
+  </menu>
+</dialog>
+
+<dialog id="v">
+  <img id="vi" alt="" hidden>
+  <p id="info"></p>
+  <div class="row">
+    <button id="ed">Sửa</button>
+    <button id="del" class="danger">Xóa</button>
+    <button id="cl">Đóng</button>
+  </div>
+</dialog>
+<input id="imp" type="file" accept="application/json,.json" hidden>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mo = n => Math.round(n).toLocaleString("vi-VN") + " đ";
+const pad = n => String(n).padStart(2, "0");
+const today = () => { const z = new Date(); return `${z.getFullYear()}-${pad(z.getMonth()+1)}-${pad(z.getDate())}`; };
+const fmtDay = d => d === today() ? "Hôm nay" : d.split("-").reverse().join("/");
+
+/* ---------- IndexedDB ---------- */
+let db;
+const open = () => new Promise((ok, err) => {
+  const r = indexedDB.open("chitieu", 1);
+  r.onupgradeneeded = () => r.result.createObjectStore("e", { keyPath: "id" });
+  r.onsuccess = () => ok(r.result);
+  r.onerror = () => err(r.error);
+});
+const store = mode => db.transaction("e", mode).objectStore("e");
+const wrap = req => new Promise((ok, err) => { req.onsuccess = () => ok(req.result); req.onerror = () => err(req.error); });
+const getAll = () => wrap(store("readonly").getAll());
+const put = r => wrap(store("readwrite").put(r));
+const remove = id => wrap(store("readwrite").delete(id));
+
+/* ---------- State ---------- */
+let list = [], tab = "l", cur = today().slice(0, 7), urls = [];
+let E = null, PH = null, V = null;
+
+async function load() {
+  list = await getAll();
+  list.sort((a, b) => b.d.localeCompare(a.d) || b.ts - a.ts);
+  render();
+}
+
+function sumWhere(fn) { return list.reduce((s, x) => fn(x) ? s + x.a : s, 0); }
+
+function render() {
+  urls.forEach(URL.revokeObjectURL); urls = [];
+  const td = today();
+  $("t").textContent = mo(sumWhere(x => x.d === td));
+  $("m").textContent = "Tháng này: " + mo(sumWhere(x => x.d.slice(0, 7) === td.slice(0, 7)));
+  $("tl").className = tab === "l" ? "on" : "";
+  $("ts").className = tab === "s" ? "on" : "";
+  $("tb").className = tab === "b" ? "on" : "";
+  $("a").innerHTML = tab === "l" ? renderList() : tab === "s" ? renderStats() : renderBackup();
+}
+
+function renderList() {
+  if (!list.length) return '<div class="empty">Chưa có khoản chi.<br>Bấm + để thêm khoản đầu tiên.</div>';
+  const days = {};
+  list.forEach(x => (days[x.d] ||= []).push(x));
+  return Object.keys(days).map(d => {
+    const items = days[d].map(x => {
+      let img = "";
+      if (x.p) { const u = URL.createObjectURL(x.p); urls.push(u); img = `<img src="${u}" alt="">`; }
+      return `<div class="item" data-id="${esc(x.id)}">${img}<div class="grow"><div class="money">${mo(x.a)}</div><div class="note">${esc(x.n) || "Không ghi chú"}</div><span class="small">${esc(x.c)}</span></div></div>`;
+    }).join("");
+    return `<div class="day"><span>${fmtDay(d)}</span><span>${mo(days[d].reduce((s, x) => s + x.a, 0))}</span></div>${items}`;
+  }).join("");
+}
+
+function shiftMonth(k) {
+  let [y, m] = cur.split("-").map(Number);
+  m += k; if (m < 1) { m = 12; y--; } if (m > 12) { m = 1; y++; }
+  cur = `${y}-${pad(m)}`; render();
+}
+
+function renderStats() {
+  const rows = list.filter(x => x.d.slice(0, 7) === cur);
+  const total = rows.reduce((s, x) => s + x.a, 0);
+  const cats = {};
+  rows.forEach(x => cats[x.c] = (cats[x.c] || 0) + x.a);
+  const sorted = Object.entries(cats).sort((a, b) => b[1] - a[1]);
+  const max = sorted.length ? sorted[0][1] : 1;
+  const bars = sorted.length
+    ? sorted.map(([c, v]) => `<div class="bar"><span>${esc(c)}</span><i style="width:${v / max * 100}%"></i><span>${mo(v)}</span></div>`).join("")
+    : '<div class="empty">Tháng này chưa có khoản chi</div>';
+
+  const [cy, cm] = cur.split("-").map(Number);
+  const months = [];
+  for (let i = 5; i >= 0; i--) {
+    const dte = new Date(cy, cm - 1 - i, 1);
+    const key = `${dte.getFullYear()}-${pad(dte.getMonth() + 1)}`;
+    months.push({ key, label: "T" + (dte.getMonth() + 1), v: sumWhere(x => x.d.slice(0, 7) === key) });
+  }
+  const mm = Math.max(...months.map(x => x.v), 1);
+  const cols = months.map(x => `<div class="${x.key === cur ? "cur" : ""}"><i style="height:${Math.max(x.v / mm * 90, x.v ? 3 : 0)}px"></i>${x.label}</div>`).join("");
+
+  return `<div class="card">
+    <div class="mnav"><button onclick="shiftMonth(-1)" aria-label="Tháng trước">‹</button><b>Tháng ${cm}/${cy}</b><button onclick="shiftMonth(1)" aria-label="Tháng sau">›</button></div>
+    <h2 style="margin:12px 0 0">${mo(total)}</h2>
+    <div class="small">${rows.length} khoản chi</div>
+  </div>
+  <div class="card"><b>Theo hạng mục</b>${bars}</div>
+  <div class="card"><b>6 tháng gần nhất</b><div class="cols">${cols}</div></div>`;
+}
+
+function renderBackup() {
+  return `<div class="card">
+    <b>Sao lưu dữ liệu</b>
+    <p class="small">Dữ liệu chỉ nằm trong trình duyệt của máy này. Xóa dữ liệu trình duyệt hoặc đổi máy là mất, nên thỉnh thoảng hãy xuất file để giữ.</p>
+    <div class="row"><button id="exp" class="save">Xuất file</button><button id="imb">Nhập file</button></div>
+    <p class="small">${list.length} khoản chi đang lưu.</p>
+  </div>`;
+}
+
+/* ---------- Form ---------- */
+function setPhoto(b) {
+  PH = b;
+  if (b) { $("pv").src = URL.createObjectURL(b); }
+  $("pv").hidden = $("rp").hidden = !b;
+}
+function openForm(x) {
+  E = x || null;
+  $("ft").textContent = x ? "Sửa khoản chi" : "Thêm khoản chi";
+  $("amt").value = x ? x.a : "";
+  $("nt").value = x ? x.n : "";
+  $("ct").value = x ? x.c : "Ăn uống";
+  $("dt").value = x ? x.d : today();
+  setPhoto(x ? x.p : null);
+  $("f").showModal();
+}
+async function resize(file) {
+  const bmp = await createImageBitmap(file);
+  const w = Math.min(bmp.width, 1200), h = bmp.height * w / bmp.width;
+  const cv = document.createElement("canvas"); cv.width = w; cv.height = h;
+  cv.getContext("2d").drawImage(bmp, 0, 0, w, h);
+  return new Promise(ok => cv.toBlob(ok, "image/jpeg", .72));
+}
+async function pick(e) {
+  const file = e.target.files[0]; e.target.value = "";
+  if (!file) return;
+  try { setPhoto(await resize(file)); } catch { alert("Không đọc được ảnh này."); }
+}
+async function save() {
+  const a = Number($("amt").value);
+  if (!(a > 0)) return alert("Nhập số tiền lớn hơn 0");
+  const r = E ? { ...E } : { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 8), ts: Date.now() };
+  Object.assign(r, { a, n: $("nt").value.trim(), c: $("ct").value, d: $("dt").value || today(), p: PH || null });
+  try { await put(r); } catch { return alert("Không lưu được. Bộ nhớ trình duyệt có thể đã đầy."); }
+  $("f").close(); await load();
+}
+
+/* ---------- Detail ---------- */
+function showItem(id) {
+  V = list.find(x => x.id === id); if (!V) return;
+  $("vi").hidden = !V.p;
+  if (V.p) $("vi").src = URL.createObjectURL(V.p);
+  $("info").innerHTML = `<b>${mo(V.a)}</b><br>Hạng mục: ${esc(V.c)}<br>Ghi chú: ${esc(V.n) || "Không có"}<br>Ngày: ${fmtDay(V.d)}`;
+  $("v").showModal();
+}
+
+/* ---------- Backup ---------- */
+const toDataURL = b => new Promise(ok => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(b); });
+async function exportData() {
+  const items = await Promise.all(list.map(async x => ({ ...x, p: x.p ? await toDataURL(x.p) : null })));
+  const blob = new Blob([JSON.stringify({ v: 1, items })], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = `chitieu-${today()}.json`; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+async function importData(file) {
+  try {
+    const data = JSON.parse(await file.text());
+    if (!Array.isArray(data.items)) throw 0;
+    if (!confirm(`Nhập ${data.items.length} khoản chi? Khoản trùng sẽ được ghi đè.`)) return;
+    for (const x of data.items) {
+      if (!x.id || !(x.a > 0) || !x.d) continue;
+      x.p = x.p ? await (await fetch(x.p)).blob() : null;
+      await put(x);
+    }
+    await load(); alert("Đã nhập xong.");
+  } catch { alert("File không hợp lệ."); }
+}
+
+/* ---------- Events ---------- */
+$("tl").onclick = () => { tab = "l"; render(); };
+$("ts").onclick = () => { tab = "s"; render(); };
+$("tb").onclick = () => { tab = "b"; render(); };
+$("o").onclick = () => openForm();
+$("x").onclick = () => $("f").close();
+$("sv").onclick = save;
+$("c").onclick = () => $("cam").click();
+$("g").onclick = () => $("gal").click();
+$("cam").onchange = $("gal").onchange = pick;
+$("rp").onclick = () => setPhoto(null);
+$("cl").onclick = () => $("v").close();
+$("ed").onclick = () => { $("v").close(); openForm(V); };
+$("del").onclick = async () => {
+  if (!confirm("Xóa khoản chi này?")) return;
+  await remove(V.id); $("v").close(); load();
+};
+$("imp").onchange = e => { const f = e.target.files[0]; e.target.value = ""; if (f) importData(f); };
+$("a").onclick = e => {
+  const it = e.target.closest(".item"); if (it) return showItem(it.dataset.id);
+  if (e.target.id === "exp") exportData();
+  if (e.target.id === "imb") $("imp").click();
+};
+
+/* ---------- Init ---------- */
+(async () => {
+  const h = new Date().getHours();
+  $("hi").textContent = h < 11 ? "Chào buổi sáng" : h < 14 ? "Chào buổi trưa" : h < 18 ? "Chào buổi chiều" : "Chào buổi tối";
+  try { db = await open(); } catch { $("a").innerHTML = '<div class="empty">Trình duyệt không cho lưu dữ liệu (có thể đang ở chế độ ẩn danh).</div>'; return; }
+  if (navigator.storage?.persist) navigator.storage.persist();
+  await load();
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+})();
 </script>
+</body>
+</html>
