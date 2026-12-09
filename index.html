@@ -36,21 +36,23 @@ input,select{width:100%;margin:7px 0;padding:13px;border:0;border-radius:11px;ba
 .cols i{display:block;background:#2f80ed;border-radius:6px 6px 0 0;margin-bottom:4px}
 .cols .cur i{background:#6fb0ff}
 
-/* ---------- Category Manager ---------- */
+/* ---------- Category Manager & Icon Picker ---------- */
 .cat-mgr-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
 .cat-add-form{display:flex;gap:8px;align-items:center}
-.cat-icon-inp{width:64px;flex:none;margin:0;padding:10px;text-align:center;font-size:18px;border-radius:12px}
+.cat-icon-trigger{width:54px;height:44px;flex:none;margin:0;padding:0;border-radius:12px;background:#1b3656;border:1px solid #ffffff1c;font-size:20px;display:grid;place-items:center}
 .cat-name-inp{flex:1;margin:0;padding:10px 12px;border-radius:12px}
-.cat-list{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.icon-picker-panel{margin-top:10px;background:#0b1b30;border:1px solid #ffffff18;border-radius:16px;padding:10px}
+.icon-picker-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;max-height:176px;overflow-y:auto;padding-right:2px}
+.icon-opt{padding:7px 0;border-radius:10px;background:#162e4b;font-size:18px;line-height:1;display:grid;place-items:center;font-weight:normal}
+.icon-opt.active{background:#2f80ed;outline:2px solid #9ec8ff}
+.cat-list{display:flex;flex-direction:column;gap:8px;margin-top:12px;max-height:36vh;overflow-y:auto}
 .cat-item{display:flex;align-items:center;gap:8px;background:#162f4e;border:1px solid #ffffff12;border-radius:14px;padding:8px 10px}
-.cat-item-icon{width:42px;flex:none;margin:0;padding:6px;text-align:center;font-size:17px;border-radius:10px;background:#1e3f68}
+.cat-item-icon-btn{width:42px;height:38px;flex:none;margin:0;padding:0;border-radius:10px;background:#1e3f68;border:1px solid #ffffff16;font-size:18px;display:grid;place-items:center}
 .cat-item-name{flex:1;min-width:0;margin:0;padding:7px 10px;font-size:14px;border-radius:10px;background:#1e3f68}
 .cat-item-acts{display:flex;gap:5px;flex:none}
 .cat-mini-btn{padding:7px 10px;border-radius:10px;font-size:12px;background:#234975}
 .cat-mini-btn.save-c{background:#2f80ed}
 .cat-mini-btn.del-c{background:#6b2230}
-.cat-quick-icons{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.cat-q-btn{padding:5px 9px;border-radius:9px;font-size:15px;background:#183152}
 
 /* ---------- Calendar View ---------- */
 .cal-wrap{position:relative;background:#10243d;border-radius:24px;padding:16px 12px 20px;margin:14px 0;overflow:hidden}
@@ -128,7 +130,7 @@ input,select{width:100%;margin:7px 0;padding:13px;border:0;border-radius:11px;ba
 .ef-key.ok{grid-row:span 2;background:#d96b6b;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:14px;font-weight:700}
 .ef-key.ok svg{width:20px;height:20px;stroke:#fff;stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
 
-/* ---------- Detail / Viewer Modal ---------- */
+/* ---------- Detail / Viewer Modal (Swipeable across Day Items) ---------- */
 #v{width:100%;max-width:520px;height:100dvh;max-height:none;margin:0 auto;border-radius:0;background:#101012;color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom));overflow-y:auto}
 #v::backdrop{background:#000c}
 #v[open]{display:flex;flex-direction:column;justify-content:space-between;gap:12px}
@@ -140,8 +142,8 @@ input,select{width:100%;margin:7px 0;padding:13px;border:0;border-radius:11px;ba
 .vd-x{width:42px;height:42px;border-radius:50%;background:#1e1e22;border:1px solid #ffffff14;color:#fff;padding:0;font-size:18px;display:grid;place-items:center}
 .vd-time-wrap{text-align:center}
 .vd-time{display:inline-flex;align-items:center;gap:6px;background:#1c1c20;border:1px solid #ffffff12;color:#b8b8c2;border-radius:999px;padding:6px 14px;font-size:13px}
-.vd-stage{position:relative;flex:1;min-height:260px;max-height:58svh;width:100%;border-radius:26px;overflow:hidden;background:#18181c;display:flex;flex-direction:column;justify-content:space-between;padding:14px}
-.vd-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.vd-stage{position:relative;flex:1;min-height:260px;max-height:58svh;width:100%;border-radius:26px;overflow:hidden;background:#18181c;display:flex;flex-direction:column;justify-content:space-between;padding:14px;touch-action:pan-y;transition:transform .2s ease,opacity .2s ease;user-select:none}
+.vd-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none}
 .vd-scrim{position:absolute;inset:0;background:linear-gradient(to bottom,#0005 0%,#0002 40%,#000b 100%);z-index:1;pointer-events:none}
 .vd-tags{position:relative;z-index:2;display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
 .vd-cat{background:#4d7c58d9;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700}
@@ -152,7 +154,9 @@ input,select{width:100%;margin:7px 0;padding:13px;border:0;border-radius:11px;ba
 .vd-amt{font-size:30px;font-weight:800;color:#fff;letter-spacing:.3px}
 .vd-unit{font-size:20px;font-weight:700;color:#d1d1d6}
 .vd-note{margin-top:4px;font-size:14px;color:#e5e5ea;word-break:break-word}
-.vd-foot{text-align:center}
+.vd-foot{display:flex;align-items:center;justify-content:center;gap:10px}
+.vd-nav-btn{background:#1c1c20;border:1px solid #ffffff16;color:#e5e5ea;border-radius:12px;padding:6px 12px;font-size:13px}
+.vd-nav-btn:disabled{opacity:.35;cursor:default}
 .vd-badge{display:inline-flex;align-items:center;gap:6px;background:#1c1c20;border:1px solid #ffffff12;color:#b8b8c2;border-radius:12px;padding:6px 12px;font-size:13px;font-weight:600}
 
 /* ---------- Camera Modal ---------- */
@@ -279,31 +283,25 @@ input,select{width:100%;margin:7px 0;padding:13px;border:0;border-radius:11px;ba
   </div>
 </dialog>
 
-<!-- Category Manager Modal -->
+<!-- Category Manager Modal with Full Icon Picker -->
 <dialog id="cmgr">
   <div class="cat-mgr-top">
     <b>Quản lý hạng mục</b>
     <button type="button" id="cmgr-close" style="padding:7px 12px;font-size:13px">Xong</button>
   </div>
   <div class="cat-add-form">
-    <input id="new-cat-icon" class="cat-icon-inp" value="☕" maxlength="4" aria-label="Icon hạng mục">
+    <button type="button" id="new-cat-icon-btn" class="cat-icon-trigger" title="Chọn icon">☕</button>
     <input id="new-cat-name" class="cat-name-inp" placeholder="Tên hạng mục mới..." maxlength="30">
     <button type="button" id="add-cat-btn" class="save" style="padding:10px 14px;font-size:13px">Thêm</button>
   </div>
-  <div class="cat-quick-icons" id="cat-quick-icons">
-    <button type="button" class="cat-q-btn" data-ic="☕">☕</button>
-    <button type="button" class="cat-q-btn" data-ic="🏠">🏠</button>
-    <button type="button" class="cat-q-btn" data-ic="🎮">🎮</button>
-    <button type="button" class="cat-q-btn" data-ic="📚">📚</button>
-    <button type="button" class="cat-q-btn" data-ic="🎁">🎁</button>
-    <button type="button" class="cat-q-btn" data-ic="🐾">🐾</button>
-    <button type="button" class="cat-q-btn" data-ic="💇">💇</button>
-    <button type="button" class="cat-q-btn" data-ic="⚡">⚡</button>
+  <div class="icon-picker-panel" id="icon-picker-panel">
+    <div class="small" style="margin-bottom:6px" id="icon-picker-hint">Chọn icon cho hạng mục mới:</div>
+    <div class="icon-picker-grid" id="icon-picker-grid"></div>
   </div>
   <div class="cat-list" id="cat-list"></div>
 </dialog>
 
-<!-- Detail / Viewer Modal -->
+<!-- Detail / Viewer Modal (Swipe left/right between expenses of the day) -->
 <dialog id="v">
   <div class="vd-top">
     <div class="vd-acts">
@@ -317,7 +315,7 @@ input,select{width:100%;margin:7px 0;padding:13px;border:0;border-radius:11px;ba
     <div class="vd-time" id="vd-time">📅 ngày 9 tháng 12, 2026</div>
   </div>
 
-  <div class="vd-stage">
+  <div class="vd-stage" id="vd-stage">
     <img id="vi" class="vd-img" alt="" hidden>
     <div class="vd-scrim" id="vd-scrim" hidden></div>
     <div class="vd-tags">
@@ -335,7 +333,9 @@ input,select{width:100%;margin:7px 0;padding:13px;border:0;border-radius:11px;ba
   </div>
 
   <div class="vd-foot">
+    <button type="button" id="vd-prev" class="vd-nav-btn" aria-label="Khoản chi trước">‹ Trước</button>
     <span class="vd-badge" id="vd-counter">🖼️ 1/1</span>
+    <button type="button" id="vd-next" class="vd-nav-btn" aria-label="Khoản chi tiếp theo">Sau ›</button>
   </div>
 </dialog>
 
@@ -371,6 +371,11 @@ const DEFAULT_CATS = [
   { name: "Sức khỏe", icon: "💊" },
   { name: "Khác", icon: "📌" }
 ];
+const ICON_CHOICES = [
+  "🛒","🍜","☕","🧋","🍱","🍕","🍻","🍰","🛵","🚗","⛽","🚕","🚆","✈️","🛍️","👕",
+  "👟","💄","📱","💻","🏠","🛋️","⚡","💧","🌐","🧾","💊","🏥","🏋️","💇","📚","🎓",
+  "🎮","🎬","🎵","🎁","💐","🐾","👶","💼","💰","🏦","📈","🔧","🧹","🧳","🌞","📌"
+];
 const CAT_STORAGE_KEY = "chitieu_cats_v1";
 
 /* ---------- IndexedDB ---------- */
@@ -401,6 +406,9 @@ function loadCats() {
   return DEFAULT_CATS.map(c => ({ ...c }));
 }
 let cats = loadCats();
+let newCatIcon = "☕";
+// pickerTarget: { type: "new" } | { type: "row", idx: number }
+let pickerTarget = { type: "new" };
 
 function getCatIcon(name) {
   const found = cats.find(c => c.name === name);
@@ -424,6 +432,7 @@ function persistCats() {
   try { localStorage.setItem(CAT_STORAGE_KEY, JSON.stringify(cats)); } catch {}
   rebuildCategorySelect($("ct").value);
   renderCatManagerList();
+  renderIconPicker();
   render();
 }
 
@@ -590,11 +599,31 @@ function renderBackup() {
   </div>`;
 }
 
-/* ---------- Category Manager Logic ---------- */
+/* ---------- Category Manager & Icon Picker Logic ---------- */
+function getActivePickerIcon() {
+  if (pickerTarget.type === "row") {
+    const c = cats[pickerTarget.idx];
+    return c ? c.icon : "📌";
+  }
+  return newCatIcon;
+}
+
+function renderIconPicker() {
+  const activeIc = getActivePickerIcon();
+  if (pickerTarget.type === "row" && cats[pickerTarget.idx]) {
+    $("icon-picker-hint").textContent = `Chọn icon cho "${cats[pickerTarget.idx].name}":`;
+  } else {
+    $("icon-picker-hint").textContent = "Chọn icon cho hạng mục mới:";
+  }
+  $("icon-picker-grid").innerHTML = ICON_CHOICES.map(ic =>
+    `<button type="button" class="icon-opt ${ic === activeIc ? "active" : ""}" data-ic="${ic}">${ic}</button>`
+  ).join("");
+}
+
 function renderCatManagerList() {
   $("cat-list").innerHTML = cats.length ? cats.map((c, idx) => `
     <div class="cat-item" data-idx="${idx}">
-      <input class="cat-item-icon" value="${esc(c.icon)}" maxlength="4" aria-label="Icon ${esc(c.name)}">
+      <button type="button" class="cat-item-icon-btn" data-act="pick-icon" title="Đổi icon">${esc(c.icon)}</button>
       <input class="cat-item-name" value="${esc(c.name)}" maxlength="30" aria-label="Tên hạng mục ${esc(c.name)}">
       <div class="cat-item-acts">
         <button type="button" class="cat-mini-btn save-c" data-act="save">Lưu</button>
@@ -605,20 +634,38 @@ function renderCatManagerList() {
 }
 
 function openCatManager() {
+  pickerTarget = { type: "new" };
   $("new-cat-name").value = "";
+  $("new-cat-icon-btn").textContent = newCatIcon;
+  renderIconPicker();
   renderCatManagerList();
   if (!$("cmgr").open) $("cmgr").showModal();
 }
 
+function applyPickedIcon(ic) {
+  if (pickerTarget.type === "row") {
+    const idx = pickerTarget.idx;
+    if (cats[idx]) {
+      cats[idx].icon = ic;
+      persistCats();
+    }
+  } else {
+    newCatIcon = ic;
+    $("new-cat-icon-btn").textContent = ic;
+    renderIconPicker();
+  }
+}
+
 function addCategory() {
   const name = $("new-cat-name").value.trim();
-  const icon = $("new-cat-icon").value.trim() || "📌";
+  const icon = newCatIcon || "📌";
   if (!name) return alert("Nhập tên hạng mục trước đã.");
   if (cats.some(c => c.name.toLowerCase() === name.toLowerCase())) {
     return alert("Hạng mục này đã tồn tại.");
   }
   cats.push({ name, icon });
   $("new-cat-name").value = "";
+  pickerTarget = { type: "new" };
   persistCats();
   rebuildCategorySelect(name);
 }
@@ -635,7 +682,7 @@ async function renameExpensesCategory(oldName, newName) {
 async function saveCategoryRow(idx, rowEl) {
   const current = cats[idx];
   if (!current) return;
-  const newIcon = rowEl.querySelector(".cat-item-icon").value.trim() || "📌";
+  const newIcon = current.icon || "📌";
   const newName = rowEl.querySelector(".cat-item-name").value.trim();
   if (!newName) return alert("Tên hạng mục không được để trống.");
   const dup = cats.some((c, i) => i !== idx && c.name.toLowerCase() === newName.toLowerCase());
@@ -653,6 +700,9 @@ function deleteCategoryRow(idx) {
   const target = cats[idx];
   if (!target) return;
   if (!confirm(`Xóa hạng mục "${target.name}"? Các khoản chi cũ vẫn giữ nguyên tên hạng mục.`)) return;
+  if (pickerTarget.type === "row" && pickerTarget.idx === idx) {
+    pickerTarget = { type: "new" };
+  }
   cats.splice(idx, 1);
   persistCats();
 }
@@ -745,7 +795,9 @@ async function save() {
   $("f").close(); await load();
 }
 
-/* ---------- Detail / Viewer ---------- */
+/* ---------- Detail / Viewer (Swipe Left/Right Across Day Items) ---------- */
+let dayViewerItems = [], dayViewerIdx = -1;
+
 function fmtFullDate(d, ts) {
   const [y, m, day] = d.split("-").map(Number);
   let timeStr = "";
@@ -755,9 +807,25 @@ function fmtFullDate(d, ts) {
   }
   return `${timeStr}ngày ${day} tháng ${m}, ${y}`;
 }
-function showItem(id) {
-  V = list.find(x => x.id === id); if (!V) return;
+
+function renderViewerItem(item, dir) {
+  if (!item) return;
+  V = item;
   if (viUrl) { URL.revokeObjectURL(viUrl); viUrl = null; }
+
+  const stage = $("vd-stage");
+  if (dir) {
+    stage.style.transition = "none";
+    stage.style.transform = `translateX(${dir * 28}px)`;
+    stage.style.opacity = "0.25";
+    void stage.offsetWidth;
+    stage.style.transition = "transform .2s ease,opacity .2s ease";
+    stage.style.transform = "translateX(0)";
+    stage.style.opacity = "1";
+  } else {
+    stage.style.transform = "";
+    stage.style.opacity = "1";
+  }
 
   const hasPhoto = Boolean(V.p);
   $("vi").hidden = $("vd-scrim").hidden = !hasPhoto;
@@ -772,12 +840,61 @@ function showItem(id) {
   $("vd-amt").textContent = numFmt(V.a);
   $("vd-note").textContent = V.n || "Không ghi chú";
 
-  const dayItems = list.filter(x => x.d === V.d);
-  const idx = dayItems.findIndex(x => x.id === V.id);
-  $("vd-counter").textContent = `🖼️ ${idx >= 0 ? idx + 1 : 1}/${Math.max(dayItems.length, 1)}`;
+  const totalInDay = dayViewerItems.length || 1;
+  const pos = dayViewerIdx >= 0 ? dayViewerIdx + 1 : 1;
+  $("vd-counter").textContent = `🖼️ ${pos}/${totalInDay}`;
+  $("vd-prev").disabled = dayViewerIdx <= 0;
+  $("vd-next").disabled = dayViewerIdx < 0 || dayViewerIdx >= dayViewerItems.length - 1;
+}
 
+function showItem(id, dir = 0) {
+  const target = list.find(x => x.id === id);
+  if (!target) return;
+  dayViewerItems = list.filter(x => x.d === target.d);
+  dayViewerIdx = dayViewerItems.findIndex(x => x.id === target.id);
+  renderViewerItem(target, dir);
   if (!$("v").open) $("v").showModal();
 }
+
+function stepDayItem(delta) {
+  const nextIdx = dayViewerIdx + delta;
+  if (nextIdx < 0 || nextIdx >= dayViewerItems.length) return;
+  dayViewerIdx = nextIdx;
+  renderViewerItem(dayViewerItems[dayViewerIdx], delta > 0 ? 1 : -1);
+}
+
+// Swipe left/right on viewer stage
+let swipeStartX = 0, swipeStartY = 0, swiping = false;
+$("vd-stage").addEventListener("touchstart", e => {
+  if (e.touches.length !== 1) return;
+  swipeStartX = e.touches[0].clientX;
+  swipeStartY = e.touches[0].clientY;
+  swiping = true;
+}, { passive: true });
+
+$("vd-stage").addEventListener("touchmove", e => {
+  if (!swiping || e.touches.length !== 1) return;
+  const dx = e.touches[0].clientX - swipeStartX;
+  const dy = e.touches[0].clientY - swipeStartY;
+  if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 10) {
+    $("vd-stage").style.transition = "none";
+    $("vd-stage").style.transform = `translateX(${dx * 0.35}px)`;
+  }
+}, { passive: true });
+
+$("vd-stage").addEventListener("touchend", e => {
+  if (!swiping) return;
+  swiping = false;
+  const endX = e.changedTouches[0].clientX;
+  const dx = endX - swipeStartX;
+  $("vd-stage").style.transition = "transform .2s ease,opacity .2s ease";
+  $("vd-stage").style.transform = "translateX(0)";
+  if (Math.abs(dx) > 48) {
+    // Vuốt sang trái (dx < 0) -> xem chi tiêu tiếp theo (+1); vuốt sang phải (dx > 0) -> chi tiêu phía trước (-1)
+    if (dx < 0) stepDayItem(1);
+    else stepDayItem(-1);
+  }
+}, { passive: true });
 
 /* ---------- Backup ---------- */
 const toDataURL = b => new Promise(ok => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(b); });
@@ -901,15 +1018,26 @@ $("open-cat-mgr").onclick = openCatManager;
 $("cmgr-close").onclick = () => $("cmgr").close();
 $("add-cat-btn").onclick = addCategory;
 $("new-cat-name").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); addCategory(); } });
-$("cat-quick-icons").onclick = e => {
-  const b = e.target.closest("[data-ic]");
-  if (b) $("new-cat-icon").value = b.dataset.ic;
+$("new-cat-icon-btn").onclick = () => {
+  pickerTarget = { type: "new" };
+  renderIconPicker();
+};
+$("icon-picker-grid").onclick = e => {
+  const b = e.target.closest(".icon-opt[data-ic]");
+  if (b) applyPickedIcon(b.dataset.ic);
 };
 $("cat-list").onclick = e => {
+  const row = e.target.closest(".cat-item");
+  if (!row) return;
+  const idx = Number(row.dataset.idx);
+  const iconBtn = e.target.closest(".cat-item-icon-btn");
+  if (iconBtn) {
+    pickerTarget = { type: "row", idx };
+    renderIconPicker();
+    return;
+  }
   const btn = e.target.closest("button[data-act]");
   if (!btn) return;
-  const row = btn.closest(".cat-item");
-  const idx = Number(row.dataset.idx);
   if (btn.dataset.act === "save") saveCategoryRow(idx, row);
   else if (btn.dataset.act === "del") deleteCategoryRow(idx);
 };
@@ -918,6 +1046,8 @@ $("keypad").onclick = e => {
   if (b) pressKey(b.dataset.k);
 };
 $("cl").onclick = () => $("v").close();
+$("vd-prev").onclick = () => stepDayItem(-1);
+$("vd-next").onclick = () => stepDayItem(1);
 $("ed").onclick = () => { $("v").close(); openForm(V); };
 $("del").onclick = async () => {
   if (!confirm("Xóa khoản chi này?")) return;
