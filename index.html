@@ -209,7 +209,6 @@ input,select{width:100%;margin:7px 0;padding:13px;border:0;border-radius:11px;ba
 .acc-edit-form{display:flex;gap:8px;align-items:center;margin-top:10px}
 .acc-edit-form input{flex:1;margin:0;padding:10px 12px;border-radius:12px}
 
-
 .top-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .top-head-left{flex:1;min-width:0}
 .top-av-btn{flex:none;width:48px;height:48px;border-radius:50%;padding:0;background:#193657;border:2px solid #6fb0ff88;display:grid;place-items:center;overflow:hidden;box-shadow:0 4px 12px #0006}
@@ -219,9 +218,30 @@ input,select{width:100%;margin:7px 0;padding:13px;border:0;border-radius:11px;ba
 .acc-av-prev{width:54px;height:54px;border-radius:50%;background:#1e3f68;border:2px solid #6fb0ff66;display:grid;place-items:center;overflow:hidden;flex:none;font-size:24px}
 .acc-av-prev img{width:100%;height:100%;object-fit:cover;display:block}
 
+/* ---------- Roast / Sassy Feedback Popup ---------- */
+.roast-toast{position:fixed;left:50%;top:max(18px,env(safe-area-inset-top));transform:translate(-50%,-130%);width:min(calc(100% - 28px),520px);background:#172d49;border:1.5px solid #ff7b7b88;border-radius:20px;padding:14px 16px;box-shadow:0 14px 34px #000c;z-index:999;display:flex;align-items:flex-start;gap:12px;opacity:0;pointer-events:none;transition:transform .32s cubic-bezier(.22,1,.36,1),opacity .25s ease}
+.roast-toast.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+.roast-toast.tone-care{border-color:#6ee79a88;background:#132f35}
+.roast-toast.tone-hype{border-color:#6fb0ff99;background:#142d4c}
+.roast-ico{font-size:28px;line-height:1.1;flex:none;margin-top:2px}
+.roast-body{flex:1;min-width:0}
+.roast-tag{font-size:11px;font-weight:800;letter-spacing:.3px;text-transform:uppercase;color:#ff9b9b;margin-bottom:3px}
+.roast-toast.tone-care .roast-tag{color:#6ee79a}
+.roast-toast.tone-hype .roast-tag{color:#6fb0ff}
+.roast-msg{font-size:14px;font-weight:600;color:#fff;line-height:1.42}
+.roast-close{flex:none;width:30px;height:30px;border-radius:50%;padding:0;background:#ffffff14;color:#cbd5e1;font-size:14px;display:grid;place-items:center}
 </style>
 </head>
 <body>
+<div id="roast-toast" class="roast-toast" role="status" aria-live="polite">
+  <div id="roast-ico" class="roast-ico">👀</div>
+  <div class="roast-body">
+    <div id="roast-tag" class="roast-tag">Cảnh báo ví tiền</div>
+    <div id="roast-msg" class="roast-msg"></div>
+  </div>
+  <button type="button" id="roast-close" class="roast-close" aria-label="Đóng">✕</button>
+</div>
+
 <div class="top-head">
   <div class="top-head-left">
     <div class="small" id="hi"></div>
@@ -436,11 +456,16 @@ const today = () => { const z = new Date(); return `${z.getFullYear()}-${pad(z.g
 const WEEKDAYS = ["Chủ Nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"];
 const DEFAULT_CATS = [
   { name: "Ăn uống", icon: "🛒" },
-  { name: "Đi lại", icon: "🛵" },
   { name: "Mua sắm", icon: "🛍️" },
-  { name: "Hóa đơn", icon: "🧾" },
+  { name: "Đi lại", icon: "🛵" },
+  { name: "Giải trí", icon: "🎮" },
   { name: "Sức khỏe", icon: "💊" },
-  { name: "Khác", icon: "📌" }
+  { name: "Mỹ phẩm", icon: "💄" },
+  { name: "Thể thao / gym", icon: "🏋️" },
+  { name: "Tiền nhà", icon: "🏠" },
+  { name: "Tiền học phí", icon: "🎓" },
+  { name: "Hóa đơn", icon: "🧾" },
+  { name: "Linh tinh", icon: "📌" }
 ];
 const ICON_CHOICES = [
   "🛒","🍜","☕","🧋","🍱","🍕","🍻","🍰","🛵","🚗","⛽","🚕","🚆","✈️","🛍️","👕",
@@ -448,6 +473,351 @@ const ICON_CHOICES = [
   "🎮","🎬","🎵","🎁","💐","🐾","👶","💼","💰","🏦","📈","🔧","🧹","🧳","🌞","📌"
 ];
 const CAT_STORAGE_KEY = "chitieu_cats_v1";
+
+/* ---------- Smart Category Roast Engine (20 phrases per group) ---------- */
+const ROAST_BANK = {
+  food: {
+    min: 300000,
+    tone: "roast",
+    icon: "🍜",
+    tag: "Cảnh báo cái bụng",
+    lines: [
+      "Ăn lắm ăn lồn à, một bữa mà bay hơn 300k rồi kìa!",
+      "Cái dạ dày dát vàng hay sao mà xuống tiền ăn uống ác dữ vậy?",
+      "Ăn cho sướng cái miệng rồi cuối tháng ngồi húp không khí nha con!",
+      "Một lần ăn bằng tiền chợ mấy ngày của người ta rồi đó má!",
+      "Bụng chứ có phải thùng không đáy đâu mà nạp gì tới mức này?",
+      "Mới ăn xong đã thấy ví mỏng đi một khúc rõ to rồi kìa!",
+      "Đam mê ẩm thực kiểu này chắc ví tiền sớm nhập viện quá!",
+      "Ăn gì mà sang chảnh dữ vậy, tưởng nhà có mỏ vàng sau vườn hả?",
+      "Nạp calo thì ít mà đốt tiền thì nhiều, bớt bớt cái miệng lại đi!",
+      "Tự hứa tiết kiệm đầu tháng đâu rồi, thấy đồ ăn là quên sạch hả?",
+      "Cái nết ăn uống kiểu đại gia mà số dư tài khoản thì tầm trung nha!",
+      "Ăn xong nhớ nhìn lại hóa đơn để lấy động lực đi cày tiếp nha!",
+      "Không ai cấm ăn ngon, nhưng ăn kiểu này là ví khóc thét rồi đó!",
+      "Bữa này ngon miệng nhưng hơi đau thận lúc mở app xem chi tiêu nha!",
+      "Lại tự thưởng cho bản thân bằng một bữa sập ví nữa hả?",
+      "Tiền làm ra chưa kịp ấm chỗ đã chui hết vào bao tử rồi!",
+      "Ăn uống kiểu này bảo sao lương về chưa tới mùng 10 đã bốc hơi!",
+      "Mỗi lần buồn là ăn, mỗi lần vui cũng ăn, ví nào chịu cho thấu!",
+      "Chốt đơn đồ ăn nhanh như chớp, lúc thanh toán thì mặt đơ ra!",
+      "Thôi ráng nhai kỹ vô nha, tại bữa này đắt xắt ra miếng đó!"
+    ]
+  },
+  shopping: {
+    min: 300000,
+    tone: "roast",
+    icon: "🛍️",
+    tag: "Bàn tay vàng chốt đơn",
+    lines: [
+      "Mua sắm cho cố vô rồi cuối tháng ăn mì gói cầm hơi à?",
+      "Tủ đồ chật cứng rồi mà vẫn rước thêm được hay thiệt chứ!",
+      "Lại tự lừa bản thân câu 'món này đang sale, không mua là lỗ' đúng không?",
+      "Tay nhanh hơn não rồi, thấy đẹp là quẹt bất chấp số dư luôn!",
+      "Mua về xong mặc được hai lần lại kêu 'không có gì để mặc' cho coi!",
+      "Shopee, TikTok Shop chắc phải trao bằng khen khách hàng thân thiết cho mày!",
+      "Tiền không tự sinh ra cũng không tự mất đi, nó chỉ chuyển từ ví sang đống đồ mới!",
+      "Cái gì cũng cần, cái gì cũng thiếu, chỉ có tiền trong thẻ là không thấy đâu!",
+      "Chốt đơn thì sướng tay mà lúc cộng tổng chi tiêu thì sang chấn tâm lý!",
+      "Mới hôm qua thề độc 'tháng này cai mua sắm' xong hôm nay lại phá giới!",
+      "Mua nữa đi, mai mốt dọn nhà mới thấy tiền của mình nằm hết ở đâu!",
+      "Đam mê shopping bất chấp hoàn cảnh kinh tế luôn hả trời?",
+      "Vừa xuống tiền xong chắc trong đầu lại đang nhắm tới món tiếp theo rồi!",
+      "Cứ hở ra là tự thưởng, tháng này tự thưởng hơi bị nhiều lần rồi đó!",
+      "Ví tiền đang thở oxy mà vẫn cố lôi đi quẹt cho bằng được!",
+      "Săn sale kiểu gì mà cuối cùng tổng tiền còn cao hơn lúc chưa giảm giá vậy?",
+      "Mua sắm giải tỏa stress xong nhìn số dư lại stress gấp đôi!",
+      "Đúng là chiến thần tiêu dùng, không món nào thoát khỏi tầm ngắm!",
+      "Hàng giao tới thì vui như Tết, mở app chi tiêu lên thì tắt nụ cười!",
+      "Bớt lướt sàn thương mại điện tử lại đi, giữ lấy chút tự trọng cho cái ví!"
+    ]
+  },
+  cosmetics: {
+    min: 300000,
+    tone: "roast",
+    icon: "💄",
+    tag: "Đầu tư nhan sắc hơi mạnh tay",
+    lines: [
+      "Mặt có một cái thôi mà mua mỹ phẩm như mở showroom vậy má!",
+      "Hũ cũ chưa xài hết đáy đã rước hũ mới về chưng cho vui mắt rồi!",
+      "Đắp tiền lên mặt kiểu này không đẹp xuất sắc là lỗ nặng luôn đó!",
+      "Lại nghe review 'chân ái cuộc đời' xong rút ví không suy nghĩ đúng không?",
+      "Skincare 7749 bước mà bước tốn kém nhất chính là bước thanh toán!",
+      "Son có cả chục cây cùng một tông màu mà vẫn thấy thiếu cây mới hả?",
+      "Nhan sắc thì thăng hạng chứ ví tiền thì tụt dốc không phanh rồi kìa!",
+      "Mỗi lần lướt clip làm đẹp là y như rằng ví tiền lại mất máu!",
+      "Ráng xài cho đều nha, đừng để hết hạn sử dụng là xót đứt ruột!",
+      "Đẹp thì đẹp thiệt nhưng nhìn hóa đơn mỹ phẩm xong hơi chóng mặt nha!",
+      "Cái kệ mỹ phẩm sắp sập tới nơi rồi mà vẫn chưa chịu dừng tay!",
+      "Lại chốt đơn vì cái vỏ xinh hay vì lời hứa hẹn thần thánh của quảng cáo?",
+      "Đầu tư cho bản thân không sai, nhưng đầu tư dày đặc quá ví chịu không nổi!",
+      "Tiền lương chia đôi: một nửa nuôi thân, một nửa nuôi ngành công nghiệp làm đẹp!",
+      "Mua về nhớ bôi trét chăm chỉ vô, đừng để tiền nằm im trong lọ nha!",
+      "Hết serum tới kem dưỡng, ví tiền mỏng tang như lớp toner luôn rồi!",
+      "Cứ đà này chắc phải làm thêm job phụ chỉ để nuôi đam mê skincare!",
+      "Mới hứa dùng hết đồ cũ mới mua thêm mà lời hứa bay theo gió rồi!",
+      "Chốt đơn mỹ phẩm nhanh gọn lẹ, không chút do dự nào luôn!",
+      "Thôi thì ráng xinh lung linh lên cho bõ công cái ví đã hy sinh!"
+    ]
+  },
+  entertainment: {
+    min: 250000,
+    tone: "roast",
+    icon: "🎮",
+    tag: "Ăn chơi không sợ mưa rơi",
+    lines: [
+      "Ăn chơi cho đã cái nư rồi mai đi làm còng lưng trả nợ cuộc đời nha!",
+      "Cuộc vui nào cũng có cái giá của nó, và cái giá lần này hơi chát đó!",
+      "Xả stress kiểu đại gia quá, xả xong một lần bay luôn cả khúc tiền!",
+      "Vui thì vui thiệt nhưng nhìn lại số tiền vừa chi cũng hơi tỉnh táo lại chưa?",
+      "Đi chơi không nhìn giá, về nhà mở app mới thấy tim đập chân run!",
+      "Tháng này lịch giải trí dày đặc hơn cả lịch làm việc luôn rồi đó!",
+      "Cứ rủ là đi, cứ vui là quẹt, ví tiền gánh còng lưng mọi cuộc vui!",
+      "Chơi hết mình rồi cuối tháng ngồi đếm từng đồng lẻ nha bạn hiền!",
+      "Đúng tinh thần sống hết mình cho hiện tại, mặc kệ tương lai cuối tháng!",
+      "Cuộc vui này hơi hao tài tốn của rồi đó, bữa sau tiết chế lại nha!",
+      "Tiền kiếm khó chứ tiền tiêu vào mấy cuộc vui thì trôi nhanh như nước!",
+      "Lại tự nhủ 'lâu lâu mới chơi một bữa' đúng không, nghe quen lắm rồi!",
+      "Vui vẻ không quạo, nhưng ví tiền thì đang quạo thật sự rồi kìa!",
+      "Đốt tiền mua niềm vui kiểu này chắc phải cày thêm tăng ca mới bù kịp!",
+      "Hôm nay chill hết nấc, ngày mai nhìn số dư lại suy tư hết cỡ!",
+      "Mấy kèo rủ rê đúng là kẻ thù số một của kế hoạch tiết kiệm!",
+      "Chơi sang quá rồi đó, giảm tần suất lại kẻo cuối tháng ở nhà đếm gạch!",
+      "Khoản này mà quy ra trà sữa hay cơm trưa là ăn được cả tuần luôn á!",
+      "Đã chơi là phải tới bến, tới bến xong thấy ví cạn sạch nước!",
+      "Thôi lỡ vui rồi thì tận hưởng đi, xong bữa này nhớ khóa ví lại nha!"
+    ]
+  },
+  transport: {
+    min: 200000,
+    tone: "roast",
+    icon: "🛵",
+    tag: "Đôi chân không biết mỏi ví",
+    lines: [
+      "Đi đâu mà tốn dữ vậy, đi vòng quanh thế giới hay sao má?",
+      "Cứ bước chân ra khỏi cửa là tốn tiền, ở nhà một bữa cho ví thở đi!",
+      "Đặt xe như đặt cơm bữa, tiền di chuyển sắp vượt tiền ăn luôn rồi!",
+      "Mỗi lần lười dắt xe một chút là ví lại bay mất một khúc tiền!",
+      "Đi lại kiểu VIP quá, chắc tài xế công nghệ thuộc luôn địa chỉ nhà mày!",
+      "Đổ xăng hay đi xe mà tốn ác vậy, chạy xuyên Việt hả trời?",
+      "Chân đi không mỏi mà ví tiền thì rụng rời rồi kìa!",
+      "Cứ mưa nắng thất thường là tiền xe lại nhảy số chóng mặt!",
+      "Tiền đi lại tháng này đủ mua thêm cặp lốp mới luôn rồi đó!",
+      "Bớt lượn lờ ngoài đường lại đi, ngoài đường toàn cạm bẫy tiêu tiền!",
+      "Mỗi cuốc xe là một lần ví tiền âm thầm rơi nước mắt!",
+      "Đi đâu vội vàng mà xuống tiền di chuyển mạnh tay dữ vậy?",
+      "Tình hình này chắc phải sắm xe đạp chạy cho vừa khỏe vừa đỡ tốn!",
+      "Hết tiền xe tới tiền gửi xe, ra đường hít thở thôi cũng thấy hao!",
+      "Di chuyển sang chảnh quá rồi đó, nhìn lại ví xem còn đủ tiền về không!",
+      "Chạy đi đâu mà đốt tiền đường xá dữ thần vậy bạn ơi?",
+      "Một tháng tiền đi lại cộng lại chắc giật mình thon thót luôn cho coi!",
+      "Lười đi bộ vài trăm mét cũng bấm đặt xe, giàu quá rồi ha!",
+      "Ví tiền đang kêu cứu vì tần suất di chuyển dày đặc của mày đó!",
+      "Thôi đi tới nơi rồi thì làm việc cho ra tiền bù lại tiền xe nha!"
+    ]
+  },
+  health: {
+    min: 1,
+    tone: "care",
+    icon: "💊",
+    tag: "Nhắc nhẹ có tâm",
+    lines: [
+      "Ráng khỏe đi nha, giữ gìn sức khỏe với bớt ăn linh tinh lại cho đỡ hại thân nghe chưa!",
+      "Tốn tiền sức khỏe là xót nhất luôn á, lo ngủ sớm uống đủ nước đi nghe chưa!",
+      "Bớt thức khuya bấm điện thoại lại, giữ cái thân cho khỏe đỡ phải tốn tiền thuốc!",
+      "Có sức khỏe mới đi kiếm tiền tiêu tiếp được, ráng chăm bản thân đàng hoàng vô!",
+      "Đừng có chủ quan với sức khỏe nữa, ăn uống đúng giờ nghỉ ngơi tử tế đi nha!",
+      "Khoản này tốn nhưng đáng, nhớ uống thuốc đều và giữ ấm cơ thể đó!",
+      "Thấy chưa, cứ bỏ bữa thức đêm riết rồi lại phải cúng tiền cho sức khỏe!",
+      "Ráng mau khỏe lại nha, bớt tham công tiếc việc với bớt ăn đồ độc hại đi!",
+      "Sức khỏe xuống cấp là bao nhiêu tiền cũng không mua lại được đâu, lo mà giữ!",
+      "Tự thương lấy bản thân mình một chút, đừng đợi mệt rồi mới lo chạy chữa!",
+      "Bớt uống nước ngọt, bớt ăn đồ cay nóng lại cho cái bao tử nó yên ổn nghe chưa!",
+      "Chi tiền cho sức khỏe thì không tiếc, nhưng phải biết giữ gìn để đừng tái lại nha!",
+      "Nhớ ăn đủ chất, ngủ đủ giấc, đừng hành hạ cơ thể thêm nữa!",
+      "Một lần tốn tiền thuốc là một lần nhắc nhở phải sống lành mạnh hơn đó!",
+      "Ráng phục hồi cho nhanh nha, khỏe khoắn rồi mới vui vẻ tận hưởng được!",
+      "Đừng để cơ thể lên tiếng cầu cứu mới chịu chăm sóc, phòng bệnh hơn chữa bệnh!",
+      "Lo bồi bổ và nghỉ ngơi đi, công việc để sau, cái thân mình là quan trọng nhất!",
+      "Bớt lo âu, bớt thức khuya lại, giữ tinh thần thoải mái cho mau khỏe nghe chưa!",
+      "Tiền mất còn kiếm lại được chứ sức khỏe hao mòn là mệt mỏi lắm đó!",
+      "Ghi nhận khoản chăm sóc sức khỏe này, nhớ giữ thói quen sống lành mạnh đều đặn nha!"
+    ]
+  },
+  gym: {
+    min: 1,
+    tone: "hype",
+    icon: "🏋️",
+    tag: "Động lực phòng tập",
+    lines: [
+      "Tốt đó, siêng năng tập đi cho đỡ tốn tiền nha!",
+      "Đóng tiền rồi thì vác xác đi tập đều đặn cho đáng đồng tiền bát gạo đó!",
+      "Đầu tư cho body và sức bền là chuẩn bài rồi, cấm được bỏ buổi nha!",
+      "Tập cho ra mồ hôi đi, đừng để thẻ tập chỉ dùng để check-in sống ảo!",
+      "Hoan hô tinh thần thể thao! Nhớ duy trì đều đặn chứ đừng hăng được ba bữa!",
+      "Chi tiền cho gym là khoản đầu tư sinh lời nhất, ráng tập cho đẹp xuất sắc!",
+      "Đã xuống tiền tập luyện rồi thì mỗi lần lười hãy nhớ tới số tiền vừa chi!",
+      "Siêng năng vận động lên, vừa khỏe người vừa đỡ tốn tiền đi bệnh viện!",
+      "Body đẹp không tự nhiên mà có, ráng kiên trì từng buổi tập nha!",
+      "Tốt lắm! Tập đều vô cho cơ bắp lên tiếng chứ đừng để mỡ lên ngôi!",
+      "Khoản này duyệt! Nhớ khởi động kỹ và tập nghiêm túc cho bõ công đóng tiền!",
+      "Đừng để dụng cụ tập ở nhà thành giá phơi quần áo, mà thẻ gym thành thẻ kỷ niệm nha!",
+      "Có chi tiền tập luyện là có ý thức rồi, giờ chỉ cần thêm sự lì đòn đi tập đều!",
+      "Mỗi giọt mồ hôi rơi xuống là tiền đóng tập đang phát huy tác dụng đó!",
+      "Ráng giữ lịch tập cố định nha, tập xong người khỏe đầu óc cũng tỉnh táo hơn!",
+      "Đầu tư vào thể thao không bao giờ lỗ, miễn là bạn chịu khó đi tập!",
+      "Tuyệt vời, bớt tiền trà sữa chuyển sang tiền tập luyện là quá tiến bộ rồi!",
+      "Tập chăm chỉ vô nha, vài tháng nữa nhìn lại sẽ thấy khoản chi này cực kỳ xứng đáng!",
+      "Đã mở ví cho thể thao thì phải mở luôn chế độ kỷ luật cho bản thân!",
+      "Cố lên! Tập đều để vừa khỏe đẹp vừa không uổng phí một đồng nào!"
+    ]
+  },
+  bills: {
+    min: 200000,
+    tone: "roast",
+    icon: "🧾",
+    tag: "Hội đồng tiết kiệm gia đình",
+    lines: [
+      "Xài gì xài dữ vậy, tiết kiệm đi!",
+      "Mở máy lạnh, bật đèn sáng trưng cả ngày hay sao mà hóa đơn nhảy số ác vậy?",
+      "Tiền điện tiền nước chạy như ngựa phi, tháng sau nhớ tắt bớt thiết bị không dùng đi!",
+      "Hóa đơn tới kỳ là ví tiền lại run rẩy, ráng tiết kiệm điện nước lại đi má!",
+      "Xài thì không để ý, tới lúc chốt bill mới giật mình kêu trời!",
+      "Ra khỏi phòng nhớ tắt đèn tắt quạt, tiền chứ có phải lá mít đâu!",
+      "Cứ đà xài thả ga này thì tháng nào cũng cống nạp kha khá cho hóa đơn!",
+      "Nhìn cái hóa đơn mà xót cả ruột, tháng tới siết lại mức tiêu thụ ngay!",
+      "Không tiết kiệm từ mấy khoản cố định này thì cuối năm lấy đâu ra dư!",
+      "Bill tháng này hơi căng rồi đó, kiểm tra lại xem có xài phung phí chỗ nào không!",
+      "Tiền hóa đơn không trốn đi đâu được, chỉ có cách xài tiết kiệm lại thôi!",
+      "Xài điện nước như nhà tự sản xuất được vậy, tiết chế lại đi bạn ơi!",
+      "Tháng nào cũng than tốn tiền hóa đơn mà thói quen xài thả cửa vẫn y nguyên!",
+      "Chốt bill xong thấy ví nhẹ tênh, tháng mới nhớ sống xanh sống tiết kiệm hơn nha!",
+      "Đừng để mấy khoản phí sinh hoạt âm thầm rút cạn ví mỗi tháng như vậy!",
+      "Hóa đơn cao ngất ngưởng rồi kìa, bớt xài phung phí lại cho dễ thở!",
+      "Cảnh báo đỏ cho các loại bill! Tháng sau phải cắt giảm ngay và luôn!",
+      "Tiết kiệm được đồng hóa đơn nào là dư ra đồng đó, để ý chút đi!",
+      "Nhìn con số thanh toán mà tỉnh cả ngủ, tháng tới nhớ dùng tiết kiệm nha!",
+      "Xài gì xài dữ thần vậy trời, ghi sổ xong nhớ tự nhắc mình bớt phung phí!"
+    ]
+  },
+  housing: {
+    min: 500000,
+    tone: "roast",
+    icon: "🏠",
+    tag: "Gánh nặng mái ấm",
+    lines: [
+      "Tiền nhà tới kỳ là bay một cục to đùng, ráng cày cuốc bù lại nha!",
+      "Ở cho êm ấm thì phải chịu chi thôi, tháng này bớt tiêu linh tinh lại bù tiền nhà!",
+      "Mỗi lần đóng tiền nhà xong là thấy mình sống thực tế hẳn ra!",
+      "Cục tiền to nhất tháng đã rời khỏi ví, giờ tới chế độ thắt lưng buộc bụng!",
+      "Đóng tiền nhà xong nhớ ở cho tận hưởng từng mét vuông cho đáng tiền nha!",
+      "Tiền nhà không thể không đóng, nên mấy khoản ăn chơi phải tự biết cắt giảm!",
+      "Ví vừa hụt một mảng lớn vì chỗ ở, từ giờ tới cuối tháng chi tiêu cẩn thận đó!",
+      "Chỗ chui ra chui vào ngốn kha khá lương rồi, đừng vung tay quá trán nữa!",
+      "Đóng xong tiền nhà là thấy ví mỏng đi trông thấy, giữ mình trước cám dỗ nha!",
+      "Chi phí cố định nặng đô quá, ráng quản lý tốt các khoản còn lại!"
+    ]
+  },
+  education: {
+    min: 300000,
+    tone: "hype",
+    icon: "🎓",
+    tag: "Đầu tư tri thức",
+    lines: [
+      "Đóng tiền học rồi thì ráng học cho đàng hoàng, đừng có cúp buổi hay bỏ dở nha!",
+      "Đầu tư cho cái đầu là khoản chi thông minh nhất, học tới nơi tới chốn cho đáng tiền!",
+      "Tốn tiền học phí nhưng sau này kiếm lại gấp bội, cố gắng tiếp thu hết nha!",
+      "Đã xuống tiền đi học thì phải quyết tâm lấy bằng lấy kiến thức về!",
+      "Khoản này xót ví nhưng bổ não, ráng chăm chỉ bài vở cho xứng đáng!",
+      "Đừng để tiền học phí biến thành tiền ủng hộ trung tâm nha, học nghiêm túc vô!",
+      "Nâng cấp bản thân là chuẩn rồi, học xong nhớ áp dụng kiếm thêm thu nhập!",
+      "Chi cho tri thức không bao giờ phí, chỉ phí khi đóng tiền xong rồi lười học!",
+      "Cố lên! Vượt qua khóa học này là trình độ lại lên một tầm cao mới!",
+      "Ghi nhận khoản đầu tư chất lượng cao, ráng học giỏi cho bõ công đóng tiền!"
+    ]
+  },
+  misc: {
+    min: 200000,
+    tone: "roast",
+    icon: "📌",
+    tag: "Soi ví tổng hợp",
+    lines: [
+      "Xài gì xài dữ vậy má!",
+      "Khoản này ở đâu chui ra mà tốn dữ vậy, kiểm soát cái tay lại đi!",
+      "Cứ lặt vặt linh tinh mà cộng lại thành một cục to đùng rồi kìa!",
+      "Xài tiền không chớp mắt luôn hả, nhìn lại số dư giùm cái đi má!",
+      "Không biết mua hay chi cái gì mà bay vèo một khúc tiền rồi!",
+      "Mấy khoản không tên kiểu này chính là thủ phạm làm ví bốc hơi nhanh nhất!",
+      "Xài gì xài dữ thần vậy, mới đầu tháng hay cuối tháng mà vung tay mạnh dữ?",
+      "Cứ đà chi tiêu phóng khoáng này thì bao giờ mới giàu nổi đây trời!",
+      "Rút ví nhanh như điện xẹt, lúc nhìn tổng chi tiêu thì đứng hình!",
+      "Bớt mấy khoản phát sinh vô tội vạ lại đi má ơi!",
+      "Tiền trong ví có cánh hay sao mà cứ hở ra là bay mất vậy?",
+      "Chốt khoản này xong nhớ suy ngẫm lại kế hoạch tài chính tháng này nha!",
+      "Xài kiểu này chắc ví tiền phải xin nghỉ hưu sớm quá!",
+      "Mỗi ngày một khoản linh tinh thế này là cuối tháng khóc ròng luôn đó!",
+      "Đúng là cao thủ tiêu tiền, khoản nào cũng xuống tiền dứt khoát!",
+      "Xài gì xài dữ vậy má, giữ lại chút tiền phòng thân cuối tháng nữa chứ!",
+      "Lại một pha rút ví đi vào lòng đất, tỉnh táo lại đi bạn ơi!",
+      "Số tiền này đủ ăn mấy ngày cơm rồi đó, tiêu xài cân nhắc chút đi!",
+      "Ví tiền đang gửi tín hiệu SOS khẩn cấp vì pha chi tiêu này!",
+      "Thôi ghi sổ lại để nhớ mặt khoản chi này, lần sau bớt vung tay lại nha!"
+    ]
+  }
+};
+
+function normalizeVi(str) {
+  return String(str || "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/đ/g, "d")
+    .trim();
+}
+
+function classifyCategoryForRoast(catName, noteText) {
+  const s = normalizeVi(`${catName || ""} ${noteText || ""}`);
+  if (/(gym|the thao|tap|boi|chay bo|cau long|yoga|fitness|pilates|da banh|bong da)/.test(s)) return "gym";
+  if (/(suc khoe|thuoc|kham|benh|vien|vitamin|nha khoa|y te|bac si|xet nghiem)/.test(s)) return "health";
+  if (/(hoc phi|hoc|khoa hoc|sach|giao trinh|tieng anh|ielts|toeic|lop)/.test(s)) return "education";
+  if (/(tien nha|thue nha|phong tro|chung cu|noi that|sua nha)/.test(s)) return "housing";
+  if (/(hoa don|dien|nuoc|wifi|internet|mang|4g|5g|cuoc|bill|rac)/.test(s)) return "bills";
+  if (/(my pham|skincare|son|kem|sua rua mat|tay trang|nuoc hoa|spa|nail|toc|lam dep)/.test(s)) return "cosmetics";
+  if (/(an uong|an|uong|ca phe|cafe|cf|tra sua|nhau|bia|com|pho|bun|banh|do an|buffet|lau|nuong)/.test(s)) return "food";
+  if (/(mua sam|shopping|shop|quan ao|giay|dep|tui|dong ho|phu kien|shopee|lazada|tiktok|order)/.test(s)) return "shopping";
+  if (/(di lai|xe|xang|grab|be|gojek|taxi|ve may bay|tau|bus|gui xe|sua xe)/.test(s)) return "transport";
+  if (/(giai tri|phim|rap|game|du lich|chill|karaoke|concert|ve|choi|net)/.test(s)) return "entertainment";
+  return "misc";
+}
+
+let roastTimer = null;
+let lastRoastMsg = "";
+
+function showRoastFeedback(catName, amount, noteText) {
+  const groupKey = classifyCategoryForRoast(catName, noteText);
+  const pack = ROAST_BANK[groupKey] || ROAST_BANK.misc;
+  if (!(amount >= pack.min)) return;
+
+  const pool = pack.lines;
+  let msg = pool[Math.floor(Math.random() * pool.length)];
+  if (pool.length > 1 && msg === lastRoastMsg) {
+    msg = pool[(pool.indexOf(msg) + 1) % pool.length];
+  }
+  lastRoastMsg = msg;
+
+  const toast = $("roast-toast");
+  toast.className = "roast-toast";
+  if (pack.tone === "care") toast.classList.add("tone-care");
+  else if (pack.tone === "hype") toast.classList.add("tone-hype");
+
+  $("roast-ico").textContent = pack.icon;
+  $("roast-tag").textContent = `${pack.tag} · ${catName}`;
+  $("roast-msg").textContent = msg;
+
+  requestAnimationFrame(() => toast.classList.add("show"));
+  clearTimeout(roastTimer);
+  roastTimer = setTimeout(() => toast.classList.remove("show"), 6500);
+}
 
 /* ---------- IndexedDB ---------- */
 let db;
@@ -575,7 +945,7 @@ function formatCatDisplay(name) {
 const ADD_CAT_VAL = "__add__";
 function rebuildCategorySelect(selectedName) {
   const sel = $("ct");
-  const currentVal = selectedName || (sel.value && sel.value !== ADD_CAT_VAL ? sel.value : "") || (cats[0] && cats[0].name) || "Khác";
+  const currentVal = selectedName || (sel.value && sel.value !== ADD_CAT_VAL ? sel.value : "") || (cats[0] && cats[0].name) || "Linh tinh";
   const allNames = cats.map(c => c.name);
   if (currentVal && !allNames.includes(currentVal)) {
     allNames.unshift(currentVal);
@@ -1175,7 +1545,7 @@ function prepareForm(x, defaultDate) {
   expr = x ? String(Math.round(x.a)) : "";
   updateAmtDisplay();
   $("nt").value = x ? x.n : "";
-  const initCat = x ? x.c : (cats[0] && cats[0].name) || "Khác";
+  const initCat = x ? x.c : (cats[0] && cats[0].name) || "Linh tinh";
   prevCatVal = initCat;
   rebuildCategorySelect(initCat);
   $("dt").value = x ? x.d : (defaultDate || today());
@@ -1198,10 +1568,15 @@ async function pick(e) {
 async function save() {
   const a = evalExpr();
   if (!(a > 0)) return alert("Nhập số tiền lớn hơn 0");
+  const isNew = !E;
+  const catVal = ($("ct").value && $("ct").value !== ADD_CAT_VAL) ? $("ct").value : ((cats[0] && cats[0].name) || "Linh tinh");
+  const noteVal = $("nt").value.trim();
   const r = E ? { ...E } : { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 8), ts: Date.now() };
-  Object.assign(r, { a, n: $("nt").value.trim(), c: ($("ct").value && $("ct").value !== ADD_CAT_VAL) ? $("ct").value : ((cats[0] && cats[0].name) || "Khác"), d: $("dt").value || today(), p: PH || null });
+  Object.assign(r, { a, n: noteVal, c: catVal, d: $("dt").value || today(), p: PH || null });
   try { await put(r); } catch { return alert("Không lưu được. Bộ nhớ trình duyệt có thể đã đầy."); }
-  $("f").close(); await load();
+  $("f").close();
+  await load();
+  if (isNew) showRoastFeedback(catVal, a, noteVal);
 }
 
 /* ---------- Detail / Viewer ---------- */
@@ -1432,6 +1807,10 @@ $("fl").onclick = async () => {
 };
 
 /* ---------- Events ---------- */
+$("roast-close").onclick = () => {
+  clearTimeout(roastTimer);
+  $("roast-toast").classList.remove("show");
+};
 $("tl").onclick = () => { tab = "l"; render(); };
 $("ts").onclick = () => { tab = "s"; render(); };
 $("tb").onclick = () => { tab = "b"; render(); };
@@ -1442,7 +1821,7 @@ $("c").onclick = openCam;
 $("g").onclick = () => $("gal").click();
 $("cam").onchange = $("gal").onchange = pick;
 $("rp").onclick = () => setPhoto(null);
-let prevCatVal = (cats[0] && cats[0].name) || "Khác";
+let prevCatVal = (cats[0] && cats[0].name) || "Linh tinh";
 $("ct").addEventListener("focus", () => {
   if ($("ct").value && $("ct").value !== ADD_CAT_VAL) prevCatVal = $("ct").value;
 });
