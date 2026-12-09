@@ -27,7 +27,7 @@ dialog{background:#10243d;color:#fff;border:0;border-radius:20px;width:92%;max-w
 dialog::backdrop{background:#000a}
 input,select{width:100%;margin:7px 0;padding:13px;border:0;border-radius:11px;background:#1b3656;color:#fff;font:inherit}
 .empty{text-align:center;color:#9db0c7;padding:40px}
-.bar{display:grid;grid-template-columns:90px 1fr auto;gap:10px;align-items:center;margin:10px 0;font-size:14px}
+.bar{display:grid;grid-template-columns:110px 1fr auto;gap:10px;align-items:center;margin:10px 0;font-size:14px}
 .bar i{display:block;height:10px;border-radius:6px;background:#2f80ed;min-width:3px}
 .mnav{display:flex;align-items:center;justify-content:space-between}
 .mnav button{width:44px}
@@ -35,6 +35,22 @@ input,select{width:100%;margin:7px 0;padding:13px;border:0;border-radius:11px;ba
 .cols div{flex:1;text-align:center;font-size:12px;color:#9db0c7}
 .cols i{display:block;background:#2f80ed;border-radius:6px 6px 0 0;margin-bottom:4px}
 .cols .cur i{background:#6fb0ff}
+
+/* ---------- Category Manager ---------- */
+.cat-mgr-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.cat-add-form{display:flex;gap:8px;align-items:center}
+.cat-icon-inp{width:64px;flex:none;margin:0;padding:10px;text-align:center;font-size:18px;border-radius:12px}
+.cat-name-inp{flex:1;margin:0;padding:10px 12px;border-radius:12px}
+.cat-list{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.cat-item{display:flex;align-items:center;gap:8px;background:#162f4e;border:1px solid #ffffff12;border-radius:14px;padding:8px 10px}
+.cat-item-icon{width:42px;flex:none;margin:0;padding:6px;text-align:center;font-size:17px;border-radius:10px;background:#1e3f68}
+.cat-item-name{flex:1;min-width:0;margin:0;padding:7px 10px;font-size:14px;border-radius:10px;background:#1e3f68}
+.cat-item-acts{display:flex;gap:5px;flex:none}
+.cat-mini-btn{padding:7px 10px;border-radius:10px;font-size:12px;background:#234975}
+.cat-mini-btn.save-c{background:#2f80ed}
+.cat-mini-btn.del-c{background:#6b2230}
+.cat-quick-icons{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.cat-q-btn{padding:5px 9px;border-radius:9px;font-size:15px;background:#183152}
 
 /* ---------- Calendar View ---------- */
 .cal-wrap{position:relative;background:#10243d;border-radius:24px;padding:16px 12px 20px;margin:14px 0;overflow:hidden}
@@ -73,7 +89,7 @@ input,select{width:100%;margin:7px 0;padding:13px;border:0;border-radius:11px;ba
 #f::backdrop{background:#000c}
 #f[open]{display:flex;flex-direction:column;justify-content:space-between;gap:8px}
 
-/* 1. Ảnh chụp (đứng riêng phía trên, không bị đè bởi ô nhập tiền) */
+/* 1. Ảnh chụp */
 .ef-photo-box{position:relative;width:100%;flex:1 1 130px;min-height:110px;max-height:220px;border-radius:22px;overflow:hidden;background:#1a1a1f;border:1px solid #ffffff12;display:flex;flex-direction:column;justify-content:space-between;padding:10px}
 .ef-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
 .ef-no-photo{position:relative;z-index:1;margin:auto;color:#71717a;font-size:13px;text-align:center}
@@ -101,6 +117,7 @@ input,select{width:100%;margin:7px 0;padding:13px;border:0;border-radius:11px;ba
 .ef-sel-pill select{position:absolute;inset:0;opacity:0;cursor:pointer;margin:0;padding:0;width:100%;height:100%}
 .ef-date-pill{position:relative;display:inline-flex;align-items:center;justify-content:center;background:#1c1c20;color:#e5e5ea;border:1px solid #ffffff1a;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600}
 .ef-date-pill input[type="date"]{position:absolute;inset:0;opacity:0;cursor:pointer;margin:0;padding:0;width:100%;height:100%}
+.ef-edit-cat-btn{background:#232329;color:#9db0c7;border:1px solid #ffffff18;border-radius:999px;padding:7px 11px;font-size:12px;font-weight:600}
 
 /* 5. Bàn phím số */
 .ef-pad{flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
@@ -223,15 +240,9 @@ input,select{width:100%;margin:7px 0;padding:13px;border:0;border-radius:11px;ba
   <div class="ef-meta-row">
     <label class="ef-sel-pill">
       <span id="ct-lbl">🛒 Ăn uống ▾</span>
-      <select id="ct">
-        <option value="Ăn uống">Ăn uống</option>
-        <option value="Đi lại">Đi lại</option>
-        <option value="Mua sắm">Mua sắm</option>
-        <option value="Hóa đơn">Hóa đơn</option>
-        <option value="Sức khỏe">Sức khỏe</option>
-        <option value="Khác">Khác</option>
-      </select>
+      <select id="ct"></select>
     </label>
+    <button type="button" id="open-cat-mgr" class="ef-edit-cat-btn" title="Sửa hạng mục">✏️ Hạng mục</button>
     <label class="ef-date-pill">
       <span id="dt-lbl">📅 Hôm nay ▾</span>
       <input id="dt" type="date">
@@ -266,6 +277,30 @@ input,select{width:100%;margin:7px 0;padding:13px;border:0;border-radius:11px;ba
     <button type="button" class="ef-key" data-k="0">0</button>
     <button type="button" class="ef-key" data-k="000">000</button>
   </div>
+</dialog>
+
+<!-- Category Manager Modal -->
+<dialog id="cmgr">
+  <div class="cat-mgr-top">
+    <b>Quản lý hạng mục</b>
+    <button type="button" id="cmgr-close" style="padding:7px 12px;font-size:13px">Xong</button>
+  </div>
+  <div class="cat-add-form">
+    <input id="new-cat-icon" class="cat-icon-inp" value="☕" maxlength="4" aria-label="Icon hạng mục">
+    <input id="new-cat-name" class="cat-name-inp" placeholder="Tên hạng mục mới..." maxlength="30">
+    <button type="button" id="add-cat-btn" class="save" style="padding:10px 14px;font-size:13px">Thêm</button>
+  </div>
+  <div class="cat-quick-icons" id="cat-quick-icons">
+    <button type="button" class="cat-q-btn" data-ic="☕">☕</button>
+    <button type="button" class="cat-q-btn" data-ic="🏠">🏠</button>
+    <button type="button" class="cat-q-btn" data-ic="🎮">🎮</button>
+    <button type="button" class="cat-q-btn" data-ic="📚">📚</button>
+    <button type="button" class="cat-q-btn" data-ic="🎁">🎁</button>
+    <button type="button" class="cat-q-btn" data-ic="🐾">🐾</button>
+    <button type="button" class="cat-q-btn" data-ic="💇">💇</button>
+    <button type="button" class="cat-q-btn" data-ic="⚡">⚡</button>
+  </div>
+  <div class="cat-list" id="cat-list"></div>
 </dialog>
 
 <!-- Detail / Viewer Modal -->
@@ -328,7 +363,15 @@ const pad = n => String(n).padStart(2, "0");
 const today = () => { const z = new Date(); return `${z.getFullYear()}-${pad(z.getMonth()+1)}-${pad(z.getDate())}`; };
 const fmtDay = d => d === today() ? "Hôm nay" : d.split("-").reverse().join("/");
 const WEEKDAYS = ["Chủ Nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"];
-const CAT_ICONS = { "Ăn uống": "🛒", "Đi lại": "🛵", "Mua sắm": "🛍️", "Hóa đơn": "🧾", "Sức khỏe": "💊", "Khác": "📌" };
+const DEFAULT_CATS = [
+  { name: "Ăn uống", icon: "🛒" },
+  { name: "Đi lại", icon: "🛵" },
+  { name: "Mua sắm", icon: "🛍️" },
+  { name: "Hóa đơn", icon: "🧾" },
+  { name: "Sức khỏe", icon: "💊" },
+  { name: "Khác", icon: "📌" }
+];
+const CAT_STORAGE_KEY = "chitieu_cats_v1";
 
 /* ---------- IndexedDB ---------- */
 let db;
@@ -343,6 +386,46 @@ const wrap = req => new Promise((ok, err) => { req.onsuccess = () => ok(req.resu
 const getAll = () => wrap(store("readonly").getAll());
 const put = r => wrap(store("readwrite").put(r));
 const remove = id => wrap(store("readwrite").delete(id));
+
+/* ---------- Categories State & Helpers ---------- */
+function loadCats() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(CAT_STORAGE_KEY));
+    if (Array.isArray(raw) && raw.length) {
+      return raw.filter(c => c && typeof c.name === "string" && c.name.trim()).map(c => ({
+        name: c.name.trim(),
+        icon: (typeof c.icon === "string" && c.icon.trim()) ? c.icon.trim() : "📌"
+      }));
+    }
+  } catch {}
+  return DEFAULT_CATS.map(c => ({ ...c }));
+}
+let cats = loadCats();
+
+function getCatIcon(name) {
+  const found = cats.find(c => c.name === name);
+  return found ? found.icon : "📌";
+}
+function formatCatDisplay(name) {
+  return `${getCatIcon(name)} ${name}`;
+}
+function rebuildCategorySelect(selectedName) {
+  const sel = $("ct");
+  const currentVal = selectedName || sel.value || (cats[0] && cats[0].name) || "Khác";
+  const allNames = cats.map(c => c.name);
+  if (currentVal && !allNames.includes(currentVal)) {
+    allNames.unshift(currentVal);
+  }
+  sel.innerHTML = allNames.map(name => `<option value="${esc(name)}">${esc(formatCatDisplay(name))}</option>`).join("");
+  sel.value = allNames.includes(currentVal) ? currentVal : (allNames[0] || "");
+  syncCatLabel();
+}
+function persistCats() {
+  try { localStorage.setItem(CAT_STORAGE_KEY, JSON.stringify(cats)); } catch {}
+  rebuildCategorySelect($("ct").value);
+  renderCatManagerList();
+  render();
+}
 
 /* ---------- State ---------- */
 let list = [], tab = "l", cur = today().slice(0, 7), urls = [], dgUrls = [], pvUrl = null, viUrl = null;
@@ -448,7 +531,7 @@ function openDayGallery(dateStr) {
       media = `<img src="${u}" alt="">`;
     }
     return `<div class="dg-card" data-id="${esc(x.id)}">
-      <span class="dg-cat">${esc(x.c)}</span>
+      <span class="dg-cat">${esc(formatCatDisplay(x.c))}</span>
       ${media}
       <span class="dg-amt">-${mo(x.a)}</span>
     </div>`;
@@ -466,12 +549,12 @@ function shiftMonth(k) {
 function renderStats() {
   const rows = list.filter(x => x.d.slice(0, 7) === cur);
   const total = rows.reduce((s, x) => s + x.a, 0);
-  const cats = {};
-  rows.forEach(x => cats[x.c] = (cats[x.c] || 0) + x.a);
-  const sorted = Object.entries(cats).sort((a, b) => b[1] - a[1]);
+  const catTotals = {};
+  rows.forEach(x => catTotals[x.c] = (catTotals[x.c] || 0) + x.a);
+  const sorted = Object.entries(catTotals).sort((a, b) => b[1] - a[1]);
   const max = sorted.length ? sorted[0][1] : 1;
   const bars = sorted.length
-    ? sorted.map(([c, v]) => `<div class="bar"><span>${esc(c)}</span><i style="width:${v / max * 100}%"></i><span>${mo(v)}</span></div>`).join("")
+    ? sorted.map(([c, v]) => `<div class="bar"><span>${esc(formatCatDisplay(c))}</span><i style="width:${v / max * 100}%"></i><span>${mo(v)}</span></div>`).join("")
     : '<div class="empty">Tháng này chưa có khoản chi</div>';
 
   const [cy, cm] = cur.split("-").map(Number);
@@ -495,11 +578,83 @@ function renderStats() {
 
 function renderBackup() {
   return `<div class="card">
+    <b>Hạng mục chi tiêu (${cats.length})</b>
+    <p class="small">Thêm, đổi tên, đổi icon hoặc xóa hạng mục để dùng cho các khoản chi.</p>
+    <div class="row"><button id="open-cat-tab" class="on">Chỉnh sửa hạng mục</button></div>
+  </div>
+  <div class="card">
     <b>Sao lưu dữ liệu</b>
     <p class="small">Dữ liệu chỉ nằm trong trình duyệt của máy này. Xóa dữ liệu trình duyệt hoặc đổi máy là mất, nên thỉnh thoảng hãy xuất file để giữ.</p>
     <div class="row"><button id="exp" class="save">Xuất file</button><button id="imb">Nhập file</button></div>
     <p class="small">${list.length} khoản chi đang lưu.</p>
   </div>`;
+}
+
+/* ---------- Category Manager Logic ---------- */
+function renderCatManagerList() {
+  $("cat-list").innerHTML = cats.length ? cats.map((c, idx) => `
+    <div class="cat-item" data-idx="${idx}">
+      <input class="cat-item-icon" value="${esc(c.icon)}" maxlength="4" aria-label="Icon ${esc(c.name)}">
+      <input class="cat-item-name" value="${esc(c.name)}" maxlength="30" aria-label="Tên hạng mục ${esc(c.name)}">
+      <div class="cat-item-acts">
+        <button type="button" class="cat-mini-btn save-c" data-act="save">Lưu</button>
+        <button type="button" class="cat-mini-btn del-c" data-act="del">Xóa</button>
+      </div>
+    </div>
+  `).join("") : `<div class="small" style="text-align:center;padding:14px">Chưa có hạng mục nào. Hãy thêm một hạng mục mới ở trên.</div>`;
+}
+
+function openCatManager() {
+  $("new-cat-name").value = "";
+  renderCatManagerList();
+  if (!$("cmgr").open) $("cmgr").showModal();
+}
+
+function addCategory() {
+  const name = $("new-cat-name").value.trim();
+  const icon = $("new-cat-icon").value.trim() || "📌";
+  if (!name) return alert("Nhập tên hạng mục trước đã.");
+  if (cats.some(c => c.name.toLowerCase() === name.toLowerCase())) {
+    return alert("Hạng mục này đã tồn tại.");
+  }
+  cats.push({ name, icon });
+  $("new-cat-name").value = "";
+  persistCats();
+  rebuildCategorySelect(name);
+}
+
+async function renameExpensesCategory(oldName, newName) {
+  if (oldName === newName) return;
+  const affected = list.filter(x => x.c === oldName);
+  for (const item of affected) {
+    await put({ ...item, c: newName });
+  }
+  if (affected.length) await load();
+}
+
+async function saveCategoryRow(idx, rowEl) {
+  const current = cats[idx];
+  if (!current) return;
+  const newIcon = rowEl.querySelector(".cat-item-icon").value.trim() || "📌";
+  const newName = rowEl.querySelector(".cat-item-name").value.trim();
+  if (!newName) return alert("Tên hạng mục không được để trống.");
+  const dup = cats.some((c, i) => i !== idx && c.name.toLowerCase() === newName.toLowerCase());
+  if (dup) return alert("Tên hạng mục này đã được dùng.");
+
+  const oldName = current.name;
+  cats[idx] = { name: newName, icon: newIcon };
+  persistCats();
+  if ($("ct").value === oldName) rebuildCategorySelect(newName);
+  await renameExpensesCategory(oldName, newName);
+}
+
+function deleteCategoryRow(idx) {
+  if (cats.length <= 1) return alert("Cần giữ lại ít nhất 1 hạng mục.");
+  const target = cats[idx];
+  if (!target) return;
+  if (!confirm(`Xóa hạng mục "${target.name}"? Các khoản chi cũ vẫn giữ nguyên tên hạng mục.`)) return;
+  cats.splice(idx, 1);
+  persistCats();
 }
 
 /* ---------- Form & Calculator ---------- */
@@ -512,7 +667,7 @@ function setPhoto(b) {
 }
 function syncCatLabel() {
   const c = $("ct").value;
-  $("ct-lbl").textContent = `${CAT_ICONS[c] || "📌"} ${c} ▾`;
+  $("ct-lbl").textContent = `${formatCatDisplay(c)} ▾`;
 }
 function syncDateLabel() {
   const d = $("dt").value || today();
@@ -563,9 +718,8 @@ function prepareForm(x, defaultDate) {
   expr = x ? String(Math.round(x.a)) : "";
   updateAmtDisplay();
   $("nt").value = x ? x.n : "";
-  $("ct").value = x ? x.c : "Ăn uống";
+  rebuildCategorySelect(x ? x.c : (cats[0] && cats[0].name) || "Khác");
   $("dt").value = x ? x.d : (defaultDate || today());
-  syncCatLabel();
   syncDateLabel();
   setPhoto(x ? x.p : null);
 }
@@ -614,7 +768,7 @@ function showItem(id) {
   }
 
   $("vd-time").textContent = `📅 ${fmtFullDate(V.d, V.ts)}`;
-  $("vd-cat").textContent = `${CAT_ICONS[V.c] || "📌"} ${V.c}`;
+  $("vd-cat").textContent = formatCatDisplay(V.c);
   $("vd-amt").textContent = numFmt(V.a);
   $("vd-note").textContent = V.n || "Không ghi chú";
 
@@ -629,7 +783,7 @@ function showItem(id) {
 const toDataURL = b => new Promise(ok => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(b); });
 async function exportData() {
   const items = await Promise.all(list.map(async x => ({ ...x, p: x.p ? await toDataURL(x.p) : null })));
-  const blob = new Blob([JSON.stringify({ v: 1, items })], { type: "application/json" });
+  const blob = new Blob([JSON.stringify({ v: 2, cats, items })], { type: "application/json" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob); a.download = `chitieu-${today()}.json`; a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
@@ -639,6 +793,13 @@ async function importData(file) {
     const data = JSON.parse(await file.text());
     if (!Array.isArray(data.items)) throw 0;
     if (!confirm(`Nhập ${data.items.length} khoản chi? Khoản trùng sẽ được ghi đè.`)) return;
+    if (Array.isArray(data.cats) && data.cats.length) {
+      cats = data.cats.filter(c => c && typeof c.name === "string" && c.name.trim()).map(c => ({
+        name: c.name.trim(),
+        icon: (typeof c.icon === "string" && c.icon.trim()) ? c.icon.trim() : "📌"
+      }));
+      persistCats();
+    }
     for (const x of data.items) {
       if (!x.id || !(x.a > 0) || !x.d) continue;
       x.p = x.p ? await (await fetch(x.p)).blob() : null;
@@ -736,6 +897,22 @@ $("cam").onchange = $("gal").onchange = pick;
 $("rp").onclick = () => setPhoto(null);
 $("ct").onchange = syncCatLabel;
 $("dt").onchange = syncDateLabel;
+$("open-cat-mgr").onclick = openCatManager;
+$("cmgr-close").onclick = () => $("cmgr").close();
+$("add-cat-btn").onclick = addCategory;
+$("new-cat-name").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); addCategory(); } });
+$("cat-quick-icons").onclick = e => {
+  const b = e.target.closest("[data-ic]");
+  if (b) $("new-cat-icon").value = b.dataset.ic;
+};
+$("cat-list").onclick = e => {
+  const btn = e.target.closest("button[data-act]");
+  if (!btn) return;
+  const row = btn.closest(".cat-item");
+  const idx = Number(row.dataset.idx);
+  if (btn.dataset.act === "save") saveCategoryRow(idx, row);
+  else if (btn.dataset.act === "del") deleteCategoryRow(idx);
+};
 $("keypad").onclick = e => {
   const b = e.target.closest("[data-k]");
   if (b) pressKey(b.dataset.k);
@@ -757,6 +934,7 @@ $("a").onclick = e => {
     prepareForm(null, d);
     return openCam();
   }
+  if (e.target.id === "open-cat-tab") openCatManager();
   if (e.target.id === "exp") exportData();
   if (e.target.id === "imb") $("imp").click();
 };
@@ -770,6 +948,7 @@ $("dg-grid").onclick = e => {
 
 /* ---------- Init ---------- */
 (async () => {
+  rebuildCategorySelect();
   const h = new Date().getHours();
   $("hi").textContent = h < 11 ? "Chào buổi sáng" : h < 14 ? "Chào buổi trưa" : h < 18 ? "Chào buổi chiều" : "Chào buổi tối";
   try { db = await open(); } catch { $("a").innerHTML = '<div class="empty">Trình duyệt không cho lưu dữ liệu (có thể đang ở chế độ ẩn danh).</div>'; return; }
