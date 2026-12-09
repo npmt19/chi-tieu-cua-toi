@@ -446,7 +446,6 @@ input,select{width:100%;margin:7px 0;padding:13px;border:1px solid var(--border)
     <b>Tài khoản</b>
     <button type="button" id="amgr-close" style="padding:7px 12px;font-size:13px">Xong</button>
   </div>
-  <div class="small">Avatar hiển thị ở góc trên cùng bên phải, và tên hiển thị xuất hiện ở lời chào đầu trang.</div>
   <div class="acc-av-box">
     <div class="acc-av-prev" id="acc-av-prev">
       <img id="acc-av-img" alt="" hidden>
@@ -1598,6 +1597,15 @@ function renderBackup() {
   }).join("");
 
   return `<div class="card">
+    <b>Giao diện</b>
+    ${modeToggleHtml}
+    <div class="palette-grid">${paletteCardsHtml}</div>
+  </div>
+  <div class="card">
+    <b>Hạng mục (${cats.length})</b>
+    <div class="row"><button id="open-cat-tab" class="on">Chỉnh sửa hạng mục</button></div>
+  </div>
+  <div class="card">
     <b>Tài khoản</b>
     <div class="acc-row">
       <div>
@@ -1608,21 +1616,9 @@ function renderBackup() {
     </div>
     <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border)">
       <b>Sao lưu dữ liệu</b>
-      <p class="small">Dữ liệu chỉ nằm trong trình duyệt của máy này. Xóa dữ liệu trình duyệt hoặc đổi máy là mất, nên thỉnh thoảng hãy xuất file để giữ.</p>
       <div class="row"><button id="exp" class="save">Xuất file</button><button id="imb">Nhập file</button></div>
       <p class="small">${list.length} khoản chi đang lưu.</p>
     </div>
-  </div>
-  <div class="card">
-    <b>Giao diện Sáng / Tối &amp; 10 bộ màu</b>
-    <p class="small">Chọn chế độ Sáng hoặc Tối và 1 trong 10 bộ màu chủ đạo.</p>
-    ${modeToggleHtml}
-    <div class="palette-grid">${paletteCardsHtml}</div>
-  </div>
-  <div class="card">
-    <b>Hạng mục (${cats.length})</b>
-    <p class="small">Thêm, đổi tên, đổi icon hoặc xóa hạng mục để dùng cho các khoản chi.</p>
-    <div class="row"><button id="open-cat-tab" class="on">Chỉnh sửa hạng mục</button></div>
   </div>`;
 }
 
