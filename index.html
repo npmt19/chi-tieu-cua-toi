@@ -31,9 +31,11 @@ input,select{width:100%;margin:7px 0;padding:13px;border:0;border-radius:11px;ba
 .bar i{display:block;height:10px;border-radius:6px;background:#2f80ed;min-width:3px}
 .mnav{display:flex;align-items:center;justify-content:space-between}
 .mnav button{width:44px}
-.cols{display:flex;align-items:flex-end;gap:8px;height:120px;margin-top:10px}
-.cols div{flex:1;text-align:center;font-size:12px;color:#9db0c7}
-.cols i{display:block;background:#2f80ed;border-radius:6px 6px 0 0;margin-bottom:4px}
+.cols{display:grid;grid-template-columns:repeat(6,1fr);align-items:end;gap:6px;min-height:142px;margin-top:12px;padding-top:18px}
+.cols div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;font-size:11px;color:#9db0c7;min-width:0}
+.cols .col-val{font-size:10px;font-weight:700;color:#e2e8f0;line-height:1.15;margin-bottom:4px;word-break:break-word;font-variant-numeric:tabular-nums}
+.cols .cur .col-val{color:#6fb0ff}
+.cols i{display:block;width:100%;max-width:34px;background:#2f80ed;border-radius:6px 6px 0 0;margin-bottom:5px}
 .cols .cur i{background:#6fb0ff}
 
 /* ---------- Category Manager & Icon Picker ---------- */
@@ -53,7 +55,6 @@ input,select{width:100%;margin:7px 0;padding:13px;border:0;border-radius:11px;ba
 .cat-mini-btn{padding:7px 10px;border-radius:10px;font-size:12px;background:#234975}
 .cat-mini-btn.save-c{background:#2f80ed}
 .cat-mini-btn.del-c{background:#6b2230}
-
 
 /* ---------- Pie Chart / Category Breakdown ---------- */
 .pie-card{background:#10243d;border-radius:20px;padding:17px;margin:14px 0}
@@ -99,12 +100,10 @@ input,select{width:100%;margin:7px 0;padding:13px;border:0;border-radius:11px;ba
 .dg-cat{position:absolute;top:7px;left:7px;z-index:2;background:#2f80ed;color:#fff;font-size:11px;font-weight:bold;padding:3px 8px;border-radius:10px;max-width:calc(100% - 14px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dg-amt{position:absolute;bottom:7px;left:0;right:0;z-index:2;text-align:center;font-size:13px;font-weight:bold;color:#fff;text-shadow:0 1px 3px #000}
 
-/* ---------- Expense Entry Modal (Non-overlapping Full-Screen Stack) ---------- */
+/* ---------- Expense Entry Modal ---------- */
 #f{width:100%;max-width:520px;height:100dvh;max-height:none;margin:0 auto;border-radius:0;background:#101012;color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom));overflow-y:auto;touch-action:manipulation}
 #f::backdrop{background:#000c}
 #f[open]{display:flex;flex-direction:column;justify-content:space-between;gap:8px}
-
-/* 1. Ảnh chụp */
 .ef-photo-box{position:relative;width:100%;flex:1 1 130px;min-height:110px;max-height:220px;border-radius:22px;overflow:hidden;background:#1a1a1f;border:1px solid #ffffff12;display:flex;flex-direction:column;justify-content:space-between;padding:10px}
 .ef-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
 .ef-no-photo{position:relative;z-index:1;margin:auto;color:#71717a;font-size:13px;text-align:center}
@@ -113,28 +112,19 @@ input,select{width:100%;margin:7px 0;padding:13px;border:0;border-radius:11px;ba
 .ef-photo-acts{display:flex;gap:6px}
 .ef-chip{background:#2d2a2ccc;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;border-radius:999px;padding:6px 11px;font-size:12px;font-weight:600;border:1px solid #fff2}
 .ef-chip.rm{background:#6b2230dd}
-
-/* 2. Ô nhập số tiền */
 .ef-amt-card{flex:none;background:#231b1d;border:1px solid #ff7b7b2b;border-radius:18px;padding:8px 14px;display:flex;align-items:baseline;justify-content:center;gap:7px}
 .ef-minus{color:#ff6b6b;font-size:21px;font-weight:800}
 .ef-amt-val{font-size:28px;font-weight:800;letter-spacing:.3px;color:#fff;word-break:break-all;line-height:1.15}
 .ef-unit{font-size:17px;font-weight:700;color:#d1d1d6}
-
-/* 3. Thêm chi tiết */
 .ef-note-box{flex:none;display:flex;align-items:center;gap:8px;background:#1b1b20;border-radius:14px;padding:8px 12px;border:1px solid #ffffff12}
 .ef-note-box span{color:#a1a1aa;font-size:14px}
 .ef-note-box input{margin:0;padding:2px 4px;background:none;border-radius:0;color:#fff;font-size:14px}
 .ef-note-box input::placeholder{color:#8e8e98}
-
-/* 4. Hạng mục (& Ngày) */
 .ef-meta-row{flex:none;display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap}
 .ef-sel-pill{position:relative;display:inline-flex;align-items:center;background:#18261d;color:#6ee79a;border:1px solid #2b4735;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700}
 .ef-sel-pill select{position:absolute;inset:0;opacity:0;cursor:pointer;margin:0;padding:0;width:100%;height:100%}
 .ef-date-pill{position:relative;display:inline-flex;align-items:center;justify-content:center;background:#1c1c20;color:#e5e5ea;border:1px solid #ffffff1a;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600}
 .ef-date-pill input[type="date"]{position:absolute;inset:0;opacity:0;cursor:pointer;margin:0;padding:0;width:100%;height:100%}
-.ef-edit-cat-btn{background:#232329;color:#9db0c7;border:1px solid #ffffff18;border-radius:999px;padding:7px 11px;font-size:12px;font-weight:600}
-
-/* 5. Bàn phím số */
 .ef-pad{flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:7px;touch-action:none;user-select:none}
 .ef-key{background:#1e1e22;color:#fff;border-radius:15px;padding:11px 6px;font-size:18px;font-weight:600;line-height:1.1;border:1px solid #ffffff0d;transition:transform .08s,background .12s}
 .ef-key:active{transform:scale(.95);background:#2d2d34}
@@ -143,7 +133,7 @@ input,select{width:100%;margin:7px 0;padding:13px;border:0;border-radius:11px;ba
 .ef-key.ok{grid-row:span 2;background:#d96b6b;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:14px;font-weight:700}
 .ef-key.ok svg{width:20px;height:20px;stroke:#fff;stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
 
-/* ---------- Detail / Viewer Modal (Swipeable across Day Items) ---------- */
+/* ---------- Detail / Viewer Modal ---------- */
 #v{width:100%;max-width:520px;height:100dvh;max-height:none;margin:0 auto;border-radius:0;background:#101012;color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom));overflow-y:auto}
 #v::backdrop{background:#000c}
 #v[open]{display:flex;flex-direction:column;justify-content:space-between;gap:12px}
@@ -221,9 +211,8 @@ input,select{width:100%;margin:7px 0;padding:13px;border:0;border-radius:11px;ba
   <button class="plus" id="dg-add" aria-label="Thêm khoản chi ngày này">+</button>
 </dialog>
 
-<!-- Expense Entry Modal: 1. Ảnh chụp -> 2. Ô nhập tiền -> 3. Thêm chi tiết -> 4. Hạng mục -> 5. Bàn phím số -->
+<!-- Expense Entry Modal -->
 <dialog id="f">
-  <!-- 1. Ảnh chụp -->
   <div class="ef-photo-box">
     <img id="pv" class="ef-bg" alt="" hidden>
     <div class="ef-top">
@@ -237,14 +226,12 @@ input,select{width:100%;margin:7px 0;padding:13px;border:0;border-radius:11px;ba
     <div id="no-pv" class="ef-no-photo">Chưa có ảnh đính kèm</div>
   </div>
 
-  <!-- 2. Ô nhập số tiền -->
   <div class="ef-amt-card">
     <span class="ef-minus">-</span>
     <span id="amt-disp" class="ef-amt-val">0</span>
     <span class="ef-unit">đ</span>
   </div>
 
-  <!-- 3. Thêm chi tiết -->
   <div class="ef-note-box">
     <span>↳</span>
     <input id="nt" placeholder="Thêm chi tiết">
@@ -253,7 +240,6 @@ input,select{width:100%;margin:7px 0;padding:13px;border:0;border-radius:11px;ba
   <input id="cam" type="file" accept="image/*" capture="environment" hidden>
   <input id="gal" type="file" accept="image/*" hidden>
 
-  <!-- 4. Hạng mục -->
   <div class="ef-meta-row">
     <label class="ef-sel-pill">
       <span id="ct-lbl">🛒 Ăn uống ▾</span>
@@ -265,7 +251,6 @@ input,select{width:100%;margin:7px 0;padding:13px;border:0;border-radius:11px;ba
     </label>
   </div>
 
-  <!-- 5. Bàn phím số -->
   <div class="ef-pad" id="keypad">
     <button type="button" class="ef-key fn" data-k="C">C</button>
     <button type="button" class="ef-key op" data-k="/">÷</button>
@@ -295,7 +280,7 @@ input,select{width:100%;margin:7px 0;padding:13px;border:0;border-radius:11px;ba
   </div>
 </dialog>
 
-<!-- Category Manager Modal with Full Icon Picker -->
+<!-- Category Manager Modal -->
 <dialog id="cmgr">
   <div class="cat-mgr-top">
     <b>Quản lý hạng mục</b>
@@ -313,7 +298,7 @@ input,select{width:100%;margin:7px 0;padding:13px;border:0;border-radius:11px;ba
   <div class="cat-list" id="cat-list"></div>
 </dialog>
 
-<!-- Detail / Viewer Modal (Swipe left/right between expenses of the day) -->
+<!-- Detail / Viewer Modal -->
 <dialog id="v">
   <div class="vd-top">
     <div class="vd-acts">
@@ -373,7 +358,6 @@ const mo = n => Math.round(n).toLocaleString("vi-VN") + " đ";
 const numFmt = n => Math.round(n).toLocaleString("vi-VN");
 const pad = n => String(n).padStart(2, "0");
 const today = () => { const z = new Date(); return `${z.getFullYear()}-${pad(z.getMonth()+1)}-${pad(z.getDate())}`; };
-const fmtDay = d => d === today() ? "Hôm nay" : d.split("-").reverse().join("/");
 const WEEKDAYS = ["Chủ Nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"];
 const DEFAULT_CATS = [
   { name: "Ăn uống", icon: "🛒" },
@@ -419,7 +403,6 @@ function loadCats() {
 }
 let cats = loadCats();
 let newCatIcon = "☕";
-// pickerTarget: { type: "new" } | { type: "row", idx: number }
 let pickerTarget = { type: "new" };
 
 function getCatIcon(name) {
@@ -607,7 +590,6 @@ function drawCategoryPie(sorted, total) {
   const ry = rx * 0.72;
   const depth = 11;
 
-  // Prepare slices
   let startAngle = -Math.PI / 2;
   const slices = sorted.map(([c, v], i) => {
     const angle = (v / total) * Math.PI * 2;
@@ -619,7 +601,6 @@ function drawCategoryPie(sorted, total) {
     return s;
   });
 
-  // 3D rim for front-facing portion
   for (let yOff = depth; yOff >= 1; yOff--) {
     slices.forEach(s => {
       ctx.beginPath();
@@ -632,7 +613,6 @@ function drawCategoryPie(sorted, total) {
   }
   ctx.globalAlpha = 1;
 
-  // Draw pie top slices
   slices.forEach(s => {
     ctx.beginPath();
     ctx.moveTo(cx, cy);
@@ -645,7 +625,6 @@ function drawCategoryPie(sorted, total) {
     ctx.stroke();
   });
 
-  // Leader lines & callout labels
   const leftSlices = [];
   const rightSlices = [];
   slices.forEach(s => {
@@ -668,13 +647,11 @@ function drawCategoryPie(sorted, total) {
       const elbowX = side === "left" ? Math.max(96, cx - rx - 22) : Math.min(cssW - 96, cx + rx + 22);
       const endX = side === "left" ? 12 : cssW - 12;
 
-      // Dot on slice
       ctx.beginPath();
       ctx.arc(px, py, 2.8, 0, Math.PI * 2);
       ctx.fillStyle = "#e5e7eb";
       ctx.fill();
 
-      // Leader polyline
       ctx.beginPath();
       ctx.moveTo(px, py);
       ctx.lineTo(elbowX, ly);
@@ -683,7 +660,6 @@ function drawCategoryPie(sorted, total) {
       ctx.lineWidth = 1;
       ctx.stroke();
 
-      // Label text (name + %)
       const pctTxt = s.pct.toFixed(1).replace(".", ",") + "%";
       ctx.font = "600 11px system-ui, Arial, sans-serif";
       ctx.fillStyle = "#f1f5f9";
@@ -736,7 +712,13 @@ function renderStats() {
     months.push({ key, label: "T" + (dte.getMonth() + 1), v: sumWhere(x => x.d.slice(0, 7) === key) });
   }
   const mm = Math.max(...months.map(x => x.v), 1);
-  const cols = months.map(x => `<div class="${x.key === cur ? "cur" : ""}"><i style="height:${Math.max(x.v / mm * 90, x.v ? 3 : 0)}px"></i>${x.label}</div>`).join("");
+  const shortMoney = v => {
+    if (!v) return "0";
+    if (v >= 1000000) return (v / 1000000).toFixed(v % 1000000 === 0 ? 0 : 1).replace(".", ",") + "tr";
+    if (v >= 1000) return Math.round(v / 1000).toLocaleString("vi-VN") + "k";
+    return Math.round(v).toLocaleString("vi-VN");
+  };
+  const cols = months.map(x => `<div class="${x.key === cur ? "cur" : ""}"><span class="col-val" title="${mo(x.v)}">${shortMoney(x.v)}</span><i style="height:${Math.max(x.v / mm * 76, x.v ? 4 : 0)}px"></i><span>${x.label}</span></div>`).join("");
 
   requestAnimationFrame(() => drawCategoryPie(sorted, total));
 
@@ -970,7 +952,7 @@ async function save() {
   $("f").close(); await load();
 }
 
-/* ---------- Detail / Viewer (Swipe Left/Right Across Day Items) ---------- */
+/* ---------- Detail / Viewer ---------- */
 let dayViewerItems = [], dayViewerIdx = -1;
 
 function fmtFullDate(d, ts) {
@@ -1038,7 +1020,6 @@ function stepDayItem(delta) {
   renderViewerItem(dayViewerItems[dayViewerIdx], delta > 0 ? 1 : -1);
 }
 
-// Swipe left/right on viewer stage
 let swipeStartX = 0, swipeStartY = 0, swiping = false;
 $("vd-stage").addEventListener("touchstart", e => {
   if (e.touches.length !== 1) return;
@@ -1065,7 +1046,6 @@ $("vd-stage").addEventListener("touchend", e => {
   $("vd-stage").style.transition = "transform .2s ease,opacity .2s ease";
   $("vd-stage").style.transform = "translateX(0)";
   if (Math.abs(dx) > 48) {
-    // Vuốt sang trái (dx < 0) -> xem chi tiêu tiếp theo (+1); vuốt sang phải (dx > 0) -> chi tiêu phía trước (-1)
     if (dx < 0) stepDayItem(1);
     else stepDayItem(-1);
   }
