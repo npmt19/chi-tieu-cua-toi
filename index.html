@@ -218,7 +218,7 @@ input,select{width:100%;margin:7px 0;padding:13px;border:0;border-radius:11px;ba
 <div class="tabs">
   <button id="tl" class="on">Chi tiêu</button>
   <button id="ts">Thống kê</button>
-  <button id="tb">Sao lưu</button>
+  <button id="tb">Tài khoản</button>
 </div>
 <main id="a"></main>
 <button class="plus" id="o" aria-label="Thêm khoản chi">+</button>
@@ -905,16 +905,17 @@ function renderBackup() {
       </div>
       <button id="open-acc-modal" class="on" style="padding:9px 14px;font-size:13px">${userName ? "Đổi tên" : "Đặt tên"}</button>
     </div>
-  </div>
-  <div class="card"> (${cats.length})</b>
-    <p class="small">Thêm, đổi tên, đổi icon hoặc xóa hạng mục để dùng cho các khoản chi.</p>
-    <div class="row"><button id="open-cat-tab" class="on">Chỉnh sửa hạng mục</button></div>
+    <div style="margin-top:16px;padding-top:14px;border-top:1px solid #ffffff12">
+      <b>Sao lưu dữ liệu</b>
+      <p class="small">Dữ liệu chỉ nằm trong trình duyệt của máy này. Xóa dữ liệu trình duyệt hoặc đổi máy là mất, nên thỉnh thoảng hãy xuất file để giữ.</p>
+      <div class="row"><button id="exp" class="save">Xuất file</button><button id="imb">Nhập file</button></div>
+      <p class="small">${list.length} khoản chi đang lưu.</p>
+    </div>
   </div>
   <div class="card">
-    <b>Sao lưu dữ liệu</b>
-    <p class="small">Dữ liệu chỉ nằm trong trình duyệt của máy này. Xóa dữ liệu trình duyệt hoặc đổi máy là mất, nên thỉnh thoảng hãy xuất file để giữ.</p>
-    <div class="row"><button id="exp" class="save">Xuất file</button><button id="imb">Nhập file</button></div>
-    <p class="small">${list.length} khoản chi đang lưu.</p>
+    <b>Hạng mục (${cats.length})</b>
+    <p class="small">Thêm, đổi tên, đổi icon hoặc xóa hạng mục để dùng cho các khoản chi.</p>
+    <div class="row"><button id="open-cat-tab" class="on">Chỉnh sửa hạng mục</button></div>
   </div>`;
 }
 
@@ -1455,7 +1456,7 @@ $("dg-grid").onclick = e => {
   if (navigator.storage?.persist) navigator.storage.persist();
   await checkCamPermission();
   await load();
-  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js", { scope: "./" }).catch(() => {});
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 })();
 </script>
 </body>
