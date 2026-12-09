@@ -246,7 +246,6 @@ input,select{width:100%;margin:7px 0;padding:13px;border:0;border-radius:11px;ba
       <span id="ct-lbl">🛒 Ăn uống ▾</span>
       <select id="ct"></select>
     </label>
-    <button type="button" id="open-cat-mgr" class="ef-edit-cat-btn" title="Sửa hạng mục">✏️ Hạng mục</button>
     <label class="ef-date-pill">
       <span id="dt-lbl">📅 Hôm nay ▾</span>
       <input id="dt" type="date">
@@ -936,12 +935,35 @@ const cam = { stream: null, facing: "environment", dz: 1, ultra: null, onUltra: 
 const track = () => cam.stream && cam.stream.getVideoTracks()[0];
 function camStop() { if (cam.stream) cam.stream.getTracks().forEach(t => t.stop()); cam.stream = null; $("cv").srcObject = null; }
 function paintVideo() { $("cv").style.transform = (cam.facing === "user" ? "scaleX(-1) " : "") + `scale(${cam.dz})`; }
+let camPermState = null;
+async function checkCamPermission() {
+  if (!navigator.permissions?.query) return "unknown";
+  try {
+    const st = await navigator.permissions.query({ name: "camera" });
+    camPermState = st.state;
+    st.onchange = () => { camPermState = st.state; };
+    return st.state;
+  } catch {
+    return "unknown";
+  }
+}
+
 async function camStart(deviceId) {
   camStop(); $("ce").hidden = true;
+  const perm = await checkCamPermission();
+  if (perm === "denied") {
+    $("ce").hidden = false;
+    return false;
+  }
   const v = { width: { ideal: 1920 }, height: { ideal: 1920 } };
   if (deviceId) v.deviceId = { exact: deviceId }; else v.facingMode = { ideal: cam.facing };
-  try { cam.stream = await navigator.mediaDevices.getUserMedia({ video: v, audio: false }); }
-  catch { $("ce").hidden = false; return false; }
+  try {
+    cam.stream = await navigator.mediaDevices.getUserMedia({ video: v, audio: false });
+    camPermState = "granted";
+  } catch {
+    $("ce").hidden = false;
+    return false;
+  }
   $("cv").srcObject = cam.stream; $("cv").play().catch(() => {});
   cam.cap = track().getCapabilities ? track().getCapabilities() : {};
   cam.torch = false; $("fl").classList.remove("act"); $("fl").hidden = !cam.cap.torch;
@@ -1033,7 +1055,6 @@ $("ct").onchange = () => {
   syncCatLabel();
 };
 $("dt").onchange = syncDateLabel;
-$("open-cat-mgr").onclick = openCatManager;
 $("cmgr-close").onclick = () => $("cmgr").close();
 $("add-cat-btn").onclick = addCategory;
 $("new-cat-name").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); addCategory(); } });
@@ -1102,6 +1123,7 @@ $("dg-grid").onclick = e => {
   $("hi").textContent = h < 11 ? "Chào buổi sáng" : h < 14 ? "Chào buổi trưa" : h < 18 ? "Chào buổi chiều" : "Chào buổi tối";
   try { db = await open(); } catch { $("a").innerHTML = '<div class="empty">Trình duyệt không cho lưu dữ liệu (có thể đang ở chế độ ẩn danh).</div>'; return; }
   if (navigator.storage?.persist) navigator.storage.persist();
+  await checkCamPermission();
   await load();
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 })();
