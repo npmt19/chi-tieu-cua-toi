@@ -68,33 +68,42 @@ input,select{width:100%;margin:7px 0;padding:13px;border:0;border-radius:11px;ba
 .dg-cat{position:absolute;top:7px;left:7px;z-index:2;background:#2f80ed;color:#fff;font-size:11px;font-weight:bold;padding:3px 8px;border-radius:10px;max-width:calc(100% - 14px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dg-amt{position:absolute;bottom:7px;left:0;right:0;z-index:2;text-align:center;font-size:13px;font-weight:bold;color:#fff;text-shadow:0 1px 3px #000}
 
-/* ---------- Expense Entry Modal (Compact) ---------- */
-#f{width:100%;max-width:520px;height:100%;max-height:none;margin:0 auto;border-radius:0;background:#101012;color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom));overflow-y:auto}
+/* ---------- Expense Entry Modal (Non-overlapping Full-Screen Stack) ---------- */
+#f{width:100%;max-width:520px;height:100dvh;max-height:none;margin:0 auto;border-radius:0;background:#101012;color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom));overflow-y:auto}
 #f::backdrop{background:#000c}
-#f[open]{display:flex;flex-direction:column;justify-content:flex-start;gap:8px}
-.ef-hero{position:relative;width:100%;height:152px;flex:none;border-radius:24px;overflow:hidden;background:#1b1b20;display:flex;flex-direction:column;justify-content:space-between;padding:10px}
+#f[open]{display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+
+/* 1. Ảnh chụp (đứng riêng phía trên, không bị đè bởi ô nhập tiền) */
+.ef-photo-box{position:relative;width:100%;flex:1 1 130px;min-height:110px;max-height:220px;border-radius:22px;overflow:hidden;background:#1a1a1f;border:1px solid #ffffff12;display:flex;flex-direction:column;justify-content:space-between;padding:10px}
 .ef-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
-.ef-scrim{position:absolute;inset:0;background:linear-gradient(to bottom,#0007 0%,#0004 45%,#000b 100%);z-index:1;pointer-events:none}
+.ef-no-photo{position:relative;z-index:1;margin:auto;color:#71717a;font-size:13px;text-align:center}
 .ef-top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:8px}
-.ef-pill{background:#2d2a2c99;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#e5e5ea;border-radius:999px;padding:6px 13px;font-size:13px;font-weight:600;border:1px solid #fff2}
+.ef-pill{background:#2d2a2ccc;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#e5e5ea;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;border:1px solid #fff2}
 .ef-photo-acts{display:flex;gap:6px}
-.ef-chip{background:#2d2a2c99;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;border-radius:999px;padding:6px 11px;font-size:12px;font-weight:600;border:1px solid #fff2}
-.ef-chip.rm{background:#6b2230cc}
-.ef-center{position:relative;z-index:2;margin:auto 0 0;background:#2f2426c4;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid #fff2;border-radius:18px;padding:8px 12px;text-align:center}
-.ef-amt-row{display:flex;align-items:baseline;justify-content:center;gap:7px;min-height:34px}
-.ef-minus{color:#ff6b6b;font-size:20px;font-weight:800}
-.ef-amt-val{font-size:27px;font-weight:800;letter-spacing:.3px;color:#fff;word-break:break-all}
+.ef-chip{background:#2d2a2ccc;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;border-radius:999px;padding:6px 11px;font-size:12px;font-weight:600;border:1px solid #fff2}
+.ef-chip.rm{background:#6b2230dd}
+
+/* 2. Ô nhập số tiền */
+.ef-amt-card{flex:none;background:#231b1d;border:1px solid #ff7b7b2b;border-radius:18px;padding:8px 14px;display:flex;align-items:baseline;justify-content:center;gap:7px}
+.ef-minus{color:#ff6b6b;font-size:21px;font-weight:800}
+.ef-amt-val{font-size:28px;font-weight:800;letter-spacing:.3px;color:#fff;word-break:break-all;line-height:1.15}
 .ef-unit{font-size:17px;font-weight:700;color:#d1d1d6}
-.ef-note-box{margin-top:6px;display:flex;align-items:center;gap:6px;background:#1c191ba8;border-radius:12px;padding:4px 10px;border:1px solid #fff1}
-.ef-note-box span{color:#a1a1aa;font-size:13px}
-.ef-note-box input{margin:0;padding:2px 4px;background:none;border-radius:0;color:#fff;font-size:13px;text-align:center}
-.ef-note-box input::placeholder{color:#a1a1aa}
-.ef-meta-row{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap}
-.ef-sel-pill{position:relative;display:inline-flex;align-items:center;background:#18261d;color:#6ee79a;border:1px solid #2b4735;border-radius:999px;padding:6px 13px;font-size:13px;font-weight:700}
+
+/* 3. Thêm chi tiết */
+.ef-note-box{flex:none;display:flex;align-items:center;gap:8px;background:#1b1b20;border-radius:14px;padding:8px 12px;border:1px solid #ffffff12}
+.ef-note-box span{color:#a1a1aa;font-size:14px}
+.ef-note-box input{margin:0;padding:2px 4px;background:none;border-radius:0;color:#fff;font-size:14px}
+.ef-note-box input::placeholder{color:#8e8e98}
+
+/* 4. Hạng mục (& Ngày) */
+.ef-meta-row{flex:none;display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap}
+.ef-sel-pill{position:relative;display:inline-flex;align-items:center;background:#18261d;color:#6ee79a;border:1px solid #2b4735;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700}
 .ef-sel-pill select{position:absolute;inset:0;opacity:0;cursor:pointer;margin:0;padding:0;width:100%;height:100%}
-.ef-date-pill{position:relative;display:inline-flex;align-items:center;justify-content:center;background:#1c1c20;color:#e5e5ea;border:1px solid #ffffff1a;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600}
+.ef-date-pill{position:relative;display:inline-flex;align-items:center;justify-content:center;background:#1c1c20;color:#e5e5ea;border:1px solid #ffffff1a;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600}
 .ef-date-pill input[type="date"]{position:absolute;inset:0;opacity:0;cursor:pointer;margin:0;padding:0;width:100%;height:100%}
-.ef-pad{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:2px}
+
+/* 5. Bàn phím số */
+.ef-pad{flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
 .ef-key{background:#1e1e22;color:#fff;border-radius:15px;padding:11px 6px;font-size:18px;font-weight:600;line-height:1.1;border:1px solid #ffffff0d;transition:transform .08s,background .12s}
 .ef-key:active{transform:scale(.95);background:#2d2d34}
 .ef-key.op{background:#2a191b;color:#ff7b7b;font-size:19px}
@@ -102,8 +111,8 @@ input,select{width:100%;margin:7px 0;padding:13px;border:0;border-radius:11px;ba
 .ef-key.ok{grid-row:span 2;background:#d96b6b;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:14px;font-weight:700}
 .ef-key.ok svg{width:20px;height:20px;stroke:#fff;stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
 
-/* ---------- Detail / Viewer Modal (Image 2 Style) ---------- */
-#v{width:100%;max-width:520px;height:100%;max-height:none;margin:0 auto;border-radius:0;background:#101012;color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom));overflow-y:auto}
+/* ---------- Detail / Viewer Modal ---------- */
+#v{width:100%;max-width:520px;height:100dvh;max-height:none;margin:0 auto;border-radius:0;background:#101012;color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom));overflow-y:auto}
 #v::backdrop{background:#000c}
 #v[open]{display:flex;flex-direction:column;justify-content:space-between;gap:12px}
 .vd-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -114,7 +123,7 @@ input,select{width:100%;margin:7px 0;padding:13px;border:0;border-radius:11px;ba
 .vd-x{width:42px;height:42px;border-radius:50%;background:#1e1e22;border:1px solid #ffffff14;color:#fff;padding:0;font-size:18px;display:grid;place-items:center}
 .vd-time-wrap{text-align:center}
 .vd-time{display:inline-flex;align-items:center;gap:6px;background:#1c1c20;border:1px solid #ffffff12;color:#b8b8c2;border-radius:999px;padding:6px 14px;font-size:13px}
-.vd-stage{position:relative;flex:1;min-height:280px;max-height:58svh;width:100%;border-radius:26px;overflow:hidden;background:#18181c;display:flex;flex-direction:column;justify-content:space-between;padding:14px}
+.vd-stage{position:relative;flex:1;min-height:260px;max-height:58svh;width:100%;border-radius:26px;overflow:hidden;background:#18181c;display:flex;flex-direction:column;justify-content:space-between;padding:14px}
 .vd-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
 .vd-scrim{position:absolute;inset:0;background:linear-gradient(to bottom,#0005 0%,#0002 40%,#000b 100%);z-index:1;pointer-events:none}
 .vd-tags{position:relative;z-index:2;display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
@@ -178,11 +187,11 @@ input,select{width:100%;margin:7px 0;padding:13px;border:0;border-radius:11px;ba
   <button class="plus" id="dg-add" aria-label="Thêm khoản chi ngày này">+</button>
 </dialog>
 
-<!-- Expense Entry Modal (Compact) -->
+<!-- Expense Entry Modal: 1. Ảnh chụp -> 2. Ô nhập tiền -> 3. Thêm chi tiết -> 4. Hạng mục -> 5. Bàn phím số -->
 <dialog id="f">
-  <div class="ef-hero">
+  <!-- 1. Ảnh chụp -->
+  <div class="ef-photo-box">
     <img id="pv" class="ef-bg" alt="" hidden>
-    <div class="ef-scrim"></div>
     <div class="ef-top">
       <button id="x" type="button" class="ef-pill">Hủy</button>
       <div class="ef-photo-acts">
@@ -191,22 +200,26 @@ input,select{width:100%;margin:7px 0;padding:13px;border:0;border-radius:11px;ba
         <button id="rp" type="button" class="ef-chip rm" hidden>Bỏ ảnh</button>
       </div>
     </div>
-    <div class="ef-center">
-      <div class="ef-amt-row">
-        <span class="ef-minus">-</span>
-        <span id="amt-disp" class="ef-amt-val">0</span>
-        <span class="ef-unit">đ</span>
-      </div>
-      <div class="ef-note-box">
-        <span>↳</span>
-        <input id="nt" placeholder="Thêm chi tiết">
-      </div>
-    </div>
+    <div id="no-pv" class="ef-no-photo">Chưa có ảnh đính kèm</div>
+  </div>
+
+  <!-- 2. Ô nhập số tiền -->
+  <div class="ef-amt-card">
+    <span class="ef-minus">-</span>
+    <span id="amt-disp" class="ef-amt-val">0</span>
+    <span class="ef-unit">đ</span>
+  </div>
+
+  <!-- 3. Thêm chi tiết -->
+  <div class="ef-note-box">
+    <span>↳</span>
+    <input id="nt" placeholder="Thêm chi tiết">
   </div>
 
   <input id="cam" type="file" accept="image/*" capture="environment" hidden>
   <input id="gal" type="file" accept="image/*" hidden>
 
+  <!-- 4. Hạng mục -->
   <div class="ef-meta-row">
     <label class="ef-sel-pill">
       <span id="ct-lbl">🛒 Ăn uống ▾</span>
@@ -225,6 +238,7 @@ input,select{width:100%;margin:7px 0;padding:13px;border:0;border-radius:11px;ba
     </label>
   </div>
 
+  <!-- 5. Bàn phím số -->
   <div class="ef-pad" id="keypad">
     <button type="button" class="ef-key fn" data-k="C">C</button>
     <button type="button" class="ef-key op" data-k="/">÷</button>
@@ -254,7 +268,7 @@ input,select{width:100%;margin:7px 0;padding:13px;border:0;border-radius:11px;ba
   </div>
 </dialog>
 
-<!-- Detail / Viewer Modal (Image 2 Style) -->
+<!-- Detail / Viewer Modal -->
 <dialog id="v">
   <div class="vd-top">
     <div class="vd-acts">
@@ -494,6 +508,7 @@ function setPhoto(b) {
   if (pvUrl) { URL.revokeObjectURL(pvUrl); pvUrl = null; }
   if (b) { pvUrl = URL.createObjectURL(b); $("pv").src = pvUrl; }
   $("pv").hidden = $("rp").hidden = !b;
+  $("no-pv").hidden = Boolean(b);
 }
 function syncCatLabel() {
   const c = $("ct").value;
@@ -576,7 +591,7 @@ async function save() {
   $("f").close(); await load();
 }
 
-/* ---------- Detail / Viewer (Image 2 Style) ---------- */
+/* ---------- Detail / Viewer ---------- */
 function fmtFullDate(d, ts) {
   const [y, m, day] = d.split("-").map(Number);
   let timeStr = "";
