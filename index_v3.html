@@ -1,0 +1,1462 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#071426">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Chi tiêu của tôi</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:600px;padding:20px 20px 110px;background:#071426;color:#fff;font:16px/1.4 system-ui,Arial,sans-serif}
+button{border:0;border-radius:13px;padding:12px;background:#193657;color:#fff;font:inherit;font-weight:bold;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #6fb0ff;outline-offset:2px}
+.on,.save,.plus{background:#2f80ed}
+.danger{background:#6b2230}
+h1{margin:2px 0 0}
+.box,.card{background:#10243d;border-radius:20px;padding:17px;margin:14px 0}
+.box b{font-size:28px}
+.tabs,.photo,menu,.row{display:flex;gap:8px;padding:0;margin:8px 0 0}
+.tabs{margin-top:0}
+.tabs button,.photo button,menu button,.row button{flex:1}
+.money{font-size:18px;font-weight:bold}
+.small{color:#9db0c7;font-size:13px}
+.plus{position:fixed;right:max(24px,calc(50% - 276px));bottom:calc(24px + env(safe-area-inset-bottom));border-radius:50%;width:60px;height:60px;font-size:28px;padding:0;box-shadow:0 6px 18px #0008;z-index:5}
+dialog{background:#10243d;color:#fff;border:0;border-radius:20px;width:92%;max-width:430px}
+dialog::backdrop{background:#000a}
+input,select{width:100%;margin:7px 0;padding:13px;border:0;border-radius:11px;background:#1b3656;color:#fff;font:inherit}
+.empty{text-align:center;color:#9db0c7;padding:40px}
+.bar{display:grid;grid-template-columns:110px 1fr auto;gap:10px;align-items:center;margin:10px 0;font-size:14px}
+.bar i{display:block;height:10px;border-radius:6px;background:#2f80ed;min-width:3px}
+.mnav{display:flex;align-items:center;justify-content:space-between}
+.mnav button{width:44px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);align-items:end;gap:12px;min-height:148px;margin-top:12px;padding-top:18px}
+.cols div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;font-size:12px;color:#9db0c7;min-width:0}
+.cols .col-val{font-size:12px;font-weight:700;color:#e2e8f0;line-height:1.2;margin-bottom:5px;word-break:break-word;font-variant-numeric:tabular-nums}
+.cols .cur .col-val{color:#6fb0ff}
+.cols i{display:block;width:100%;max-width:48px;background:#2f80ed;border-radius:8px 8px 0 0;margin-bottom:6px}
+.cols .cur i{background:#6fb0ff}
+
+.detail-3m{margin-top:14px}
+.top-cat-banner{background:#162f4e;border:1px solid #6fb0ff40;border-radius:14px;padding:11px 13px;margin-bottom:12px;font-size:13px}
+.top-cat-banner b{color:#6fb0ff}
+.m-cmp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.m-cmp-box{background:#162f4e;border-radius:12px;padding:9px;text-align:center;font-size:12px}
+.m-cmp-box .lbl{color:#9db0c7;font-size:11px}
+.m-cmp-box .val{font-weight:700;color:#fff;margin-top:2px;font-size:13px;font-variant-numeric:tabular-nums}
+.delta-up{color:#ff7b7b;font-weight:700}
+.delta-dn{color:#6ee79a;font-weight:700}
+.delta-flat{color:#9db0c7;font-weight:700}
+.cat-3m-list{display:flex;flex-direction:column;gap:8px}
+.cat-3m-card{background:#162f4e;border:1px solid #ffffff10;border-radius:14px;padding:10px 12px;font-size:13px}
+.cat-3m-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.cat-3m-name{font-weight:700;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cat-3m-sum{font-weight:700;color:#6fb0ff;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cat-3m-months{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:11px;color:#cbd5e1}
+.cat-3m-mcell{background:#0f223a;border-radius:9px;padding:6px 7px;text-align:center;font-variant-numeric:tabular-nums}
+.cat-3m-mcell .m-amt{display:block;font-weight:700;color:#fff;margin-top:2px}
+.cat-3m-mcell .m-chg{display:block;margin-top:2px;font-size:10px}
+
+/* ---------- Category Manager & Icon Picker ---------- */
+.cat-mgr-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.cat-add-form{display:flex;gap:8px;align-items:center}
+.cat-icon-trigger{width:54px;height:44px;flex:none;margin:0;padding:0;border-radius:12px;background:#1b3656;border:1px solid #ffffff1c;font-size:20px;display:grid;place-items:center}
+.cat-name-inp{flex:1;margin:0;padding:10px 12px;border-radius:12px}
+.icon-picker-panel{margin-top:10px;background:#0b1b30;border:1px solid #ffffff18;border-radius:16px;padding:10px}
+.icon-picker-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;max-height:176px;overflow-y:auto;padding-right:2px}
+.icon-opt{padding:7px 0;border-radius:10px;background:#162e4b;font-size:18px;line-height:1;display:grid;place-items:center;font-weight:normal}
+.icon-opt.active{background:#2f80ed;outline:2px solid #9ec8ff}
+.cat-list{display:flex;flex-direction:column;gap:8px;margin-top:12px;max-height:36vh;overflow-y:auto}
+.cat-item{display:flex;align-items:center;gap:8px;background:#162f4e;border:1px solid #ffffff12;border-radius:14px;padding:8px 10px}
+.cat-item-icon-btn{width:42px;height:38px;flex:none;margin:0;padding:0;border-radius:10px;background:#1e3f68;border:1px solid #ffffff16;font-size:18px;display:grid;place-items:center}
+.cat-item-name{flex:1;min-width:0;margin:0;padding:7px 10px;font-size:14px;border-radius:10px;background:#1e3f68}
+.cat-item-acts{display:flex;gap:5px;flex:none}
+.cat-mini-btn{padding:7px 10px;border-radius:10px;font-size:12px;background:#234975}
+.cat-mini-btn.save-c{background:#2f80ed}
+.cat-mini-btn.del-c{background:#6b2230}
+
+/* ---------- Pie Chart / Category Breakdown ---------- */
+.pie-card{background:#10243d;border-radius:20px;padding:17px;margin:14px 0}
+.pie-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}
+.pie-canvas-wrap{position:relative;width:100%;max-width:540px;margin:6px auto 12px;border-radius:16px;background:#0b1b30;border:1px solid #ffffff12;padding:8px;overflow:hidden}
+#pie-cv{display:block;width:100%;height:auto}
+.pie-legend{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.pie-row{display:grid;grid-template-columns:14px 1fr auto auto;gap:10px;align-items:center;background:#162f4e;border:1px solid #ffffff10;border-radius:12px;padding:8px 11px;font-size:13px}
+.pie-dot{width:12px;height:12px;border-radius:50%;flex:none}
+.pie-name{font-weight:600;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pie-pct{color:#9db0c7;font-weight:700;font-variant-numeric:tabular-nums}
+.pie-amt{color:#fff;font-weight:700;font-variant-numeric:tabular-nums}
+
+/* ---------- Calendar View ---------- */
+.cal-wrap{position:relative;background:#10243d;border-radius:24px;padding:16px 12px 20px;margin:14px 0;overflow:hidden}
+.cal-head{display:grid;grid-template-columns:36px repeat(7,1fr) 36px;align-items:center;text-align:center;font-size:13px;font-weight:bold;color:#9db0c7;margin-bottom:14px;position:relative;z-index:2}
+.cal-head button{background:none;padding:6px;color:#6fb0ff;font-size:18px}
+.cal-wm{position:absolute;inset:0;display:grid;place-items:center;font-size:170px;font-weight:900;color:#fff;opacity:.05;pointer-events:none;user-select:none;letter-spacing:-6px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:12px 4px;position:relative;z-index:2}
+.cday{display:flex;flex-direction:column;align-items:center;gap:4px;background:none;padding:2px 0;color:#9db0c7;font-weight:normal}
+.cring{position:relative;width:42px;height:42px;border-radius:50%;background:#183152;display:grid;place-items:center;color:#587394;font-size:18px;transition:transform .12s}
+.cday:active .cring{transform:scale(.92)}
+.cday.has .cring{border:2px solid #6fb0ff;background:#1e3f68;color:#fff}
+.cday.has img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.cbadge{position:absolute;bottom:-5px;left:50%;transform:translateX(-50%);background:#6fb0ff;color:#071426;font-size:10px;font-weight:800;padding:1px 6px;border-radius:9px;line-height:1.2;white-space:nowrap}
+.cnum{font-size:13px;margin-top:2px;color:#9db0c7}
+.cday.has .cnum,.cday.td .cnum{color:#6fb0ff;font-weight:bold}
+.cdot{width:4px;height:4px;border-radius:50%;background:#6fb0ff;margin-top:-2px}
+.cal-foot{text-align:center;color:#9db0c7;font-size:12px;margin-top:14px;position:relative;z-index:2}
+
+/* ---------- Day Gallery Modal ---------- */
+#dg{width:100%;max-width:600px;height:100%;max-height:none;margin:0 auto;border-radius:0;background:#071426;padding:calc(14px + env(safe-area-inset-top)) 16px calc(90px + env(safe-area-inset-bottom));overflow-y:auto}
+#dg[open]{display:block}
+.dg-top{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;text-align:center;margin-bottom:18px}
+.dg-close{width:42px;height:42px;border-radius:50%;background:#193657;padding:0;font-size:18px;display:grid;place-items:center}
+.dg-title{font-size:19px;font-weight:bold;margin:2px 0}
+.dg-sum{color:#ff7b7b;font-weight:bold;font-size:15px}
+.dg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.dg-card{position:relative;aspect-ratio:1/1.05;border-radius:16px;overflow:hidden;background:#10243d;cursor:pointer;border:1px solid #29415c}
+.dg-card img{width:100%;height:100%;object-fit:cover;display:block}
+.dg-card::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#000c 0%,transparent 48%,transparent 100%);pointer-events:none}
+.dg-noimg{height:100%;display:flex;align-items:center;justify-content:center;padding:34px 8px 28px;text-align:center;font-size:12px;color:#9db0c7;word-break:break-word}
+.dg-cat{position:absolute;top:7px;left:7px;z-index:2;background:#2f80ed;color:#fff;font-size:11px;font-weight:bold;padding:3px 8px;border-radius:10px;max-width:calc(100% - 14px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dg-amt{position:absolute;bottom:7px;left:0;right:0;z-index:2;text-align:center;font-size:13px;font-weight:bold;color:#fff;text-shadow:0 1px 3px #000}
+
+/* ---------- Expense Entry Modal ---------- */
+#f{width:100%;max-width:520px;height:100dvh;max-height:none;margin:0 auto;border-radius:0;background:#101012;color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom));overflow-y:auto;touch-action:manipulation}
+#f::backdrop{background:#000c}
+#f[open]{display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.ef-photo-box{position:relative;width:100%;flex:1 1 130px;min-height:110px;max-height:220px;border-radius:22px;overflow:hidden;background:#1a1a1f;border:1px solid #ffffff12;display:flex;flex-direction:column;justify-content:space-between;padding:10px}
+.ef-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.ef-no-photo{position:relative;z-index:1;margin:auto;color:#71717a;font-size:13px;text-align:center}
+.ef-top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ef-pill{background:#2d2a2ccc;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#e5e5ea;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;border:1px solid #fff2}
+.ef-photo-acts{display:flex;gap:6px}
+.ef-chip{background:#2d2a2ccc;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;border-radius:999px;padding:6px 11px;font-size:12px;font-weight:600;border:1px solid #fff2}
+.ef-chip.rm{background:#6b2230dd}
+.ef-amt-card{flex:none;background:#231b1d;border:1px solid #ff7b7b2b;border-radius:18px;padding:8px 14px;display:flex;align-items:baseline;justify-content:center;gap:7px}
+.ef-minus{color:#ff6b6b;font-size:21px;font-weight:800}
+.ef-amt-val{font-size:28px;font-weight:800;letter-spacing:.3px;color:#fff;word-break:break-all;line-height:1.15}
+.ef-unit{font-size:17px;font-weight:700;color:#d1d1d6}
+.ef-note-box{flex:none;display:flex;align-items:center;gap:8px;background:#1b1b20;border-radius:14px;padding:8px 12px;border:1px solid #ffffff12}
+.ef-note-box span{color:#a1a1aa;font-size:14px}
+.ef-note-box input{margin:0;padding:2px 4px;background:none;border-radius:0;color:#fff;font-size:14px}
+.ef-note-box input::placeholder{color:#8e8e98}
+.ef-meta-row{flex:none;display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap}
+.ef-sel-pill{position:relative;display:inline-flex;align-items:center;background:#18261d;color:#6ee79a;border:1px solid #2b4735;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700}
+.ef-sel-pill select{position:absolute;inset:0;opacity:0;cursor:pointer;margin:0;padding:0;width:100%;height:100%}
+.ef-date-pill{position:relative;display:inline-flex;align-items:center;justify-content:center;background:#1c1c20;color:#e5e5ea;border:1px solid #ffffff1a;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600}
+.ef-date-pill input[type="date"]{position:absolute;inset:0;opacity:0;cursor:pointer;margin:0;padding:0;width:100%;height:100%}
+.ef-pad{flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:7px;touch-action:none;user-select:none}
+.ef-key{background:#1e1e22;color:#fff;border-radius:15px;padding:11px 6px;font-size:18px;font-weight:600;line-height:1.1;border:1px solid #ffffff0d;transition:transform .08s,background .12s}
+.ef-key:active{transform:scale(.95);background:#2d2d34}
+.ef-key.op{background:#2a191b;color:#ff7b7b;font-size:19px}
+.ef-key.fn{background:#232328;color:#d1d1d6;font-size:16px}
+.ef-key.ok{grid-row:span 2;background:#d96b6b;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:14px;font-weight:700}
+.ef-key.ok svg{width:20px;height:20px;stroke:#fff;stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- Detail / Viewer Modal ---------- */
+#v{width:100%;max-width:520px;height:100dvh;max-height:none;margin:0 auto;border-radius:0;background:#101012;color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom));overflow-y:auto}
+#v::backdrop{background:#000c}
+#v[open]{display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.vd-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.vd-acts{display:inline-flex;align-items:center;background:#1e1e22;border:1px solid #ffffff14;border-radius:999px;padding:4px;gap:2px}
+.vd-acts button{background:none;color:#e5e5ea;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600}
+.vd-acts button:active{background:#2f2f36}
+.vd-acts button.del-txt{color:#ff7b7b}
+.vd-x{width:42px;height:42px;border-radius:50%;background:#1e1e22;border:1px solid #ffffff14;color:#fff;padding:0;font-size:18px;display:grid;place-items:center}
+.vd-time-wrap{text-align:center}
+.vd-time{display:inline-flex;align-items:center;gap:6px;background:#1c1c20;border:1px solid #ffffff12;color:#b8b8c2;border-radius:999px;padding:6px 14px;font-size:13px}
+.vd-stage{position:relative;flex:1;min-height:260px;max-height:58svh;width:100%;border-radius:26px;overflow:hidden;background:#18181c;display:flex;flex-direction:column;justify-content:space-between;padding:14px;touch-action:pan-y;transition:transform .2s ease,opacity .2s ease;user-select:none}
+.vd-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none}
+.vd-scrim{position:absolute;inset:0;background:linear-gradient(to bottom,#0005 0%,#0002 40%,#000b 100%);z-index:1;pointer-events:none}
+.vd-tags{position:relative;z-index:2;display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.vd-cat{background:#4d7c58d9;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700}
+.vd-noimg-box{position:relative;z-index:2;margin:auto;text-align:center;color:#9db0c7;padding:24px;font-size:14px}
+.vd-overlay{position:relative;z-index:2;background:#2f2928b8;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid #ffffff1f;border-radius:22px;padding:14px 18px;text-align:center;max-width:92%;align-self:center}
+.vd-amt-row{display:flex;align-items:baseline;justify-content:center;gap:8px}
+.vd-minus{color:#ff6b6b;font-size:22px;font-weight:800}
+.vd-amt{font-size:30px;font-weight:800;color:#fff;letter-spacing:.3px}
+.vd-unit{font-size:20px;font-weight:700;color:#d1d1d6}
+.vd-note{margin-top:4px;font-size:14px;color:#e5e5ea;word-break:break-word}
+.vd-foot{display:flex;align-items:center;justify-content:center;gap:10px}
+.vd-nav-btn{background:#1c1c20;border:1px solid #ffffff16;color:#e5e5ea;border-radius:12px;padding:6px 12px;font-size:13px}
+.vd-nav-btn:disabled{opacity:.35;cursor:default}
+.vd-badge{display:inline-flex;align-items:center;gap:6px;background:#1c1c20;border:1px solid #ffffff12;color:#b8b8c2;border-radius:12px;padding:6px 12px;font-size:13px;font-weight:600}
+
+/* ---------- Camera Modal ---------- */
+#cm{width:100%;max-width:none;height:100%;max-height:none;margin:0;border-radius:0;background:#111114;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);overflow:hidden}
+#cm[open]{display:flex;flex-direction:column;align-items:center}
+.ctop{width:100%;padding:14px 16px}
+.pill{background:#2b2b30;color:#c9c9cf;border-radius:22px;padding:11px 20px;font-size:17px}
+#vf{position:relative;overflow:hidden;background:#000;border-radius:38px;width:min(100% - 32px,100svh - 340px);aspect-ratio:1/1;margin-top:6px}
+#cv{width:100%;height:100%;object-fit:cover;display:block}
+.rb{position:absolute;top:14px;width:44px;height:44px;border-radius:50%;padding:0;background:#0006;display:grid;place-items:center}
+.rb svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rb[hidden],#zm[hidden],#z05[hidden],#ce[hidden]{display:none}
+#fl{left:14px}#fp{right:14px}
+#fl.act{background:#ffd60a}#fl.act svg{stroke:#000}
+#zm{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:2px;background:#000a;border-radius:20px;padding:3px}
+#zm button{background:none;padding:8px 14px;border-radius:17px;color:#fff;font-size:15px}
+#zm .act{color:#ffd60a}
+#ce{position:absolute;inset:0;background:#111114;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;color:#c9c9cf}
+#shot{width:78px;height:78px;border-radius:50%;padding:4px;margin-top:28px;background:linear-gradient(135deg,#6f7bff,#d83cf0 55%,#ff3f8e)}
+#shot span{display:block;width:100%;height:100%;border-radius:50%;background:#fff;border:4px solid #111114}
+.libbtn{margin-top:34px;background:#2b1534;color:#e24bf0;border-radius:30px;padding:16px 34px;font-size:18px}
+.skip{background:none;color:#8e8e96;font-size:17px;margin-top:14px;font-weight:normal}
+
+/* ---------- Account Section & Modal ---------- */
+.acc-row{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#162f4e;border:1px solid #ffffff12;border-radius:14px;padding:12px 14px;margin-top:10px}
+.acc-val{font-weight:700;color:#6fb0ff;font-size:15px}
+.acc-edit-form{display:flex;gap:8px;align-items:center;margin-top:10px}
+.acc-edit-form input{flex:1;margin:0;padding:10px 12px;border-radius:12px}
+
+</style>
+</head>
+<body>
+<div class="small" id="hi"></div>
+<h1>Chi tiêu của tôi</h1>
+<div class="box">Đã chi hôm nay<br><b id="t">0 đ</b><div id="m" class="small"></div></div>
+<div class="tabs">
+  <button id="tl" class="on">Chi tiêu</button>
+  <button id="ts">Thống kê</button>
+  <button id="tb">Sao lưu</button>
+</div>
+<main id="a"></main>
+<button class="plus" id="o" aria-label="Thêm khoản chi">+</button>
+
+<!-- Day Gallery Modal -->
+<dialog id="dg">
+  <div class="dg-top">
+    <button id="dg-close" class="dg-close" aria-label="Đóng">✕</button>
+    <div>
+      <div class="small" id="dg-wd"></div>
+      <div class="dg-title" id="dg-date"></div>
+      <div class="dg-sum" id="dg-total"></div>
+    </div>
+    <div></div>
+  </div>
+  <div class="dg-grid" id="dg-grid"></div>
+  <button class="plus" id="dg-add" aria-label="Thêm khoản chi ngày này">+</button>
+</dialog>
+
+<!-- Expense Entry Modal -->
+<dialog id="f">
+  <div class="ef-photo-box">
+    <img id="pv" class="ef-bg" alt="" hidden>
+    <div class="ef-top">
+      <button id="x" type="button" class="ef-pill">Hủy</button>
+      <div class="ef-photo-acts">
+        <button id="c" type="button" class="ef-chip">📷 Chụp</button>
+        <button id="g" type="button" class="ef-chip">🖼️ Ảnh</button>
+        <button id="rp" type="button" class="ef-chip rm" hidden>Bỏ ảnh</button>
+      </div>
+    </div>
+    <div id="no-pv" class="ef-no-photo">Chưa có ảnh đính kèm</div>
+  </div>
+
+  <div class="ef-amt-card">
+    <span class="ef-minus">-</span>
+    <span id="amt-disp" class="ef-amt-val">0</span>
+    <span class="ef-unit">đ</span>
+  </div>
+
+  <div class="ef-note-box">
+    <span>↳</span>
+    <input id="nt" placeholder="Thêm chi tiết">
+  </div>
+
+  <input id="cam" type="file" accept="image/*" capture="environment" hidden>
+  <input id="gal" type="file" accept="image/*" hidden>
+
+  <div class="ef-meta-row">
+    <label class="ef-sel-pill">
+      <span id="ct-lbl">🛒 Ăn uống ▾</span>
+      <select id="ct"></select>
+    </label>
+    <label class="ef-date-pill">
+      <span id="dt-lbl">📅 Hôm nay ▾</span>
+      <input id="dt" type="date">
+    </label>
+  </div>
+
+  <div class="ef-pad" id="keypad">
+    <button type="button" class="ef-key fn" data-k="C">C</button>
+    <button type="button" class="ef-key op" data-k="/">÷</button>
+    <button type="button" class="ef-key op" data-k="*">×</button>
+    <button type="button" class="ef-key fn" data-k="back" aria-label="Xóa lùi">⌫</button>
+
+    <button type="button" class="ef-key" data-k="7">7</button>
+    <button type="button" class="ef-key" data-k="8">8</button>
+    <button type="button" class="ef-key" data-k="9">9</button>
+    <button type="button" class="ef-key op" data-k="-">−</button>
+
+    <button type="button" class="ef-key" data-k="4">4</button>
+    <button type="button" class="ef-key" data-k="5">5</button>
+    <button type="button" class="ef-key" data-k="6">6</button>
+    <button type="button" class="ef-key op" data-k="+">+</button>
+
+    <button type="button" class="ef-key" data-k="1">1</button>
+    <button type="button" class="ef-key" data-k="2">2</button>
+    <button type="button" class="ef-key" data-k="3">3</button>
+    <button type="button" id="sv" class="ef-key ok">
+      <svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+      <span>Xong</span>
+    </button>
+
+    <button type="button" class="ef-key" data-k="0">0</button>
+    <button type="button" class="ef-key" data-k="000">000</button>
+  </div>
+</dialog>
+
+<!-- Category Manager Modal -->
+<dialog id="cmgr">
+  <div class="cat-mgr-top">
+    <b>Quản lý hạng mục</b>
+    <button type="button" id="cmgr-close" style="padding:7px 12px;font-size:13px">Xong</button>
+  </div>
+  <div class="cat-add-form">
+    <button type="button" id="new-cat-icon-btn" class="cat-icon-trigger" title="Chọn icon">☕</button>
+    <input id="new-cat-name" class="cat-name-inp" placeholder="Tên hạng mục mới..." maxlength="30">
+    <button type="button" id="add-cat-btn" class="save" style="padding:10px 14px;font-size:13px">Thêm</button>
+  </div>
+  <div class="icon-picker-panel" id="icon-picker-panel">
+    <div class="small" style="margin-bottom:6px" id="icon-picker-hint">Chọn icon cho hạng mục mới:</div>
+    <div class="icon-picker-grid" id="icon-picker-grid"></div>
+  </div>
+  <div class="cat-list" id="cat-list"></div>
+</dialog>
+
+<!-- Account Modal -->
+<dialog id="amgr">
+  <div class="cat-mgr-top">
+    <b>Tài khoản</b>
+    <button type="button" id="amgr-close" style="padding:7px 12px;font-size:13px">Xong</button>
+  </div>
+  <div class="small">Tên hiển thị sẽ xuất hiện ở lời chào đầu trang (ví dụ: Chào buổi tối, tên người dùng).</div>
+  <div class="acc-edit-form">
+    <input id="acc-name-inp" placeholder="Nhập tên muốn hiển thị..." maxlength="40">
+    <button type="button" id="acc-save-btn" class="save" style="padding:10px 14px;font-size:13px">Lưu</button>
+  </div>
+  <div class="row" style="margin-top:10px">
+    <button type="button" id="acc-clear-btn" style="font-size:13px">Xóa tên</button>
+  </div>
+</dialog>
+
+<!-- Detail / Viewer Modal -->
+<dialog id="v">
+  <div class="vd-top">
+    <div class="vd-acts">
+      <button type="button" id="ed">Sửa</button>
+      <button type="button" id="del" class="del-txt">Xóa</button>
+    </div>
+    <button type="button" id="cl" class="vd-x" aria-label="Đóng">✕</button>
+  </div>
+
+  <div class="vd-time-wrap">
+    <div class="vd-time" id="vd-time">📅 ngày 9 tháng 12, 2026</div>
+  </div>
+
+  <div class="vd-stage" id="vd-stage">
+    <img id="vi" class="vd-img" alt="" hidden>
+    <div class="vd-scrim" id="vd-scrim" hidden></div>
+    <div class="vd-tags">
+      <span class="vd-cat" id="vd-cat">🛒 Ăn uống</span>
+    </div>
+    <div class="vd-noimg-box" id="vd-noimg" hidden>Không có ảnh đính kèm</div>
+    <div class="vd-overlay">
+      <div class="vd-amt-row">
+        <span class="vd-minus">-</span>
+        <span class="vd-amt" id="vd-amt">0</span>
+        <span class="vd-unit">đ</span>
+      </div>
+      <div class="vd-note" id="vd-note"></div>
+    </div>
+  </div>
+
+  <div class="vd-foot">
+    <button type="button" id="vd-prev" class="vd-nav-btn" aria-label="Khoản chi trước">‹ Trước</button>
+    <span class="vd-badge" id="vd-counter">🖼️ 1/1</span>
+    <button type="button" id="vd-next" class="vd-nav-btn" aria-label="Khoản chi tiếp theo">Sau ›</button>
+  </div>
+</dialog>
+
+<dialog id="cm">
+  <div class="ctop"><button id="ccancel" class="pill">Hủy</button></div>
+  <div id="vf">
+    <video id="cv" playsinline muted autoplay></video>
+    <button id="fl" class="rb" hidden aria-label="Đèn flash"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></button>
+    <button id="fp" class="rb" aria-label="Đổi camera"><svg viewBox="0 0 24 24"><path d="M20 7h-3l-2-2H9L7 7H4v12h16z"/><path d="M9 13a3 3 0 0 1 5-2M15 13a3 3 0 0 1-5 2"/></svg></button>
+    <div id="zm"><button id="z05" data-z=".5" hidden>.5x</button><button data-z="1" class="act">1x</button><button data-z="2">2x</button></div>
+    <div id="ce" hidden><div>Không mở được camera. Hãy cho phép quyền camera cho trang này, hoặc dùng camera của máy.</div><button id="sys" class="pill">Dùng camera máy</button></div>
+  </div>
+  <button id="shot" aria-label="Chụp"><span></span></button>
+  <button id="lib" class="libbtn">🖼️ Chọn từ thư viện</button>
+  <button id="skip" class="skip">Bỏ qua ảnh</button>
+</dialog>
+<input id="imp" type="file" accept="application/json,.json" hidden>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mo = n => Math.round(n).toLocaleString("vi-VN") + " đ";
+const numFmt = n => Math.round(n).toLocaleString("vi-VN");
+const pad = n => String(n).padStart(2, "0");
+const today = () => { const z = new Date(); return `${z.getFullYear()}-${pad(z.getMonth()+1)}-${pad(z.getDate())}`; };
+const WEEKDAYS = ["Chủ Nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"];
+const DEFAULT_CATS = [
+  { name: "Ăn uống", icon: "🛒" },
+  { name: "Đi lại", icon: "🛵" },
+  { name: "Mua sắm", icon: "🛍️" },
+  { name: "Hóa đơn", icon: "🧾" },
+  { name: "Sức khỏe", icon: "💊" },
+  { name: "Khác", icon: "📌" }
+];
+const ICON_CHOICES = [
+  "🛒","🍜","☕","🧋","🍱","🍕","🍻","🍰","🛵","🚗","⛽","🚕","🚆","✈️","🛍️","👕",
+  "👟","💄","📱","💻","🏠","🛋️","⚡","💧","🌐","🧾","💊","🏥","🏋️","💇","📚","🎓",
+  "🎮","🎬","🎵","🎁","💐","🐾","👶","💼","💰","🏦","📈","🔧","🧹","🧳","🌞","📌"
+];
+const CAT_STORAGE_KEY = "chitieu_cats_v1";
+
+/* ---------- IndexedDB ---------- */
+let db;
+const open = () => new Promise((ok, err) => {
+  const r = indexedDB.open("chitieu", 1);
+  r.onupgradeneeded = () => r.result.createObjectStore("e", { keyPath: "id" });
+  r.onsuccess = () => ok(r.result);
+  r.onerror = () => err(r.error);
+});
+const store = mode => db.transaction("e", mode).objectStore("e");
+const wrap = req => new Promise((ok, err) => { req.onsuccess = () => ok(req.result); req.onerror = () => err(req.error); });
+const getAll = () => wrap(store("readonly").getAll());
+const put = r => wrap(store("readwrite").put(r));
+const remove = id => wrap(store("readwrite").delete(id));
+
+/* ---------- Categories State & Helpers ---------- */
+function loadCats() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(CAT_STORAGE_KEY));
+    if (Array.isArray(raw) && raw.length) {
+      return raw.filter(c => c && typeof c.name === "string" && c.name.trim()).map(c => ({
+        name: c.name.trim(),
+        icon: (typeof c.icon === "string" && c.icon.trim()) ? c.icon.trim() : "📌"
+      }));
+    }
+  } catch {}
+  return DEFAULT_CATS.map(c => ({ ...c }));
+}
+const USER_STORAGE_KEY = "chitieu_username_v1";
+function loadUserName() {
+  try {
+    const v = localStorage.getItem(USER_STORAGE_KEY);
+    return typeof v === "string" ? v.trim() : "";
+  } catch {
+    return "";
+  }
+}
+let userName = loadUserName();
+function saveUserName(val) {
+  userName = (val || "").trim();
+  try {
+    if (userName) localStorage.setItem(USER_STORAGE_KEY, userName);
+    else localStorage.removeItem(USER_STORAGE_KEY);
+  } catch {}
+  updateGreeting();
+  render();
+}
+function updateGreeting() {
+  const h = new Date().getHours();
+  const base = h < 11 ? "Chào buổi sáng" : h < 14 ? "Chào buổi trưa" : h < 18 ? "Chào buổi chiều" : "Chào buổi tối";
+  $("hi").textContent = userName ? `${base}, ${userName}` : base;
+}
+function openAccountModal() {
+  $("acc-name-inp").value = userName;
+  if (!$("amgr").open) $("amgr").showModal();
+  setTimeout(() => $("acc-name-inp").focus(), 40);
+}
+
+let cats = loadCats();
+let newCatIcon = "☕";
+let pickerTarget = { type: "new" };
+
+function getCatIcon(name) {
+  const found = cats.find(c => c.name === name);
+  return found ? found.icon : "📌";
+}
+function formatCatDisplay(name) {
+  return `${getCatIcon(name)} ${name}`;
+}
+const ADD_CAT_VAL = "__add__";
+function rebuildCategorySelect(selectedName) {
+  const sel = $("ct");
+  const currentVal = selectedName || (sel.value && sel.value !== ADD_CAT_VAL ? sel.value : "") || (cats[0] && cats[0].name) || "Khác";
+  const allNames = cats.map(c => c.name);
+  if (currentVal && !allNames.includes(currentVal)) {
+    allNames.unshift(currentVal);
+  }
+  const opts = allNames.map(name => `<option value="${esc(name)}">${esc(formatCatDisplay(name))}</option>`);
+  opts.push(`<option value="${ADD_CAT_VAL}">➕ Thêm</option>`);
+  sel.innerHTML = opts.join("");
+  sel.value = allNames.includes(currentVal) ? currentVal : (allNames[0] || "");
+  syncCatLabel();
+}
+function persistCats() {
+  try { localStorage.setItem(CAT_STORAGE_KEY, JSON.stringify(cats)); } catch {}
+  rebuildCategorySelect($("ct").value);
+  renderCatManagerList();
+  renderIconPicker();
+  render();
+}
+
+/* ---------- State ---------- */
+let list = [], tab = "l", cur = today().slice(0, 7), urls = [], dgUrls = [], pvUrl = null, viUrl = null;
+let E = null, PH = null, V = null, activeDay = null, expr = "";
+
+async function load() {
+  list = await getAll();
+  list.sort((a, b) => b.d.localeCompare(a.d) || b.ts - a.ts);
+  render();
+  if ($("dg").open && activeDay) openDayGallery(activeDay);
+}
+
+function sumWhere(fn) { return list.reduce((s, x) => fn(x) ? s + x.a : s, 0); }
+
+function render() {
+  urls.forEach(URL.revokeObjectURL); urls = [];
+  const td = today();
+  $("t").textContent = mo(sumWhere(x => x.d === td));
+  $("m").textContent = "Tháng này: " + mo(sumWhere(x => x.d.slice(0, 7) === td.slice(0, 7)));
+  $("tl").className = tab === "l" ? "on" : "";
+  $("ts").className = tab === "s" ? "on" : "";
+  $("tb").className = tab === "b" ? "on" : "";
+  $("a").innerHTML = tab === "l" ? renderCalendar() : tab === "s" ? renderStats() : renderBackup();
+}
+
+/* ---------- Calendar Home ---------- */
+function renderCalendar() {
+  const [cy, cm] = cur.split("-").map(Number);
+  const firstDay = new Date(cy, cm - 1, 1).getDay();
+  const offset = (firstDay + 6) % 7;
+  const daysInMonth = new Date(cy, cm, 0).getDate();
+  const td = today();
+
+  const byDay = {};
+  list.forEach(x => {
+    if (x.d.slice(0, 7) === cur) (byDay[x.d] ||= []).push(x);
+  });
+
+  let cells = "";
+  for (let i = 0; i < offset; i++) cells += `<div></div>`;
+
+  for (let d = 1; d <= daysInMonth; d++) {
+    const dateStr = `${cy}-${pad(cm)}-${pad(d)}`;
+    const items = byDay[dateStr] || [];
+    const has = items.length > 0;
+    const isTd = dateStr === td;
+    const isPastOrToday = dateStr <= td;
+
+    let inner = "";
+    if (has) {
+      const withPhoto = items.find(x => x.p);
+      if (withPhoto) {
+        const u = URL.createObjectURL(withPhoto.p);
+        urls.push(u);
+        inner += `<img src="${u}" alt="">`;
+      } else {
+        inner += `<span>•</span>`;
+      }
+      if (items.length > 1 || !withPhoto) {
+        inner += `<span class="cbadge">${withPhoto ? "+" + (items.length - 1) : items.length}</span>`;
+      }
+    } else if (isPastOrToday) {
+      inner = `+`;
+    }
+
+    cells += `<button type="button" class="cday ${has ? "has" : ""} ${isTd ? "td" : ""}" data-day="${dateStr}">
+      <div class="cring">${inner}</div>
+      <span class="cnum">${d}</span>
+      ${isTd ? '<span class="cdot"></span>' : ''}
+    </button>`;
+  }
+
+  return `<div class="cal-wrap">
+    <div class="cal-wm">${cm}</div>
+    <div class="cal-head">
+      <button type="button" onclick="shiftMonth(-1)" aria-label="Tháng trước">‹</button>
+      <span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span>CN</span>
+      <button type="button" onclick="shiftMonth(1)" aria-label="Tháng sau">›</button>
+    </div>
+    <div class="cal-grid">${cells}</div>
+    <div class="cal-foot">Tháng ${cm}/${cy} · Bấm vào ngày để xem ảnh hoặc thêm chi tiêu</div>
+  </div>`;
+}
+
+/* ---------- Day Gallery Modal ---------- */
+function openDayGallery(dateStr) {
+  activeDay = dateStr;
+  dgUrls.forEach(URL.revokeObjectURL); dgUrls = [];
+  const items = list.filter(x => x.d === dateStr);
+  const [y, m, d] = dateStr.split("-").map(Number);
+  const dtObj = new Date(y, m - 1, d);
+  const total = items.reduce((s, x) => s + x.a, 0);
+
+  $("dg-wd").textContent = WEEKDAYS[dtObj.getDay()];
+  $("dg-date").textContent = `${d} thg ${m}, ${y}`;
+  $("dg-total").textContent = `↗ ${mo(total)}`;
+
+  $("dg-grid").innerHTML = items.length ? items.map(x => {
+    let media = `<div class="dg-noimg">${esc(x.n) || "Không có ảnh"}</div>`;
+    if (x.p) {
+      const u = URL.createObjectURL(x.p);
+      dgUrls.push(u);
+      media = `<img src="${u}" alt="">`;
+    }
+    return `<div class="dg-card" data-id="${esc(x.id)}">
+      <span class="dg-cat">${esc(formatCatDisplay(x.c))}</span>
+      ${media}
+      <span class="dg-amt">-${mo(x.a)}</span>
+    </div>`;
+  }).join("") : `<div class="empty" style="grid-column:1/-1">Ngày này chưa có khoản chi nào.</div>`;
+
+  if (!$("dg").open) $("dg").showModal();
+}
+
+function shiftMonth(k) {
+  let [y, m] = cur.split("-").map(Number);
+  m += k; if (m < 1) { m = 12; y--; } if (m > 12) { m = 1; y++; }
+  cur = `${y}-${pad(m)}`; render();
+}
+
+const PIE_PALETTE = [
+  "#4f81bd", "#c0504d", "#9bbb59", "#8064a2",
+  "#4bacc6", "#f79646", "#e5989b", "#76b041",
+  "#f4a261", "#6c8ebf", "#b56576", "#52b788"
+];
+
+function drawCategoryPie(sorted, total) {
+  const cv = $("pie-cv");
+  if (!cv) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const cssW = Math.min(cv.parentElement ? cv.parentElement.clientWidth - 16 : 520, 520);
+  const cssH = 260;
+  cv.width = Math.round(cssW * dpr);
+  cv.height = Math.round(cssH * dpr);
+  cv.style.width = cssW + "px";
+  cv.style.height = cssH + "px";
+
+  const ctx = cv.getContext("2d");
+  ctx.save();
+  ctx.scale(dpr, dpr);
+  ctx.clearRect(0, 0, cssW, cssH);
+
+  if (!sorted.length || !(total > 0)) {
+    ctx.fillStyle = "#9db0c7";
+    ctx.font = "14px system-ui, Arial, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("Chưa có dữ liệu để vẽ biểu đồ tròn", cssW / 2, cssH / 2);
+    ctx.restore();
+    return;
+  }
+
+  const cx = cssW * 0.56;
+  const cy = cssH * 0.50;
+  const rx = Math.min(cssW * 0.24, 118);
+  const ry = rx * 0.72;
+  const depth = 11;
+
+  let startAngle = -Math.PI / 2;
+  const slices = sorted.map(([c, v], i) => {
+    const angle = (v / total) * Math.PI * 2;
+    const midAngle = startAngle + angle / 2;
+    const pct = (v / total) * 100;
+    const color = PIE_PALETTE[i % PIE_PALETTE.length];
+    const s = { name: c, label: formatCatDisplay(c), val: v, pct, startAngle, endAngle: startAngle + angle, midAngle, color };
+    startAngle += angle;
+    return s;
+  });
+
+  for (let yOff = depth; yOff >= 1; yOff--) {
+    slices.forEach(s => {
+      ctx.beginPath();
+      ctx.ellipse(cx, cy + yOff, rx, ry, 0, s.startAngle, s.endAngle);
+      ctx.strokeStyle = s.color;
+      ctx.globalAlpha = yOff === depth ? 0.45 : 0.28;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    });
+  }
+  ctx.globalAlpha = 1;
+
+  slices.forEach(s => {
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.ellipse(cx, cy, rx, ry, 0, s.startAngle, s.endAngle);
+    ctx.closePath();
+    ctx.fillStyle = s.color;
+    ctx.fill();
+    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = "#0b1b30";
+    ctx.stroke();
+  });
+
+  const leftSlices = [];
+  const rightSlices = [];
+  slices.forEach(s => {
+    const cosA = Math.cos(s.midAngle);
+    if (cosA < 0) leftSlices.push(s);
+    else rightSlices.push(s);
+  });
+
+  const placeCallouts = (group, side) => {
+    if (!group.length) return;
+    const padTop = 24;
+    const padBot = cssH - 22;
+    const step = group.length > 1 ? Math.min(34, (padBot - padTop) / (group.length - 1)) : 0;
+    const baseY = group.length === 1 ? cy : padTop;
+
+    group.forEach((s, idx) => {
+      const ly = Math.min(padBot, Math.max(padTop, baseY + idx * step));
+      const px = cx + Math.cos(s.midAngle) * rx * 0.72;
+      const py = cy + Math.sin(s.midAngle) * ry * 0.72;
+      const elbowX = side === "left" ? Math.max(96, cx - rx - 22) : Math.min(cssW - 96, cx + rx + 22);
+      const endX = side === "left" ? 12 : cssW - 12;
+
+      ctx.beginPath();
+      ctx.arc(px, py, 2.8, 0, Math.PI * 2);
+      ctx.fillStyle = "#e5e7eb";
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.moveTo(px, py);
+      ctx.lineTo(elbowX, ly);
+      ctx.lineTo(endX, ly);
+      ctx.strokeStyle = "#94a3b8";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      const pctTxt = s.pct.toFixed(1).replace(".", ",") + "%";
+      ctx.font = "600 11px system-ui, Arial, sans-serif";
+      ctx.fillStyle = "#f1f5f9";
+      if (side === "left") {
+        ctx.textAlign = "left";
+        ctx.fillText(s.label, endX, ly - 9);
+        ctx.fillStyle = "#9db0c7";
+        ctx.font = "700 11px system-ui, Arial, sans-serif";
+        ctx.fillText(pctTxt, endX, ly + 11);
+      } else {
+        ctx.textAlign = "right";
+        ctx.fillText(s.label, endX, ly - 9);
+        ctx.fillStyle = "#9db0c7";
+        ctx.font = "700 11px system-ui, Arial, sans-serif";
+        ctx.fillText(pctTxt, endX, ly + 11);
+      }
+    });
+  };
+
+  placeCallouts(leftSlices, "left");
+  placeCallouts(rightSlices, "right");
+  ctx.restore();
+}
+
+function renderStats() {
+  const rows = list.filter(x => x.d.slice(0, 7) === cur);
+  const total = rows.reduce((s, x) => s + x.a, 0);
+  const catTotals = {};
+  rows.forEach(x => catTotals[x.c] = (catTotals[x.c] || 0) + x.a);
+  const sorted = Object.entries(catTotals).sort((a, b) => b[1] - a[1]);
+
+  const legendHtml = sorted.length
+    ? sorted.map(([c, v], i) => {
+        const pct = total > 0 ? ((v / total) * 100).toFixed(1).replace(".", ",") + "%" : "0,0%";
+        const dotColor = PIE_PALETTE[i % PIE_PALETTE.length];
+        return `<div class="pie-row">
+          <span class="pie-dot" style="background:${dotColor}"></span>
+          <span class="pie-name">${esc(formatCatDisplay(c))}</span>
+          <span class="pie-pct">${pct}</span>
+          <span class="pie-amt">${mo(v)}</span>
+        </div>`;
+      }).join("")
+    : '<div class="empty">Tháng này chưa có khoản chi</div>';
+
+  const [cy, cm] = cur.split("-").map(Number);
+  const months = [];
+  for (let i = 2; i >= 0; i--) {
+    const dte = new Date(cy, cm - 1 - i, 1);
+    const key = `${dte.getFullYear()}-${pad(dte.getMonth() + 1)}`;
+    months.push({
+      key,
+      label: `T${dte.getMonth() + 1}/${String(dte.getFullYear()).slice(-2)}`,
+      shortLabel: "T" + (dte.getMonth() + 1),
+      v: sumWhere(x => x.d.slice(0, 7) === key)
+    });
+  }
+  const mm = Math.max(...months.map(x => x.v), 1);
+  const shortMoney = v => {
+    if (!v) return "0";
+    if (v >= 1000000) return (v / 1000000).toFixed(v % 1000000 === 0 ? 0 : 1).replace(".", ",") + "tr";
+    if (v >= 1000) return Math.round(v / 1000).toLocaleString("vi-VN") + "k";
+    return Math.round(v).toLocaleString("vi-VN");
+  };
+  const cols = months.map(x => `<div class="${x.key === cur ? "cur" : ""}"><span class="col-val" title="${mo(x.v)}">${shortMoney(x.v)}</span><i style="height:${Math.max(x.v / mm * 80, x.v ? 4 : 0)}px"></i><span>${x.shortLabel}</span></div>`).join("");
+
+  const fmtPctDelta = (currVal, prevVal) => {
+    if (prevVal === 0 && currVal === 0) return `<span class="delta-flat">0%</span>`;
+    if (prevVal === 0 && currVal > 0) return `<span class="delta-up">Mới (+100%+)</span>`;
+    const diffPct = ((currVal - prevVal) / prevVal) * 100;
+    const rounded = Math.abs(diffPct).toFixed(1).replace(".", ",") + "%";
+    if (Math.abs(diffPct) < 0.05) return `<span class="delta-flat">0%</span>`;
+    if (diffPct > 0) return `<span class="delta-up">▲ +${rounded}</span>`;
+    return `<span class="delta-dn">▼ -${rounded}</span>`;
+  };
+
+  const monthKeys3 = new Set(months.map(m => m.key));
+  const rows3m = list.filter(x => monthKeys3.has(x.d.slice(0, 7)));
+  const total3m = rows3m.reduce((s, x) => s + x.a, 0);
+
+  const cat3mMap = {};
+  rows3m.forEach(x => {
+    const mk = x.d.slice(0, 7);
+    if (!cat3mMap[x.c]) {
+      cat3mMap[x.c] = { total: 0, byMonth: { [months[0].key]: 0, [months[1].key]: 0, [months[2].key]: 0 } };
+    }
+    cat3mMap[x.c].total += x.a;
+    cat3mMap[x.c].byMonth[mk] = (cat3mMap[x.c].byMonth[mk] || 0) + x.a;
+  });
+
+  const sorted3mCats = Object.entries(cat3mMap).sort((a, b) => b[1].total - a[1].total);
+  const top3mCat = sorted3mCats[0] || null;
+
+  const totalCmpHtml = months.map((m, idx) => {
+    let chgHtml = `<span class="delta-flat">Mốc đầu</span>`;
+    if (idx > 0) {
+      chgHtml = `${fmtPctDelta(m.v, months[idx - 1].v)} <span class="small">vs ${months[idx - 1].shortLabel}</span>`;
+    }
+    return `<div class="m-cmp-box">
+      <div class="lbl">${esc(m.label)}</div>
+      <div class="val">${shortMoney(m.v)}</div>
+      <div class="m-chg">${chgHtml}</div>
+    </div>`;
+  }).join("");
+
+  const cat3mHtml = sorted3mCats.length
+    ? sorted3mCats.map(([cName, info], i) => {
+        const m0 = info.byMonth[months[0].key] || 0;
+        const m1 = info.byMonth[months[1].key] || 0;
+        const m2 = info.byMonth[months[2].key] || 0;
+        const cells = [
+          { lbl: months[0].shortLabel, val: m0, chg: `<span class="delta-flat">Mốc đầu</span>` },
+          { lbl: months[1].shortLabel, val: m1, chg: `${fmtPctDelta(m1, m0)} vs ${months[0].shortLabel}` },
+          { lbl: months[2].shortLabel, val: m2, chg: `${fmtPctDelta(m2, m1)} vs ${months[1].shortLabel}` }
+        ].map(cell => `<div class="cat-3m-mcell">
+          <span>${esc(cell.lbl)}</span>
+          <span class="m-amt">${shortMoney(cell.val)}</span>
+          <span class="m-chg">${cell.chg}</span>
+        </div>`).join("");
+
+        return `<div class="cat-3m-card">
+          <div class="cat-3m-head">
+            <span class="cat-3m-name">${i === 0 ? "👑 " : ""}${esc(formatCatDisplay(cName))}</span>
+            <span class="cat-3m-sum">Tổng: ${mo(info.total)}</span>
+          </div>
+          <div class="cat-3m-months">${cells}</div>
+        </div>`;
+      }).join("")
+    : `<div class="small" style="text-align:center;padding:12px">Chưa có khoản chi nào trong 3 tháng này.</div>`;
+
+  const topBannerHtml = top3mCat
+    ? `<div class="top-cat-banner">🏆 Chi nhiều nhất 3 tháng (${esc(months[0].label)} – ${esc(months[2].label)}): <b>${esc(formatCatDisplay(top3mCat[0]))}</b> (${mo(top3mCat[1].total)} / ${mo(total3m)})</div>`
+    : `<div class="top-cat-banner">🏆 Chưa có hạng mục chi tiêu nào trong 3 tháng gần nhất.</div>`;
+
+  requestAnimationFrame(() => drawCategoryPie(sorted, total));
+
+  return `<div class="card">
+    <div class="mnav"><button onclick="shiftMonth(-1)" aria-label="Tháng trước">‹</button><b>Tháng ${cm}/${cy}</b><button onclick="shiftMonth(1)" aria-label="Tháng sau">›</button></div>
+    <h2 style="margin:12px 0 0">${mo(total)}</h2>
+    <div class="small">${rows.length} khoản chi</div>
+  </div>
+  <div class="pie-card">
+    <div class="pie-head">
+      <b>Tỷ trọng theo hạng mục</b>
+      <span class="small">${sorted.length} hạng mục</span>
+    </div>
+    <div class="pie-canvas-wrap">
+      <canvas id="pie-cv"></canvas>
+    </div>
+    <div class="pie-legend">${legendHtml}</div>
+  </div>
+  <div class="card">
+    <b>3 tháng gần nhất</b>
+    <div class="cols">${cols}</div>
+    <div class="detail-3m">
+      <div class="small" style="margin-bottom:6px"><b>Thống kê chi tiết 3 tháng (${esc(months[0].label)} – ${esc(months[2].label)})</b></div>
+      ${topBannerHtml}
+      <div class="m-cmp-grid">${totalCmpHtml}</div>
+      <div class="cat-3m-list">${cat3mHtml}</div>
+    </div>
+  </div>`;
+}
+
+function renderBackup() {
+  return `<div class="card">
+    <b>Tài khoản</b>
+    <div class="acc-row">
+      <div>
+        <div class="small">Tên hiển thị</div>
+        <div class="acc-val">${userName ? esc(userName) : "Chưa đặt tên"}</div>
+      </div>
+      <button id="open-acc-modal" class="on" style="padding:9px 14px;font-size:13px">${userName ? "Đổi tên" : "Đặt tên"}</button>
+    </div>
+  </div>
+  <div class="card"> (${cats.length})</b>
+    <p class="small">Thêm, đổi tên, đổi icon hoặc xóa hạng mục để dùng cho các khoản chi.</p>
+    <div class="row"><button id="open-cat-tab" class="on">Chỉnh sửa hạng mục</button></div>
+  </div>
+  <div class="card">
+    <b>Sao lưu dữ liệu</b>
+    <p class="small">Dữ liệu chỉ nằm trong trình duyệt của máy này. Xóa dữ liệu trình duyệt hoặc đổi máy là mất, nên thỉnh thoảng hãy xuất file để giữ.</p>
+    <div class="row"><button id="exp" class="save">Xuất file</button><button id="imb">Nhập file</button></div>
+    <p class="small">${list.length} khoản chi đang lưu.</p>
+  </div>`;
+}
+
+/* ---------- Category Manager & Icon Picker Logic ---------- */
+function getActivePickerIcon() {
+  if (pickerTarget.type === "row") {
+    const c = cats[pickerTarget.idx];
+    return c ? c.icon : "📌";
+  }
+  return newCatIcon;
+}
+
+function renderIconPicker() {
+  const activeIc = getActivePickerIcon();
+  if (pickerTarget.type === "row" && cats[pickerTarget.idx]) {
+    $("icon-picker-hint").textContent = `Chọn icon cho "${cats[pickerTarget.idx].name}":`;
+  } else {
+    $("icon-picker-hint").textContent = "Chọn icon cho hạng mục mới:";
+  }
+  $("icon-picker-grid").innerHTML = ICON_CHOICES.map(ic =>
+    `<button type="button" class="icon-opt ${ic === activeIc ? "active" : ""}" data-ic="${ic}">${ic}</button>`
+  ).join("");
+}
+
+function renderCatManagerList() {
+  $("cat-list").innerHTML = cats.length ? cats.map((c, idx) => `
+    <div class="cat-item" data-idx="${idx}">
+      <button type="button" class="cat-item-icon-btn" data-act="pick-icon" title="Đổi icon">${esc(c.icon)}</button>
+      <input class="cat-item-name" value="${esc(c.name)}" maxlength="30" aria-label="Tên hạng mục ${esc(c.name)}">
+      <div class="cat-item-acts">
+        <button type="button" class="cat-mini-btn save-c" data-act="save">Lưu</button>
+        <button type="button" class="cat-mini-btn del-c" data-act="del">Xóa</button>
+      </div>
+    </div>
+  `).join("") : `<div class="small" style="text-align:center;padding:14px">Chưa có hạng mục nào. Hãy thêm một hạng mục mới ở trên.</div>`;
+}
+
+function openCatManager() {
+  pickerTarget = { type: "new" };
+  $("new-cat-name").value = "";
+  $("new-cat-icon-btn").textContent = newCatIcon;
+  renderIconPicker();
+  renderCatManagerList();
+  if (!$("cmgr").open) $("cmgr").showModal();
+}
+
+function applyPickedIcon(ic) {
+  if (pickerTarget.type === "row") {
+    const idx = pickerTarget.idx;
+    if (cats[idx]) {
+      cats[idx].icon = ic;
+      persistCats();
+    }
+  } else {
+    newCatIcon = ic;
+    $("new-cat-icon-btn").textContent = ic;
+    renderIconPicker();
+  }
+}
+
+function addCategory() {
+  const name = $("new-cat-name").value.trim();
+  const icon = newCatIcon || "📌";
+  if (!name) return alert("Nhập tên hạng mục trước đã.");
+  if (cats.some(c => c.name.toLowerCase() === name.toLowerCase())) {
+    return alert("Hạng mục này đã tồn tại.");
+  }
+  cats.push({ name, icon });
+  $("new-cat-name").value = "";
+  pickerTarget = { type: "new" };
+  persistCats();
+  rebuildCategorySelect(name);
+}
+
+async function renameExpensesCategory(oldName, newName) {
+  if (oldName === newName) return;
+  const affected = list.filter(x => x.c === oldName);
+  for (const item of affected) {
+    await put({ ...item, c: newName });
+  }
+  if (affected.length) await load();
+}
+
+async function saveCategoryRow(idx, rowEl) {
+  const current = cats[idx];
+  if (!current) return;
+  const newIcon = current.icon || "📌";
+  const newName = rowEl.querySelector(".cat-item-name").value.trim();
+  if (!newName) return alert("Tên hạng mục không được để trống.");
+  const dup = cats.some((c, i) => i !== idx && c.name.toLowerCase() === newName.toLowerCase());
+  if (dup) return alert("Tên hạng mục này đã được dùng.");
+
+  const oldName = current.name;
+  cats[idx] = { name: newName, icon: newIcon };
+  persistCats();
+  if ($("ct").value === oldName) rebuildCategorySelect(newName);
+  await renameExpensesCategory(oldName, newName);
+}
+
+function deleteCategoryRow(idx) {
+  if (cats.length <= 1) return alert("Cần giữ lại ít nhất 1 hạng mục.");
+  const target = cats[idx];
+  if (!target) return;
+  if (!confirm(`Xóa hạng mục "${target.name}"? Các khoản chi cũ vẫn giữ nguyên tên hạng mục.`)) return;
+  if (pickerTarget.type === "row" && pickerTarget.idx === idx) {
+    pickerTarget = { type: "new" };
+  }
+  cats.splice(idx, 1);
+  persistCats();
+}
+
+/* ---------- Form & Calculator ---------- */
+function setPhoto(b) {
+  PH = b;
+  if (pvUrl) { URL.revokeObjectURL(pvUrl); pvUrl = null; }
+  if (b) { pvUrl = URL.createObjectURL(b); $("pv").src = pvUrl; }
+  $("pv").hidden = $("rp").hidden = !b;
+  $("no-pv").hidden = Boolean(b);
+}
+function syncCatLabel() {
+  const c = $("ct").value;
+  $("ct-lbl").textContent = `${formatCatDisplay(c)} ▾`;
+}
+function syncDateLabel() {
+  const d = $("dt").value || today();
+  const txt = d === today() ? "Hôm nay" : d.split("-").reverse().join("/");
+  $("dt-lbl").textContent = `📅 ${txt} ▾`;
+}
+function formatExpr(s) {
+  if (!s) return "0";
+  return s.replace(/\d+/g, m => Number(m).toLocaleString("vi-VN"))
+          .replace(/\//g, " ÷ ").replace(/\*/g, " × ").replace(/\+/g, " + ").replace(/-/g, " − ");
+}
+function updateAmtDisplay() {
+  $("amt-disp").textContent = formatExpr(expr);
+}
+function evalExpr() {
+  if (!expr) return 0;
+  const clean = expr.replace(/[^0-9+\-*/().]/g, "").replace(/[+\-*/]+$/, "");
+  if (!clean) return 0;
+  try {
+    const val = Function('"use strict";return (' + clean + ')')();
+    return Number.isFinite(val) && val > 0 ? Math.round(val) : 0;
+  } catch {
+    return 0;
+  }
+}
+function pressKey(k) {
+  if (k === "C") { expr = ""; return updateAmtDisplay(); }
+  if (k === "back") { expr = expr.slice(0, -1); return updateAmtDisplay(); }
+  const ops = ["+", "-", "*", "/"];
+  if (ops.includes(k)) {
+    if (!expr) return;
+    if (ops.includes(expr.slice(-1))) expr = expr.slice(0, -1) + k;
+    else expr += k;
+    return updateAmtDisplay();
+  }
+  if (k === "000") {
+    if (!expr || ops.includes(expr.slice(-1))) return;
+    if (expr.length + 3 <= 15) expr += "000";
+    return updateAmtDisplay();
+  }
+  if (expr === "0" && k === "0") return;
+  if (expr === "0" && /[1-9]/.test(k)) expr = k;
+  else if (expr.length < 15) expr += k;
+  updateAmtDisplay();
+}
+function prepareForm(x, defaultDate) {
+  E = x || null;
+  expr = x ? String(Math.round(x.a)) : "";
+  updateAmtDisplay();
+  $("nt").value = x ? x.n : "";
+  const initCat = x ? x.c : (cats[0] && cats[0].name) || "Khác";
+  prevCatVal = initCat;
+  rebuildCategorySelect(initCat);
+  $("dt").value = x ? x.d : (defaultDate || today());
+  syncDateLabel();
+  setPhoto(x ? x.p : null);
+}
+function openForm(x, defaultDate) { prepareForm(x, defaultDate); if (!$("f").open) $("f").showModal(); }
+async function resize(file) {
+  const bmp = await createImageBitmap(file);
+  const w = Math.min(bmp.width, 1200), h = bmp.height * w / bmp.width;
+  const cv = document.createElement("canvas"); cv.width = w; cv.height = h;
+  cv.getContext("2d").drawImage(bmp, 0, 0, w, h);
+  return new Promise(ok => cv.toBlob(ok, "image/jpeg", .72));
+}
+async function pick(e) {
+  const file = e.target.files[0]; e.target.value = "";
+  if (!file) return;
+  try { setPhoto(await resize(file)); afterPhoto(); } catch { alert("Không đọc được ảnh này."); }
+}
+async function save() {
+  const a = evalExpr();
+  if (!(a > 0)) return alert("Nhập số tiền lớn hơn 0");
+  const r = E ? { ...E } : { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 8), ts: Date.now() };
+  Object.assign(r, { a, n: $("nt").value.trim(), c: ($("ct").value && $("ct").value !== ADD_CAT_VAL) ? $("ct").value : ((cats[0] && cats[0].name) || "Khác"), d: $("dt").value || today(), p: PH || null });
+  try { await put(r); } catch { return alert("Không lưu được. Bộ nhớ trình duyệt có thể đã đầy."); }
+  $("f").close(); await load();
+}
+
+/* ---------- Detail / Viewer ---------- */
+let dayViewerItems = [], dayViewerIdx = -1;
+
+function fmtFullDate(d, ts) {
+  const [y, m, day] = d.split("-").map(Number);
+  let timeStr = "";
+  if (ts) {
+    const dt = new Date(ts);
+    if (!Number.isNaN(dt.getTime())) timeStr = `lúc ${pad(dt.getHours())}:${pad(dt.getMinutes())} `;
+  }
+  return `${timeStr}ngày ${day} tháng ${m}, ${y}`;
+}
+
+function renderViewerItem(item, dir) {
+  if (!item) return;
+  V = item;
+  if (viUrl) { URL.revokeObjectURL(viUrl); viUrl = null; }
+
+  const stage = $("vd-stage");
+  if (dir) {
+    stage.style.transition = "none";
+    stage.style.transform = `translateX(${dir * 28}px)`;
+    stage.style.opacity = "0.25";
+    void stage.offsetWidth;
+    stage.style.transition = "transform .2s ease,opacity .2s ease";
+    stage.style.transform = "translateX(0)";
+    stage.style.opacity = "1";
+  } else {
+    stage.style.transform = "";
+    stage.style.opacity = "1";
+  }
+
+  const hasPhoto = Boolean(V.p);
+  $("vi").hidden = $("vd-scrim").hidden = !hasPhoto;
+  $("vd-noimg").hidden = hasPhoto;
+  if (hasPhoto) {
+    viUrl = URL.createObjectURL(V.p);
+    $("vi").src = viUrl;
+  }
+
+  $("vd-time").textContent = `📅 ${fmtFullDate(V.d, V.ts)}`;
+  $("vd-cat").textContent = formatCatDisplay(V.c);
+  $("vd-amt").textContent = numFmt(V.a);
+  $("vd-note").textContent = V.n || "Không ghi chú";
+
+  const totalInDay = dayViewerItems.length || 1;
+  const pos = dayViewerIdx >= 0 ? dayViewerIdx + 1 : 1;
+  $("vd-counter").textContent = `🖼️ ${pos}/${totalInDay}`;
+  $("vd-prev").disabled = dayViewerIdx <= 0;
+  $("vd-next").disabled = dayViewerIdx < 0 || dayViewerIdx >= dayViewerItems.length - 1;
+}
+
+function showItem(id, dir = 0) {
+  const target = list.find(x => x.id === id);
+  if (!target) return;
+  dayViewerItems = list.filter(x => x.d === target.d);
+  dayViewerIdx = dayViewerItems.findIndex(x => x.id === target.id);
+  renderViewerItem(target, dir);
+  if (!$("v").open) $("v").showModal();
+}
+
+function stepDayItem(delta) {
+  const nextIdx = dayViewerIdx + delta;
+  if (nextIdx < 0 || nextIdx >= dayViewerItems.length) return;
+  dayViewerIdx = nextIdx;
+  renderViewerItem(dayViewerItems[dayViewerIdx], delta > 0 ? 1 : -1);
+}
+
+let swipeStartX = 0, swipeStartY = 0, swiping = false;
+$("vd-stage").addEventListener("touchstart", e => {
+  if (e.touches.length !== 1) return;
+  swipeStartX = e.touches[0].clientX;
+  swipeStartY = e.touches[0].clientY;
+  swiping = true;
+}, { passive: true });
+
+$("vd-stage").addEventListener("touchmove", e => {
+  if (!swiping || e.touches.length !== 1) return;
+  const dx = e.touches[0].clientX - swipeStartX;
+  const dy = e.touches[0].clientY - swipeStartY;
+  if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 10) {
+    $("vd-stage").style.transition = "none";
+    $("vd-stage").style.transform = `translateX(${dx * 0.35}px)`;
+  }
+}, { passive: true });
+
+$("vd-stage").addEventListener("touchend", e => {
+  if (!swiping) return;
+  swiping = false;
+  const endX = e.changedTouches[0].clientX;
+  const dx = endX - swipeStartX;
+  $("vd-stage").style.transition = "transform .2s ease,opacity .2s ease";
+  $("vd-stage").style.transform = "translateX(0)";
+  if (Math.abs(dx) > 48) {
+    if (dx < 0) stepDayItem(1);
+    else stepDayItem(-1);
+  }
+}, { passive: true });
+
+/* ---------- Backup ---------- */
+const toDataURL = b => new Promise(ok => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(b); });
+async function exportData() {
+  const items = await Promise.all(list.map(async x => ({ ...x, p: x.p ? await toDataURL(x.p) : null })));
+  const blob = new Blob([JSON.stringify({ v: 2, cats, items })], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = `chitieu-${today()}.json`; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+async function importData(file) {
+  try {
+    const data = JSON.parse(await file.text());
+    if (!Array.isArray(data.items)) throw 0;
+    if (!confirm(`Nhập ${data.items.length} khoản chi? Khoản trùng sẽ được ghi đè.`)) return;
+    if (Array.isArray(data.cats) && data.cats.length) {
+      cats = data.cats.filter(c => c && typeof c.name === "string" && c.name.trim()).map(c => ({
+        name: c.name.trim(),
+        icon: (typeof c.icon === "string" && c.icon.trim()) ? c.icon.trim() : "📌"
+      }));
+      persistCats();
+    }
+    for (const x of data.items) {
+      if (!x.id || !(x.a > 0) || !x.d) continue;
+      x.p = x.p ? await (await fetch(x.p)).blob() : null;
+      await put(x);
+    }
+    await load(); alert("Đã nhập xong.");
+  } catch { alert("File không hợp lệ."); }
+}
+
+/* ---------- Camera ---------- */
+const cam = { stream: null, facing: "environment", dz: 1, ultra: null, onUltra: false, cap: {}, torch: false };
+const track = () => cam.stream && cam.stream.getVideoTracks()[0];
+function camStop() { if (cam.stream) cam.stream.getTracks().forEach(t => t.stop()); cam.stream = null; $("cv").srcObject = null; }
+function paintVideo() { $("cv").style.transform = (cam.facing === "user" ? "scaleX(-1) " : "") + `scale(${cam.dz})`; }
+let camPermState = null;
+async function checkCamPermission() {
+  if (!navigator.permissions?.query) return "unknown";
+  try {
+    const st = await navigator.permissions.query({ name: "camera" });
+    camPermState = st.state;
+    st.onchange = () => { camPermState = st.state; };
+    return st.state;
+  } catch {
+    return "unknown";
+  }
+}
+
+async function camStart(deviceId) {
+  camStop(); $("ce").hidden = true;
+  const perm = await checkCamPermission();
+  if (perm === "denied") {
+    $("ce").hidden = false;
+    return false;
+  }
+  const v = { width: { ideal: 1920 }, height: { ideal: 1920 } };
+  if (deviceId) v.deviceId = { exact: deviceId }; else v.facingMode = { ideal: cam.facing };
+  try {
+    cam.stream = await navigator.mediaDevices.getUserMedia({ video: v, audio: false });
+    camPermState = "granted";
+  } catch {
+    $("ce").hidden = false;
+    return false;
+  }
+  $("cv").srcObject = cam.stream; $("cv").play().catch(() => {});
+  cam.cap = track().getCapabilities ? track().getCapabilities() : {};
+  cam.torch = false; $("fl").classList.remove("act"); $("fl").hidden = !cam.cap.torch;
+  if (cam.ultra === null) {
+    try { const u = (await navigator.mediaDevices.enumerateDevices()).find(d => d.kind === "videoinput" && /ultra/i.test(d.label)); cam.ultra = u ? u.deviceId : ""; }
+    catch { cam.ultra = ""; }
+  }
+  $("z05").hidden = !(cam.ultra && cam.facing === "environment");
+  $("zm").hidden = cam.facing === "user";
+  return true;
+}
+async function setZoom(z) {
+  if (z === .5) {
+    if (!cam.onUltra) { cam.onUltra = true; if (!(await camStart(cam.ultra))) return; }
+    cam.dz = 1;
+  } else {
+    if (cam.onUltra) { cam.onUltra = false; if (!(await camStart())) return; }
+    const zc = cam.cap.zoom; cam.dz = z;
+    if (zc && track()) {
+      try { await track().applyConstraints({ advanced: [{ zoom: Math.min(Math.max(z, zc.min), zc.max) }] }); cam.dz = 1; } catch {}
+    }
+  }
+  paintVideo();
+  document.querySelectorAll("#zm button").forEach(b => b.classList.toggle("act", +b.dataset.z === z));
+}
+async function openCam() {
+  cam.facing = "environment"; cam.onUltra = false;
+  $("cm").showModal();
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { $("ce").hidden = false; return; }
+  if (await camStart()) setZoom(1);
+}
+function afterPhoto() {
+  if ($("cm").open) $("cm").close();
+  if (!$("f").open) $("f").showModal();
+}
+function shoot() {
+  const v = $("cv"), vw = v.videoWidth, vh = v.videoHeight;
+  if (!vw) return;
+  const bx = $("vf").getBoundingClientRect(), ar = bx.width / bx.height;
+  let sw, sh;
+  if (vw / vh > ar) { sh = vh; sw = vh * ar; } else { sw = vw; sh = vw / ar; }
+  sw /= cam.dz; sh /= cam.dz;
+  const w = Math.min(1200, sw), h = w / ar;
+  const cv = document.createElement("canvas"); cv.width = w; cv.height = h;
+  cv.getContext("2d").drawImage(v, (vw - sw) / 2, (vh - sh) / 2, sw, sh, 0, 0, w, h);
+  cv.toBlob(b => { setPhoto(b); afterPhoto(); }, "image/jpeg", .72);
+}
+$("cm").addEventListener("close", camStop);
+$("ccancel").onclick = () => $("cm").close();
+$("shot").onclick = shoot;
+$("lib").onclick = () => $("gal").click();
+$("sys").onclick = () => $("cam").click();
+$("skip").onclick = afterPhoto;
+$("zm").onclick = e => { const b = e.target.closest("button"); if (b) setZoom(+b.dataset.z); };
+$("fp").onclick = async () => {
+  cam.facing = cam.facing === "user" ? "environment" : "user"; cam.onUltra = false;
+  if (await camStart()) setZoom(1);
+};
+$("fl").onclick = async () => {
+  cam.torch = !cam.torch;
+  try { await track().applyConstraints({ advanced: [{ torch: cam.torch }] }); $("fl").classList.toggle("act", cam.torch); }
+  catch { cam.torch = false; }
+};
+
+/* ---------- Events ---------- */
+$("tl").onclick = () => { tab = "l"; render(); };
+$("ts").onclick = () => { tab = "s"; render(); };
+$("tb").onclick = () => { tab = "b"; render(); };
+$("o").onclick = () => { prepareForm(); openCam(); };
+$("x").onclick = () => $("f").close();
+$("sv").onclick = save;
+$("c").onclick = openCam;
+$("g").onclick = () => $("gal").click();
+$("cam").onchange = $("gal").onchange = pick;
+$("rp").onclick = () => setPhoto(null);
+let prevCatVal = (cats[0] && cats[0].name) || "Khác";
+$("ct").addEventListener("focus", () => {
+  if ($("ct").value && $("ct").value !== ADD_CAT_VAL) prevCatVal = $("ct").value;
+});
+$("ct").onchange = () => {
+  if ($("ct").value === ADD_CAT_VAL) {
+    const fallback = cats.some(c => c.name === prevCatVal) ? prevCatVal : ((cats[0] && cats[0].name) || "");
+    $("ct").value = fallback;
+    syncCatLabel();
+    openCatManager();
+    return;
+  }
+  prevCatVal = $("ct").value;
+  syncCatLabel();
+};
+$("dt").onchange = syncDateLabel;
+$("amgr-close").onclick = () => $("amgr").close();
+$("acc-save-btn").onclick = () => { saveUserName($("acc-name-inp").value); $("amgr").close(); };
+$("acc-clear-btn").onclick = () => { saveUserName(""); $("amgr").close(); };
+$("acc-name-inp").addEventListener("keydown", e => {
+  if (e.key === "Enter") { e.preventDefault(); saveUserName($("acc-name-inp").value); $("amgr").close(); }
+});
+$("cmgr-close").onclick = () => $("cmgr").close();
+$("add-cat-btn").onclick = addCategory;
+$("new-cat-name").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); addCategory(); } });
+$("new-cat-icon-btn").onclick = () => {
+  pickerTarget = { type: "new" };
+  renderIconPicker();
+};
+$("icon-picker-grid").onclick = e => {
+  const b = e.target.closest(".icon-opt[data-ic]");
+  if (b) applyPickedIcon(b.dataset.ic);
+};
+$("cat-list").onclick = e => {
+  const row = e.target.closest(".cat-item");
+  if (!row) return;
+  const idx = Number(row.dataset.idx);
+  const iconBtn = e.target.closest(".cat-item-icon-btn");
+  if (iconBtn) {
+    pickerTarget = { type: "row", idx };
+    renderIconPicker();
+    return;
+  }
+  const btn = e.target.closest("button[data-act]");
+  if (!btn) return;
+  if (btn.dataset.act === "save") saveCategoryRow(idx, row);
+  else if (btn.dataset.act === "del") deleteCategoryRow(idx);
+};
+$("f").addEventListener("gesturestart", e => e.preventDefault(), { passive: false });
+$("f").addEventListener("dblclick", e => e.preventDefault());
+let lastTapTime = 0;
+$("keypad").addEventListener("touchstart", e => {
+  if (e.touches.length > 1) { e.preventDefault(); return; }
+  const now = Date.now();
+  if (now - lastTapTime < 280) e.preventDefault();
+  lastTapTime = now;
+}, { passive: false });
+$("keypad").onclick = e => {
+  const b = e.target.closest("[data-k]");
+  if (b) pressKey(b.dataset.k);
+};
+$("cl").onclick = () => $("v").close();
+$("vd-prev").onclick = () => stepDayItem(-1);
+$("vd-next").onclick = () => stepDayItem(1);
+$("ed").onclick = () => { $("v").close(); openForm(V); };
+$("del").onclick = async () => {
+  if (!confirm("Xóa khoản chi này?")) return;
+  await remove(V.id); $("v").close(); load();
+};
+$("imp").onchange = e => { const f = e.target.files[0]; e.target.value = ""; if (f) importData(f); };
+
+$("a").onclick = e => {
+  const cday = e.target.closest(".cday");
+  if (cday) {
+    const d = cday.dataset.day;
+    const hasItems = list.some(x => x.d === d);
+    if (hasItems) return openDayGallery(d);
+    prepareForm(null, d);
+    return openCam();
+  }
+  if (e.target.id === "open-acc-modal") openAccountModal();
+  if (e.target.id === "open-cat-tab") openCatManager();
+  if (e.target.id === "exp") exportData();
+  if (e.target.id === "imb") $("imp").click();
+};
+
+$("dg-close").onclick = () => { activeDay = null; $("dg").close(); };
+$("dg-add").onclick = () => { prepareForm(null, activeDay); openCam(); };
+$("dg-grid").onclick = e => {
+  const card = e.target.closest(".dg-card");
+  if (card) showItem(card.dataset.id);
+};
+
+/* ---------- Init ---------- */
+(async () => {
+  rebuildCategorySelect();
+  updateGreeting();
+  try { db = await open(); } catch { $("a").innerHTML = '<div class="empty">Trình duyệt không cho lưu dữ liệu (có thể đang ở chế độ ẩn danh).</div>'; return; }
+  if (navigator.storage?.persist) navigator.storage.persist();
+  await checkCamPermission();
+  await load();
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js", { scope: "./" }).catch(() => {});
+})();
+</script>
+</body>
+</html>
