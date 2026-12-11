@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>Xem mày xài gì nè 👀</title>
 <style>
-*{box-sizing:border-box}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{
   --bg:#071426;
   --card:#10243d;
@@ -28,76 +28,208 @@
   --border:#ffffff14;
   --border-strong:#ffffff26;
   --backdrop:#000a;
-  --shadow:#0008;
-  --wm-opacity:.05;
+  --shadow:#0006;
+  --wm-opacity:.04;
   --ring-empty:#183152;
   --ring-empty-ink:#587394;
-  --danger:#6b2230;
+  --danger:#dc2626;
   --danger-hi:#ff7b7b;
-  --ok:#6ee79a;
+  --warn:#f59e0b;
+  --ok:#34d399;
+  --nav-bg:rgba(16,36,61,.88);
+  --hero-glass:rgba(255,255,255,.07);
 }
 body.theme-light{
   --bg:#f0f6ff;
   --card:#ffffff;
-  --card-alt:#e7f0fc;
-  --surface:#dbeafe;
-  --surface-2:#e2ecfa;
-  --surface-3:#cfe0f7;
-  --deep:#e6effc;
-  --deep-2:#dce8f8;
+  --card-alt:#eef4fc;
+  --surface:#e2ecfa;
+  --surface-2:#e8f0fb;
+  --surface-3:#d4e4f7;
+  --deep:#e7f0fc;
+  --deep-2:#dde9f8;
   --ink:#0f172a;
   --ink-2:#1e293b;
-  --muted:#475569;
+  --muted:#64748b;
   --accent-ink:#ffffff;
   --badge-ink:#ffffff;
-  --border:#0f172a18;
-  --border-strong:#0f172a2e;
+  --border:#0f172a12;
+  --border-strong:#0f172a24;
   --backdrop:#0f172a66;
-  --shadow:#0f172a18;
-  --wm-opacity:.06;
+  --shadow:#0f172a12;
+  --wm-opacity:.045;
   --ring-empty:#e2ebf7;
   --ring-empty-ink:#64748b;
   --danger:#dc2626;
-  --danger-hi:#b91c1c;
+  --danger-hi:#dc2626;
+  --warn:#d97706;
   --ok:#059669;
+  --nav-bg:rgba(255,255,255,.88);
+  --hero-glass:rgba(15,23,42,.045);
 }
 
-body{margin:auto;max-width:600px;padding:20px 20px 110px;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,Arial,sans-serif;transition:background .22s ease,color .22s ease}
-button{border:0;border-radius:13px;padding:12px;background:var(--surface);color:var(--ink);font:inherit;font-weight:bold;cursor:pointer}
+html{overflow-x:hidden}
+body{margin:auto;max-width:600px;padding:16px 16px calc(104px + env(safe-area-inset-bottom));background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;transition:background .22s ease,color .22s ease;overflow-x:hidden}
+button{border:0;border-radius:14px;padding:11px 14px;background:var(--surface);color:var(--ink);font:inherit;font-weight:700;cursor:pointer;transition:transform .1s ease,background .15s ease,opacity .15s ease}
+button:active{transform:scale(.97)}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent-hi);outline-offset:2px}
 .on,.save,.plus{background:var(--accent);color:var(--accent-ink)}
 .danger{background:var(--danger);color:#fff}
-h1{margin:2px 0 0;font-size:clamp(22px,6.2vw,32px);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.box,.card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:17px;margin:14px 0;box-shadow:0 6px 20px var(--shadow)}
-.box b{font-size:28px}
-.tabs,.photo,menu,.row{display:flex;gap:8px;padding:0;margin:8px 0 0}
-.tabs{margin-top:0}
-.tabs button,.photo button,menu button,.row button{flex:1}
-.money{font-size:18px;font-weight:bold}
-.small{color:var(--muted);font-size:13px}
-.plus{position:fixed;right:max(24px,calc(50% - 276px));bottom:calc(24px + env(safe-area-inset-bottom));border-radius:50%;width:60px;height:60px;font-size:28px;padding:0;box-shadow:0 6px 18px var(--shadow);z-index:5}
-dialog{background:var(--card);color:var(--ink);border:1px solid var(--border);border-radius:20px;width:92%;max-width:430px;box-shadow:0 18px 42px var(--shadow)}
-dialog::backdrop{background:var(--backdrop);backdrop-filter:blur(2px)}
-input,select{width:100%;margin:7px 0;padding:13px;border:1px solid var(--border);border-radius:11px;background:var(--surface-2);color:var(--ink);font:inherit}
-.empty{text-align:center;color:var(--muted);padding:40px}
-.bar{display:grid;grid-template-columns:110px 1fr auto;gap:10px;align-items:center;margin:10px 0;font-size:14px}
-.bar i{display:block;height:10px;border-radius:6px;background:var(--accent);min-width:3px}
+h1{margin:1px 0 0;font-size:clamp(21px,5.8vw,28px);font-weight:800;letter-spacing:-.3px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:16px;margin:12px 0;box-shadow:0 8px 24px var(--shadow)}
+.row{display:flex;gap:8px;padding:0;margin:10px 0 0}
+.row button{flex:1}
+.small{color:var(--muted);font-size:12.5px}
+.num{font-variant-numeric:tabular-nums}
+.empty{text-align:center;color:var(--muted);padding:30px 16px;font-size:14px}
+
+/* ---------- Top Header ---------- */
+.top-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.top-head-left{flex:1;min-width:0}
+.top-av-btn{flex:none;width:42px;height:42px;border-radius:50%;padding:0;background:var(--surface);border:2px solid var(--accent-hi);display:grid;place-items:center;overflow:hidden;box-shadow:0 4px 12px var(--shadow)}
+.top-av-btn img{width:100%;height:100%;object-fit:cover;display:block}
+.top-av-fb{font-size:19px;line-height:1;color:var(--ink)}
+
+/* ---------- Hero Overview Card ---------- */
+.hero{position:relative;border-radius:24px;padding:18px 18px 16px;margin:0 0 14px;background:var(--card);background-image:linear-gradient(145deg,color-mix(in srgb,var(--accent) 24%,var(--card)) 0%,var(--card) 72%);border:1px solid var(--border-strong);box-shadow:0 12px 30px var(--shadow);overflow:hidden}
+body.theme-light .hero{background-image:linear-gradient(145deg,color-mix(in srgb,var(--accent) 11%,#ffffff) 0%,#ffffff 74%)}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.hero-lbl{font-size:12.5px;font-weight:600;color:var(--muted);letter-spacing:.1px}
+.hero-month-pill{font-size:11.5px;font-weight:700;color:var(--accent-hi);background:var(--hero-glass);border:1px solid var(--border);padding:4px 10px;border-radius:999px;white-space:nowrap}
+.hero-main{margin:6px 0 14px;font-size:clamp(28px,8vw,34px);font-weight:800;letter-spacing:-.5px;line-height:1.1;color:var(--ink);font-variant-numeric:tabular-nums}
+.hero-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.hero-stat{background:var(--hero-glass);border:1px solid var(--border);border-radius:14px;padding:9px 10px;min-width:0}
+.hero-stat .hs-l{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero-stat .hs-v{margin-top:3px;font-size:13.5px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero-stat.is-accent .hs-v{color:var(--accent-hi)}
+.hero-bwrap{margin-top:12px;padding-top:10px;border-top:1px solid var(--border)}
+.hero-brow{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;margin-bottom:5px;gap:8px}
+.hero-brow span{color:var(--muted);font-weight:600}
+.hero-brow b{font-variant-numeric:tabular-nums}
+.prog-track{position:relative;height:7px;border-radius:999px;background:var(--hero-glass);overflow:hidden}
+.prog-fill{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:var(--accent);transition:width .25s ease}
+.prog-fill.is-warn{background:var(--warn)}
+.prog-fill.is-over{background:var(--danger)}
+.prog-plan{position:absolute;top:0;bottom:0;border-radius:999px;background:color-mix(in srgb,var(--accent-hi) 42%,transparent);transition:left .25s ease,width .25s ease}
+
+/* ---------- Bottom Floating Dock Navigation ---------- */
+.bnav{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:600px;z-index:20;background:var(--nav-bg);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid var(--border);padding:6px 8px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;gap:2px}
+.bnav-btn{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 2px;border-radius:14px;background:none;color:var(--muted);font-size:11px;font-weight:600;min-width:0}
+.bnav-btn svg{width:22px;height:22px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s ease}
+.bnav-btn.on{background:none;color:var(--accent-hi)}
+.bnav-btn.on svg{transform:translateY(-1px)}
+.bnav-badge{position:absolute;top:2px;right:calc(50% - 18px);min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:var(--danger);color:#fff;font-size:10px;font-weight:800;display:grid;place-items:center;line-height:1}
+.bnav-add-wrap{display:flex;justify-content:center;align-items:center}
+.bnav-add{width:52px;height:52px;border-radius:50%;padding:0;margin-top:-18px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;box-shadow:0 8px 20px color-mix(in srgb,var(--accent) 45%,#0006);border:3px solid var(--bg)}
+.bnav-add svg{width:26px;height:26px;stroke:currentColor;stroke-width:2.6;fill:none;stroke-linecap:round}
+
+/* Floating plus inside Day Gallery modal */
+.plus{position:fixed;right:max(22px,calc(50% - 276px));bottom:calc(22px + env(safe-area-inset-bottom));border-radius:50%;width:58px;height:58px;font-size:28px;padding:0;box-shadow:0 8px 20px var(--shadow);z-index:5}
+
+/* ---------- Dialogs & Inputs ---------- */
+dialog{background:var(--card);color:var(--ink);border:1px solid var(--border);border-radius:22px;width:92%;max-width:440px;padding:18px;box-shadow:0 20px 48px var(--shadow)}
+dialog::backdrop{background:var(--backdrop);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+input,select{width:100%;margin:6px 0;padding:12px 13px;border:1px solid var(--border);border-radius:12px;background:var(--surface-2);color:var(--ink);font:inherit}
+.field-lbl{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-top:8px}
+
+/* ---------- Minimalist Calendar View ---------- */
+.cal-wrap{position:relative;background:var(--card);border:1px solid var(--border);border-radius:24px;padding:16px 12px 18px;margin:10px 0;overflow:hidden;box-shadow:0 8px 24px var(--shadow)}
+.cal-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px;position:relative;z-index:2;padding:0 4px}
+.cal-bar-title{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:800;color:var(--ink)}
+.cal-today-btn{padding:4px 10px;border-radius:999px;font-size:11.5px;background:var(--surface);color:var(--accent-hi);font-weight:700}
+.cal-nav-btn{width:36px;height:36px;border-radius:12px;padding:0;background:var(--card-alt);border:1px solid var(--border);color:var(--accent-hi);font-size:18px;display:grid;place-items:center}
+.cal-wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:8px;position:relative;z-index:2}
+.cal-wm{position:absolute;inset:0;display:grid;place-items:center;font-size:164px;font-weight:900;color:var(--ink);opacity:var(--wm-opacity);pointer-events:none;user-select:none;letter-spacing:-6px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px 2px;position:relative;z-index:2}
+.cday{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;background:none;padding:3px 0;color:var(--muted);font-weight:600;min-width:0}
+.cday-min{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:600;color:var(--ink-2);transition:background .12s ease}
+.cday:active .cday-min{background:var(--surface)}
+.cday.fut .cday-min{color:var(--muted);opacity:.5}
+.cday.td .cday-min{background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent-hi);font-weight:800;border:1.5px solid var(--accent-hi)}
+.cring{position:relative;width:42px;height:42px;flex:none;border-radius:50%;background:color-mix(in srgb,var(--accent) 18%,var(--card-alt));border:2px solid var(--accent-hi);display:grid;place-items:center;color:var(--ink);font-size:18px;transition:transform .12s}
+.cday:active .cring{transform:scale(.92)}
+.cday.has img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;z-index:1}
+.cbadge{position:absolute;bottom:-5px;left:50%;transform:translateX(-50%);z-index:2;background:var(--accent-hi);color:var(--badge-ink);font-size:9.5px;font-weight:800;padding:1px 6px;border-radius:9px;line-height:1.25;white-space:nowrap;box-shadow:0 2px 6px var(--shadow)}
+.cnum{font-size:12px;margin-top:2px;color:var(--accent-hi);font-weight:700;line-height:1}
+.cdot{width:4px;height:4px;border-radius:50%;background:var(--accent-hi)}
+
+/* ---------- Planned & Budget Tab ---------- */
+.sec-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.sec-head b{font-size:15.5px}
+.chip-btn{padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;background:var(--surface);color:var(--accent-hi)}
+.chip-btn.primary{background:var(--accent);color:var(--accent-ink)}
+.bud-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 12px}
+.bud-kpi{background:var(--card-alt);border:1px solid var(--border);border-radius:14px;padding:10px 8px;text-align:center;min-width:0}
+.bud-kpi .bk-l{font-size:11px;color:var(--muted)}
+.bud-kpi .bk-v{margin-top:3px;font-size:13.5px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bud-kpi.is-ok .bk-v{color:var(--ok)}
+.bud-kpi.is-over .bk-v{color:var(--danger-hi)}
+.bud-legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;font-size:11.5px;color:var(--muted)}
+.bud-legend span{display:inline-flex;align-items:center;gap:5px}
+.bud-dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.cat-bud-list{display:flex;flex-direction:column;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
+.cat-bud-item{background:var(--card-alt);border:1px solid var(--border);border-radius:14px;padding:10px 12px}
+.cat-bud-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;margin-bottom:6px}
+.cat-bud-name{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cat-bud-nums{font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.plan-list{display:flex;flex-direction:column;gap:9px;margin-top:6px}
+.plan-card{background:var(--card-alt);border:1px solid var(--border);border-radius:16px;padding:11px 12px;display:flex;flex-direction:column;gap:8px}
+.plan-card.is-done{opacity:.68}
+.plan-main{display:flex;align-items:center;gap:10px}
+.plan-ico{width:38px;height:38px;flex:none;border-radius:12px;background:var(--surface-3);display:grid;place-items:center;font-size:18px}
+.plan-info{flex:1;min-width:0}
+.plan-title{font-size:14px;font-weight:700;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.plan-card.is-done .plan-title{text-decoration:line-through;color:var(--muted)}
+.plan-tags{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:3px;font-size:11px;color:var(--muted)}
+.plan-tag{background:var(--surface);padding:2px 7px;border-radius:999px;font-weight:600}
+.plan-amt{flex:none;text-align:right;font-size:14px;font-weight:800;color:var(--accent-hi);font-variant-numeric:tabular-nums}
+.plan-card.is-done .plan-amt{color:var(--ok)}
+.plan-acts{display:flex;gap:6px;padding-top:6px;border-top:1px solid var(--border)}
+.plan-acts button{padding:7px 10px;border-radius:10px;font-size:12px;font-weight:700}
+.plan-acts .pa-done{flex:1;background:var(--accent);color:var(--accent-ink)}
+.plan-acts .pa-undo{flex:1;background:var(--surface);color:var(--ink)}
+.plan-acts .pa-edit{background:var(--surface-2);color:var(--ink-2)}
+.plan-acts .pa-del{background:color-mix(in srgb,var(--danger) 18%,transparent);color:var(--danger-hi)}
+.plan-done-head{margin-top:14px;padding-top:12px;border-top:1px solid var(--border);font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.quick-chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 8px}
+.quick-chips button{padding:6px 10px;border-radius:999px;font-size:12px;background:var(--surface);color:var(--ink-2)}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card-alt);border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin:8px 0}
+.toggle-row input[type="checkbox"]{width:20px;height:20px;margin:0;accent-color:var(--accent);flex:none}
+.bmgr-cat-list{display:flex;flex-direction:column;gap:8px;max-height:34vh;overflow-y:auto;margin-top:8px;padding-right:2px}
+.bmgr-cat-row{display:grid;grid-template-columns:1fr 125px;align-items:center;gap:8px;background:var(--card-alt);border:1px solid var(--border);border-radius:12px;padding:6px 10px}
+.bmgr-cat-row span{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bmgr-cat-row input{margin:0;padding:8px 10px;font-size:13px;text-align:right;font-variant-numeric:tabular-nums}
+
+/* ---------- Stats Tab & Flat Donut Chart ---------- */
 .mnav{display:flex;align-items:center;justify-content:space-between}
-.mnav button{width:44px}
-.cols{display:grid;grid-template-columns:repeat(3,1fr);align-items:end;gap:12px;min-height:148px;margin-top:12px;padding-top:18px}
+.mnav button{width:38px;height:38px;padding:0;display:grid;place-items:center;border-radius:12px;background:var(--card-alt);border:1px solid var(--border);color:var(--accent-hi);font-size:18px}
+.pie-card{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:16px;margin:12px 0;box-shadow:0 8px 24px var(--shadow)}
+.pie-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}
+.pie-canvas-wrap{position:relative;width:100%;max-width:340px;margin:4px auto 12px;display:flex;justify-content:center}
+#pie-cv{display:block;width:100%;height:auto}
+.pie-legend{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.pie-row{display:flex;flex-direction:column;gap:6px;background:var(--card-alt);border:1px solid var(--border);border-radius:14px;padding:9px 12px;font-size:13px}
+.pie-row-top{display:grid;grid-template-columns:12px 1fr auto auto;gap:9px;align-items:center}
+.pie-dot{width:10px;height:10px;border-radius:50%;flex:none}
+.pie-name{font-weight:700;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pie-pct{color:var(--muted);font-weight:700;font-size:12px;font-variant-numeric:tabular-nums}
+.pie-amt{color:var(--ink);font-weight:800;font-variant-numeric:tabular-nums}
+.pie-bar-bg{height:5px;border-radius:999px;background:var(--surface);overflow:hidden}
+.pie-bar-fg{height:100%;border-radius:999px}
+
+.cols{display:grid;grid-template-columns:repeat(3,1fr);align-items:end;gap:12px;min-height:142px;margin-top:10px;padding-top:16px}
 .cols div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;font-size:12px;color:var(--muted);min-width:0}
 .cols .col-val{font-size:12px;font-weight:700;color:var(--ink-2);line-height:1.2;margin-bottom:5px;word-break:break-word;font-variant-numeric:tabular-nums}
 .cols .cur .col-val{color:var(--accent-hi)}
-.cols i{display:block;width:100%;max-width:48px;background:var(--accent);border-radius:8px 8px 0 0;margin-bottom:6px}
+.cols i{display:block;width:100%;max-width:44px;background:var(--accent);border-radius:10px 10px 4px 4px;margin-bottom:6px}
 .cols .cur i{background:var(--accent-hi)}
-
 .detail-3m{margin-top:14px}
-.top-cat-banner{background:var(--card-alt);border:1px solid var(--border-strong);border-radius:14px;padding:11px 13px;margin-bottom:12px;font-size:13px}
+.top-cat-banner{background:var(--card-alt);border:1px solid var(--border-strong);border-radius:14px;padding:10px 12px;margin-bottom:10px;font-size:13px}
 .top-cat-banner b{color:var(--accent-hi)}
-.m-cmp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.m-cmp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
 .m-cmp-box{background:var(--card-alt);border:1px solid var(--border);border-radius:12px;padding:9px;text-align:center;font-size:12px}
 .m-cmp-box .lbl{color:var(--muted);font-size:11px}
-.m-cmp-box .val{font-weight:700;color:var(--ink);margin-top:2px;font-size:13px;font-variant-numeric:tabular-nums}
+.m-cmp-box .val{font-weight:800;color:var(--ink);margin-top:2px;font-size:13px;font-variant-numeric:tabular-nums}
 .delta-up{color:var(--danger-hi);font-weight:700}
 .delta-dn{color:var(--ok);font-weight:700}
 .delta-flat{color:var(--muted);font-weight:700}
@@ -111,70 +243,61 @@ input,select{width:100%;margin:7px 0;padding:13px;border:1px solid var(--border)
 .cat-3m-mcell .m-amt{display:block;font-weight:700;color:var(--ink);margin-top:2px}
 .cat-3m-mcell .m-chg{display:block;margin-top:2px;font-size:10px}
 
+/* ---------- Settings Tab: Compact Theme Switcher & Account ---------- */
+.mode-toggle-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.mode-opt-btn{display:flex;align-items:center;justify-content:center;gap:6px;padding:10px 12px;border-radius:13px;background:var(--card-alt);border:1px solid var(--border);color:var(--ink);font-size:13px;font-weight:700}
+.mode-opt-btn.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent-hi)}
+.palette-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px 6px;margin-top:12px;width:100%;max-width:100%}
+.palette-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:8px 4px;border-radius:14px;background:var(--card-alt);border:1.5px solid var(--border);color:var(--ink);min-width:0;max-width:100%;overflow:hidden}
+.palette-card.active{border-color:var(--accent-hi);background:var(--surface-3)}
+.palette-swatch{position:relative;width:32px;height:32px;border-radius:50%;border:2px solid var(--card);box-shadow:0 2px 6px var(--shadow);display:grid;place-items:center;flex:none}
+.palette-check{font-size:13px;font-weight:900;color:#fff;text-shadow:0 1px 3px #000a;line-height:1}
+.palette-name{font-size:10.5px;font-weight:700;line-height:1.2;width:100%;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink-2)}
+.palette-card.active .palette-name{color:var(--accent-hi)}
+
+.acc-row{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card-alt);border:1px solid var(--border);border-radius:14px;padding:11px 13px;margin-top:10px}
+.acc-val{font-weight:700;color:var(--accent-hi);font-size:14.5px}
+.acc-edit-form{display:flex;gap:8px;align-items:center;margin-top:10px}
+.acc-edit-form input{flex:1;margin:0;padding:10px 12px;border-radius:12px}
+.acc-av-box{display:flex;align-items:center;gap:12px;background:var(--card-alt);border:1px solid var(--border);border-radius:14px;padding:10px 12px;margin-top:10px}
+.acc-av-prev{width:54px;height:54px;border-radius:50%;background:var(--surface-3);border:2px solid var(--accent-hi);display:grid;place-items:center;overflow:hidden;flex:none;font-size:24px}
+.acc-av-prev img{width:100%;height:100%;object-fit:cover;display:block}
+
 /* ---------- Category Manager & Icon Picker ---------- */
 .cat-mgr-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
 .cat-add-form{display:flex;gap:8px;align-items:center}
-.cat-icon-trigger{width:54px;height:44px;flex:none;margin:0;padding:0;border-radius:12px;background:var(--surface-2);border:1px solid var(--border-strong);font-size:20px;display:grid;place-items:center}
+.cat-icon-trigger{width:50px;height:44px;flex:none;margin:0;padding:0;border-radius:12px;background:var(--surface-2);border:1px solid var(--border-strong);font-size:20px;display:grid;place-items:center}
 .cat-name-inp{flex:1;margin:0;padding:10px 12px;border-radius:12px}
 .icon-picker-panel{margin-top:10px;background:var(--deep);border:1px solid var(--border);border-radius:16px;padding:10px}
-.icon-picker-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;max-height:176px;overflow-y:auto;padding-right:2px}
+.icon-picker-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;max-height:164px;overflow-y:auto;padding-right:2px}
 .icon-opt{padding:7px 0;border-radius:10px;background:var(--surface-2);color:var(--ink);font-size:18px;line-height:1;display:grid;place-items:center;font-weight:normal}
 .icon-opt.active{background:var(--accent);color:var(--accent-ink);outline:2px solid var(--accent-hi)}
 .cat-list{display:flex;flex-direction:column;gap:8px;margin-top:12px;max-height:36vh;overflow-y:auto}
 .cat-item{display:flex;align-items:center;gap:8px;background:var(--card-alt);border:1px solid var(--border);border-radius:14px;padding:8px 10px}
-.cat-item-icon-btn{width:42px;height:38px;flex:none;margin:0;padding:0;border-radius:10px;background:var(--surface-3);border:1px solid var(--border);font-size:18px;display:grid;place-items:center}
+.cat-item-icon-btn{width:40px;height:38px;flex:none;margin:0;padding:0;border-radius:10px;background:var(--surface-3);border:1px solid var(--border);font-size:18px;display:grid;place-items:center}
 .cat-item-name{flex:1;min-width:0;margin:0;padding:7px 10px;font-size:14px;border-radius:10px;background:var(--surface-3)}
 .cat-item-acts{display:flex;gap:5px;flex:none}
 .cat-mini-btn{padding:7px 10px;border-radius:10px;font-size:12px;background:var(--surface)}
 .cat-mini-btn.save-c{background:var(--accent);color:var(--accent-ink)}
 .cat-mini-btn.del-c{background:var(--danger);color:#fff}
 
-/* ---------- Pie Chart / Category Breakdown ---------- */
-.pie-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:17px;margin:14px 0;box-shadow:0 6px 20px var(--shadow)}
-.pie-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}
-.pie-canvas-wrap{position:relative;width:100%;max-width:540px;margin:6px auto 12px;border-radius:16px;background:var(--deep);border:1px solid var(--border);padding:8px;overflow:hidden}
-#pie-cv{display:block;width:100%;height:auto}
-.pie-legend{display:flex;flex-direction:column;gap:8px;margin-top:8px}
-.pie-row{display:grid;grid-template-columns:14px 1fr auto auto;gap:10px;align-items:center;background:var(--card-alt);border:1px solid var(--border);border-radius:12px;padding:8px 11px;font-size:13px}
-.pie-dot{width:12px;height:12px;border-radius:50%;flex:none}
-.pie-name{font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pie-pct{color:var(--muted);font-weight:700;font-variant-numeric:tabular-nums}
-.pie-amt{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
-
-/* ---------- Calendar View ---------- */
-.cal-wrap{position:relative;background:var(--card);border:1px solid var(--border);border-radius:24px;padding:16px 12px 20px;margin:14px 0;overflow:hidden;box-shadow:0 6px 20px var(--shadow)}
-.cal-head{display:grid;grid-template-columns:36px repeat(7,1fr) 36px;align-items:center;text-align:center;font-size:13px;font-weight:bold;color:var(--muted);margin-bottom:14px;position:relative;z-index:2}
-.cal-head button{background:none;padding:6px;color:var(--accent-hi);font-size:18px}
-.cal-wm{position:absolute;inset:0;display:grid;place-items:center;font-size:170px;font-weight:900;color:var(--ink);opacity:var(--wm-opacity);pointer-events:none;user-select:none;letter-spacing:-6px}
-.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:12px 4px;position:relative;z-index:2}
-.cday{display:flex;flex-direction:column;align-items:center;gap:4px;background:none;padding:2px 0;color:var(--muted);font-weight:normal}
-.cring{position:relative;width:42px;height:42px;flex:none;border-radius:50%;background:var(--ring-empty);display:grid;place-items:center;color:var(--ring-empty-ink);font-size:18px;transition:transform .12s}
-.cday:active .cring{transform:scale(.92)}
-.cday.has .cring{border:2px solid var(--accent-hi);background:var(--surface-3);color:var(--ink)}
-.cday.has img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;z-index:1}
-.cbadge{position:absolute;bottom:-5px;left:50%;transform:translateX(-50%);z-index:2;background:var(--accent-hi);color:var(--badge-ink);font-size:10px;font-weight:800;padding:1px 6px;border-radius:9px;line-height:1.2;white-space:nowrap}
-.cnum{font-size:13px;margin-top:2px;color:var(--muted)}
-.cday.has .cnum,.cday.td .cnum{color:var(--accent-hi);font-weight:bold}
-.cdot{width:4px;height:4px;border-radius:50%;background:var(--accent-hi);margin-top:-2px}
-.cal-foot{text-align:center;color:var(--muted);font-size:12px;margin-top:14px;position:relative;z-index:2}
-
-/* ---------- Day Gallery Modal ---------- */
-#dg{width:100%;max-width:600px;height:100%;max-height:none;margin:0 auto;border-radius:0;background:#071426;padding:calc(14px + env(safe-area-inset-top)) 16px calc(90px + env(safe-area-inset-bottom));overflow-y:auto}
+/* ---------- Day Gallery Modal (Theme-aware) ---------- */
+#dg{width:100%;max-width:600px;height:100%;max-height:none;margin:0 auto;border-radius:0;border:0;background:var(--bg);color:var(--ink);padding:calc(14px + env(safe-area-inset-top)) 16px calc(90px + env(safe-area-inset-bottom));overflow-y:auto}
 #dg[open]{display:block}
 .dg-top{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;text-align:center;margin-bottom:18px}
-.dg-close{width:42px;height:42px;border-radius:50%;background:#193657;padding:0;font-size:18px;display:grid;place-items:center}
-.dg-title{font-size:19px;font-weight:bold;margin:2px 0}
-.dg-sum{color:#ff7b7b;font-weight:bold;font-size:15px}
-.dg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.dg-card{position:relative;aspect-ratio:1/1.05;border-radius:16px;overflow:hidden;background:#10243d;cursor:pointer;border:1px solid #29415c}
+.dg-close{width:42px;height:42px;border-radius:50%;background:var(--surface);color:var(--ink);padding:0;font-size:18px;display:grid;place-items:center}
+.dg-title{font-size:19px;font-weight:800;margin:2px 0}
+.dg-sum{color:var(--danger-hi);font-weight:800;font-size:15px;font-variant-numeric:tabular-nums}
+.dg-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.dg-card{position:relative;aspect-ratio:1/1.05;border-radius:16px;overflow:hidden;background:var(--card);cursor:pointer;border:1px solid var(--border-strong)}
 .dg-card img{width:100%;height:100%;object-fit:cover;display:block}
 .dg-card::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#000c 0%,transparent 48%,transparent 100%);pointer-events:none}
-.dg-noimg{height:100%;display:flex;align-items:center;justify-content:center;padding:34px 8px 28px;text-align:center;font-size:12px;color:#9db0c7;word-break:break-word}
-.dg-cat{position:absolute;top:7px;left:7px;z-index:2;background:#2f80ed;color:#fff;font-size:11px;font-weight:bold;padding:3px 8px;border-radius:10px;max-width:calc(100% - 14px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.dg-amt{position:absolute;bottom:7px;left:0;right:0;z-index:2;text-align:center;font-size:13px;font-weight:bold;color:#fff;text-shadow:0 1px 3px #000}
+.dg-noimg{height:100%;display:flex;align-items:center;justify-content:center;padding:34px 8px 28px;text-align:center;font-size:12px;color:var(--muted);word-break:break-word}
+.dg-cat{position:absolute;top:7px;left:7px;z-index:2;background:var(--accent);color:var(--accent-ink);font-size:11px;font-weight:700;padding:3px 8px;border-radius:10px;max-width:calc(100% - 14px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dg-amt{position:absolute;bottom:7px;left:0;right:0;z-index:2;text-align:center;font-size:13px;font-weight:800;color:#fff;text-shadow:0 1px 3px #000}
 
 /* ---------- Expense Entry Modal ---------- */
-#f{width:100%;max-width:520px;height:100dvh;max-height:none;margin:0 auto;border-radius:0;background:#101012;color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom));overflow-y:auto;touch-action:manipulation}
+#f{width:100%;max-width:520px;height:100dvh;max-height:none;margin:0 auto;border-radius:0;border:0;background:#101012;color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom));overflow-y:auto;touch-action:manipulation}
 #f::backdrop{background:#000c}
 #f[open]{display:flex;flex-direction:column;justify-content:space-between;gap:8px}
 .ef-photo-box{position:relative;width:100%;flex:1 1 130px;min-height:110px;max-height:220px;border-radius:22px;overflow:hidden;background:#1a1a1f;border:1px solid #ffffff12;display:flex;flex-direction:column;justify-content:space-between;padding:10px}
@@ -185,13 +308,14 @@ input,select{width:100%;margin:7px 0;padding:13px;border:1px solid var(--border)
 .ef-photo-acts{display:flex;gap:6px}
 .ef-chip{background:#2d2a2ccc;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;border-radius:999px;padding:6px 11px;font-size:12px;font-weight:600;border:1px solid #fff2}
 .ef-chip.rm{background:#6b2230dd}
+.ef-plan-banner{flex:none;background:#162d22;border:1px solid #34d39944;color:#6ee79a;border-radius:12px;padding:6px 12px;font-size:12px;font-weight:600;text-align:center}
 .ef-amt-card{flex:none;background:#231b1d;border:1px solid #ff7b7b2b;border-radius:18px;padding:8px 14px;display:flex;align-items:baseline;justify-content:center;gap:7px}
 .ef-minus{color:#ff6b6b;font-size:21px;font-weight:800}
-.ef-amt-val{font-size:28px;font-weight:800;letter-spacing:.3px;color:#fff;word-break:break-all;line-height:1.15}
+.ef-amt-val{font-size:28px;font-weight:800;letter-spacing:.3px;color:#fff;word-break:break-all;line-height:1.15;font-variant-numeric:tabular-nums}
 .ef-unit{font-size:17px;font-weight:700;color:#d1d1d6}
 .ef-note-box{flex:none;display:flex;align-items:center;gap:8px;background:#1b1b20;border-radius:14px;padding:8px 12px;border:1px solid #ffffff12}
 .ef-note-box span{color:#a1a1aa;font-size:14px}
-.ef-note-box input{margin:0;padding:2px 4px;background:none;border-radius:0;color:#fff;font-size:14px}
+.ef-note-box input{margin:0;padding:2px 4px;background:none;border:0;border-radius:0;color:#fff;font-size:14px}
 .ef-note-box input::placeholder{color:#8e8e98}
 .ef-meta-row{flex:none;display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap}
 .ef-sel-pill{position:relative;display:inline-flex;align-items:center;background:#18261d;color:#6ee79a;border:1px solid #2b4735;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700}
@@ -210,7 +334,7 @@ input,select{width:100%;margin:7px 0;padding:13px;border:1px solid var(--border)
 .ef-key span,.ef-key svg{pointer-events:none}
 
 /* ---------- Detail / Viewer Modal ---------- */
-#v{width:100%;max-width:520px;height:100dvh;max-height:none;margin:0 auto;border-radius:0;background:#101012;color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom));overflow-y:auto}
+#v{width:100%;max-width:520px;height:100dvh;max-height:none;margin:0 auto;border-radius:0;border:0;background:#101012;color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom));overflow-y:auto}
 #v::backdrop{background:#000c}
 #v[open]{display:flex;flex-direction:column;justify-content:space-between;gap:12px}
 .vd-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -239,7 +363,7 @@ input,select{width:100%;margin:7px 0;padding:13px;border:1px solid var(--border)
 .vd-badge{display:inline-flex;align-items:center;gap:6px;background:#1c1c20;border:1px solid #ffffff12;color:#b8b8c2;border-radius:12px;padding:6px 12px;font-size:13px;font-weight:600}
 
 /* ---------- Camera Modal ---------- */
-#cm{width:100%;max-width:none;height:100%;max-height:none;margin:0;border-radius:0;background:#111114;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);overflow:hidden}
+#cm{width:100%;max-width:none;height:100%;max-height:none;margin:0;border-radius:0;border:0;background:#111114;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);overflow:hidden}
 #cm[open]{display:flex;flex-direction:column;align-items:center}
 .ctop{width:100%;padding:14px 16px}
 .pill{background:#2b2b30;color:#c9c9cf;border-radius:22px;padding:11px 20px;font-size:17px}
@@ -259,51 +383,23 @@ input,select{width:100%;margin:7px 0;padding:13px;border:1px solid var(--border)
 .libbtn{margin-top:34px;background:#2b1534;color:#e24bf0;border-radius:30px;padding:16px 34px;font-size:18px}
 .skip{background:none;color:#8e8e96;font-size:17px;margin-top:14px;font-weight:normal}
 
-/* ---------- Account Section & Modal ---------- */
-.acc-row{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card-alt);border:1px solid var(--border);border-radius:14px;padding:12px 14px;margin-top:10px}
-.acc-val{font-weight:700;color:var(--accent-hi);font-size:15px}
-.acc-edit-form{display:flex;gap:8px;align-items:center;margin-top:10px}
-.acc-edit-form input{flex:1;margin:0;padding:10px 12px;border-radius:12px}
-
-.top-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.top-head-left{flex:1;min-width:0}
-.top-av-btn{flex:none;width:clamp(40px,11vw,48px);height:clamp(40px,11vw,48px);border-radius:50%;padding:0;background:var(--surface);border:2px solid var(--accent-hi);display:grid;place-items:center;overflow:hidden;box-shadow:0 4px 12px var(--shadow)}
-.top-av-btn img{width:100%;height:100%;object-fit:cover;display:block}
-.top-av-fb{font-size:20px;line-height:1;color:var(--ink)}
-.acc-av-box{display:flex;align-items:center;gap:12px;background:var(--card-alt);border:1px solid var(--border);border-radius:14px;padding:10px 12px;margin-top:10px}
-.acc-av-prev{width:54px;height:54px;border-radius:50%;background:var(--surface-3);border:2px solid var(--accent-hi);display:grid;place-items:center;overflow:hidden;flex:none;font-size:24px}
-.acc-av-prev img{width:100%;height:100%;object-fit:cover;display:block}
-
-
-.mode-toggle-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.mode-opt-btn{display:flex;align-items:center;justify-content:center;gap:6px;padding:10px 12px;border-radius:12px;background:var(--card-alt);border:1px solid var(--border);color:var(--ink);font-size:13px;font-weight:700}
-.mode-opt-btn.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent-hi)}
-.palette-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:10px;width:100%;max-width:100%;min-width:0}
-.palette-card{display:flex;align-items:center;gap:8px;padding:10px;border-radius:14px;background:var(--card-alt);border:1.5px solid var(--border);color:var(--ink);text-align:left;font-weight:600;min-width:0;max-width:100%;overflow:hidden}
-.palette-card.active{border-color:var(--accent-hi);background:var(--surface-3)}
-.palette-swatches{display:flex;align-items:center;flex:none}
-.palette-dot{width:18px;height:18px;border-radius:50%;border:2px solid var(--card)}
-.palette-dot+.palette-dot{margin-left:-6px}
-.palette-meta{min-width:0;flex:1}
-.palette-name{font-size:13px;font-weight:700;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.palette-vibe{font-size:11px;color:var(--muted);font-weight:500;line-height:1.2;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-
-/* ---------- Center Roast / Reminder Modal Popup ---------- */
-.roast-backdrop{position:fixed;inset:0;background:#000b;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);z-index:1100;display:none;align-items:center;justify-content:center;padding:20px}
+/* ---------- Center Roast / Budget Modal Popup ---------- */
+.roast-backdrop{position:fixed;inset:0;background:var(--backdrop);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);z-index:1100;display:none;align-items:center;justify-content:center;padding:20px}
 .roast-backdrop.show{display:flex}
-.roast-toast{position:relative;width:min(100%,420px);background:#172d49;border:1.5px solid #ff7b7b99;border-radius:24px;padding:22px 20px 20px;box-shadow:0 20px 46px #000d;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;animation:roastPopIn .2s cubic-bezier(.22,1,.36,1)}
+.roast-toast{position:relative;width:min(100%,410px);background:var(--card);border:1.5px solid color-mix(in srgb,var(--danger-hi) 65%,transparent);border-radius:24px;padding:22px 20px 18px;box-shadow:0 20px 46px var(--shadow);display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;animation:roastPopIn .2s cubic-bezier(.22,1,.36,1)}
 @keyframes roastPopIn{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
-.roast-toast.tone-care{border-color:#6ee79a99;background:#132f35}
-.roast-toast.tone-hype{border-color:#6fb0ffaa;background:#142d4c}
-.roast-ico{width:54px;height:54px;border-radius:50%;background:#ffffff12;display:grid;place-items:center;font-size:30px;line-height:1}
+.roast-toast.tone-care{border-color:color-mix(in srgb,var(--ok) 65%,transparent)}
+.roast-toast.tone-hype{border-color:color-mix(in srgb,var(--accent-hi) 70%,transparent)}
+.roast-toast.tone-warn{border-color:color-mix(in srgb,var(--warn) 75%,transparent)}
+.roast-ico{width:54px;height:54px;border-radius:50%;background:var(--card-alt);display:grid;place-items:center;font-size:30px;line-height:1}
 .roast-body{width:100%}
-.roast-tag{font-size:11px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:#ff9b9b;margin-bottom:6px}
-.roast-toast.tone-care .roast-tag{color:#6ee79a}
-.roast-toast.tone-hype .roast-tag{color:#6fb0ff}
-.roast-msg{font-size:16px;font-weight:600;color:#fff;line-height:1.5}
-.roast-close-btn{width:100%;margin-top:4px;padding:12px 18px;border-radius:14px;background:#2f80ed;color:#fff;font-size:15px;font-weight:700}
-.roast-toast.tone-care .roast-close-btn{background:#247a57}
-.roast-toast.tone-hype .roast-close-btn{background:#2f80ed}
+.roast-tag{font-size:11px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:var(--danger-hi);margin-bottom:6px}
+.roast-toast.tone-care .roast-tag{color:var(--ok)}
+.roast-toast.tone-hype .roast-tag{color:var(--accent-hi)}
+.roast-toast.tone-warn .roast-tag{color:var(--warn)}
+.roast-msg{font-size:15.5px;font-weight:600;color:var(--ink);line-height:1.5}
+.roast-close-btn{width:100%;margin-top:4px;padding:12px 18px;border-radius:14px;background:var(--accent);color:var(--accent-ink);font-size:15px;font-weight:700}
+.roast-toast.tone-care .roast-close-btn{background:var(--ok);color:#fff}
 </style>
 </head>
 <body>
@@ -328,14 +424,65 @@ input,select{width:100%;margin:7px 0;padding:13px;border:1px solid var(--border)
     <span id="top-av-fb" class="top-av-fb">😎</span>
   </button>
 </div>
-<div class="box">Đã chi hôm nay<br><b id="t">0 đ</b><div id="m" class="small"></div></div>
-<div class="tabs">
-  <button id="tl" class="on">Chi tiêu</button>
-  <button id="ts">Thống kê</button>
-  <button id="tb">Tài khoản</button>
-</div>
+
+<section class="hero" aria-label="Tổng quan chi tiêu">
+  <div class="hero-top">
+    <span class="hero-lbl">Đã chi hôm nay</span>
+    <span class="hero-month-pill" id="hero-m-pill">Tháng 12/2026</span>
+  </div>
+  <div class="hero-main" id="t">0 đ</div>
+  <div class="hero-grid">
+    <div class="hero-stat">
+      <div class="hs-l">Tháng này</div>
+      <div class="hs-v" id="m-val">0 đ</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hs-l">Dự chi còn</div>
+      <div class="hs-v" id="p-val">0 đ</div>
+    </div>
+    <div class="hero-stat is-accent">
+      <div class="hs-l">Dự phóng</div>
+      <div class="hs-v" id="f-val">0 đ</div>
+    </div>
+  </div>
+  <div class="hero-bwrap" id="hero-bwrap" hidden>
+    <div class="hero-brow">
+      <span id="hero-blbl">Ngân sách tháng</span>
+      <b id="hero-bpct">0%</b>
+    </div>
+    <div class="prog-track">
+      <div class="prog-fill" id="hero-bfill" style="width:0%"></div>
+      <div class="prog-plan" id="hero-bplan" style="left:0%;width:0%"></div>
+    </div>
+  </div>
+</section>
+
 <main id="a"></main>
-<button class="plus" id="o" aria-label="Thêm khoản chi">+</button>
+
+<nav class="bnav" aria-label="Điều hướng chính">
+  <button type="button" id="tl" class="bnav-btn on">
+    <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
+    <span>Chi tiêu</span>
+  </button>
+  <button type="button" id="tp" class="bnav-btn">
+    <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+    <span>Dự kiến</span>
+    <span id="tp-badge" class="bnav-badge" hidden>0</span>
+  </button>
+  <div class="bnav-add-wrap">
+    <button type="button" id="o" class="bnav-add" aria-label="Thêm khoản chi">
+      <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+    </button>
+  </div>
+  <button type="button" id="ts" class="bnav-btn">
+    <svg viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+    <span>Thống kê</span>
+  </button>
+  <button type="button" id="tb" class="bnav-btn">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    <span>Cài đặt</span>
+  </button>
+</nav>
 
 <!-- Day Gallery Modal -->
 <dialog id="dg">
@@ -366,6 +513,8 @@ input,select{width:100%;margin:7px 0;padding:13px;border:1px solid var(--border)
     </div>
     <div id="no-pv" class="ef-no-photo">Chưa có ảnh đính kèm</div>
   </div>
+
+  <div id="ef-plan-banner" class="ef-plan-banner" hidden></div>
 
   <div class="ef-amt-card">
     <span class="ef-minus">-</span>
@@ -422,6 +571,61 @@ input,select{width:100%;margin:7px 0;padding:13px;border:1px solid var(--border)
   </div>
 </dialog>
 
+<!-- Planned Expense Add/Edit Modal -->
+<dialog id="pmgr">
+  <div class="cat-mgr-top">
+    <b id="pmgr-title">Thêm khoản dự chi</b>
+    <button type="button" id="pmgr-close" style="padding:7px 12px;font-size:13px">Đóng</button>
+  </div>
+  <label class="field-lbl" for="pl-title">Tên khoản sắp chi</label>
+  <input id="pl-title" placeholder="VD: Tiền nhà, Điện nước, Mua giày..." maxlength="60">
+  <label class="field-lbl" for="pl-amt">Số tiền dự kiến (đ)</label>
+  <input id="pl-amt" inputmode="numeric" placeholder="0">
+  <div class="quick-chips" id="pl-quick">
+    <button type="button" data-q="100000">100k</button>
+    <button type="button" data-q="300000">300k</button>
+    <button type="button" data-q="500000">500k</button>
+    <button type="button" data-q="1000000">1tr</button>
+    <button type="button" data-q="3000000">3tr</button>
+  </div>
+  <label class="field-lbl" for="pl-cat">Hạng mục</label>
+  <select id="pl-cat"></select>
+  <label class="field-lbl" for="pl-due">Ngày dự kiến (không bắt buộc)</label>
+  <input id="pl-due" type="date">
+  <label class="toggle-row">
+    <span style="font-size:13.5px;font-weight:700">🔁 Lặp lại hàng tháng</span>
+    <input id="pl-rec" type="checkbox">
+  </label>
+  <div class="row">
+    <button type="button" id="pl-cancel">Hủy</button>
+    <button type="button" id="pl-save" class="save">Lưu dự chi</button>
+  </div>
+</dialog>
+
+<!-- Budget Setup Modal -->
+<dialog id="bmgr">
+  <div class="cat-mgr-top">
+    <b>Hạn mức ngân sách</b>
+    <button type="button" id="bmgr-close" style="padding:7px 12px;font-size:13px">Đóng</button>
+  </div>
+  <label class="field-lbl" for="bud-month-inp">Hạn mức tổng mỗi tháng (đ)</label>
+  <input id="bud-month-inp" inputmode="numeric" placeholder="Để trống nếu không giới hạn">
+  <div class="quick-chips" id="bud-quick">
+    <button type="button" data-q="3000000">3tr</button>
+    <button type="button" data-q="5000000">5tr</button>
+    <button type="button" data-q="8000000">8tr</button>
+    <button type="button" data-q="10000000">10tr</button>
+    <button type="button" data-q="15000000">15tr</button>
+    <button type="button" data-q="0">Bỏ hạn mức</button>
+  </div>
+  <label class="field-lbl">Hạn mức theo hạng mục (tùy chọn)</label>
+  <div class="bmgr-cat-list" id="bmgr-cat-list"></div>
+  <div class="row" style="margin-top:12px">
+    <button type="button" id="bmgr-cancel">Hủy</button>
+    <button type="button" id="bmgr-save" class="save">Lưu ngân sách</button>
+  </div>
+</dialog>
+
 <!-- Category Manager Modal -->
 <dialog id="cmgr">
   <div class="cat-mgr-top">
@@ -452,7 +656,7 @@ input,select{width:100%;margin:7px 0;padding:13px;border:1px solid var(--border)
       <span id="acc-av-fb">😎</span>
     </div>
     <div style="flex:1;min-width:0">
-      <div class="small" style="margin-bottom:6px">Ảnh đại diện (avatar)</div>
+      <div class="small" style="margin-bottom:6px">Ảnh đại diện</div>
       <div class="row" style="margin:0">
         <button type="button" id="acc-av-pick" class="on" style="padding:8px 12px;font-size:12px">Đổi avatar</button>
         <button type="button" id="acc-av-rm" style="padding:8px 12px;font-size:12px">Xóa ảnh</button>
@@ -527,6 +731,24 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const mo = n => Math.round(n).toLocaleString("vi-VN") + " đ";
 const numFmt = n => Math.round(n).toLocaleString("vi-VN");
+const parseMoneyInput = s => {
+  const digits = String(s || "").replace(/[^\d]/g, "");
+  return digits ? Number(digits) : 0;
+};
+const bindLiveMoneyFormat = el => {
+  el.addEventListener("input", () => {
+    const v = parseMoneyInput(el.value);
+    el.value = v > 0 ? numFmt(v) : "";
+  });
+};
+const shortMoney = v => {
+  if (!v) return "0 đ";
+  const abs = Math.abs(v);
+  const sign = v < 0 ? "-" : "";
+  if (abs >= 1000000) return sign + (abs / 1000000).toFixed(abs % 1000000 === 0 ? 0 : 1).replace(".", ",") + "tr";
+  if (abs >= 1000) return sign + Math.round(abs / 1000).toLocaleString("vi-VN") + "k";
+  return sign + Math.round(abs).toLocaleString("vi-VN") + " đ";
+};
 const pad = n => String(n).padStart(2, "0");
 const today = () => { const z = new Date(); return `${z.getFullYear()}-${pad(z.getMonth()+1)}-${pad(z.getDate())}`; };
 const WEEKDAYS = ["Chủ Nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"];
@@ -549,6 +771,9 @@ const ICON_CHOICES = [
   "🎮","🎬","🎵","🎁","💐","🐾","👶","💼","💰","🏦","📈","🔧","🧹","🧳","🌞","📌"
 ];
 const CAT_STORAGE_KEY = "chitieu_cats_v1";
+const PLANNED_STORAGE_KEY = "chitieu_planned_v1";
+const PLANNED_SKIP_KEY = "chitieu_planned_skip_v1";
+const BUDGET_STORAGE_KEY = "chitieu_budgets_v1";
 
 /* ---------- Smart Category Roast Engine (20 phrases per group) ---------- */
 const ROAST_BANK = {
@@ -902,89 +1127,82 @@ function showRoastFeedback(catName, amount, noteText) {
   $("roast-backdrop").classList.add("show");
 }
 
+function showCustomPopup({ icon, tag, msg, tone }) {
+  clearTimeout(roastTimer);
+  roastTimer = null;
+  const toast = $("roast-toast");
+  toast.className = "roast-toast";
+  if (tone === "care") toast.classList.add("tone-care");
+  else if (tone === "hype") toast.classList.add("tone-hype");
+  else if (tone === "warn") toast.classList.add("tone-warn");
+  $("roast-ico").textContent = icon || "🚨";
+  $("roast-tag").textContent = tag || "Cảnh báo ngân sách";
+  $("roast-msg").textContent = msg;
+  $("roast-backdrop").classList.add("show");
+}
 
 const THEME_MODE_KEY = "chitieu_theme_mode_v1";
 const THEME_PALETTE_KEY = "chitieu_theme_palette_v1";
 const THEME_PALETTES = [
   {
-    id: "ocean",
-    name: "Xanh Đại Dương",
-    vibe: "Mát mắt, quen thuộc",
+    id: "ocean", name: "Xanh Đại Dương", short: "Đại dương",
     accent: "#2f80ed", accentHi: "#6fb0ff",
-    dark: { bg: "#071426", card: "#10243d", cardAlt: "#162f4e", surface: "#193657", surface2: "#1b3656", surface3: "#1e3f68", deep: "#0b1b30", deep2: "#0f223a", ringEmpty: "#183152", ringEmptyInk: "#587394" },
-    light: { bg: "#f0f6ff", card: "#ffffff", cardAlt: "#e7f0fc", surface: "#dbeafe", surface2: "#e2ecfa", surface3: "#cfe0f7", deep: "#e6effc", deep2: "#dce8f8", ringEmpty: "#e2ebf7", ringEmptyInk: "#64748b" }
+    dark: { bg: "#071426", card: "#10243d", cardAlt: "#162f4e", surface: "#193657", surface2: "#1b3656", surface3: "#1e3f68", deep: "#0b1b30", deep2: "#0f223a", ringEmpty: "#183152", ringEmptyInk: "#587394", navBg: "rgba(16,36,61,.88)" },
+    light: { bg: "#f0f6ff", card: "#ffffff", cardAlt: "#eef4fc", surface: "#dbeafe", surface2: "#e6effc", surface3: "#cfe0f7", deep: "#e6effc", deep2: "#dce8f8", ringEmpty: "#e2ebf7", ringEmptyInk: "#64748b", navBg: "rgba(255,255,255,.90)" }
   },
   {
-    id: "mint",
-    name: "Ngọc Bích Mint",
-    vibe: "Tươi tỉnh, nhẹ đầu",
+    id: "mint", name: "Ngọc Bích Mint", short: "Mint",
     accent: "#059669", accentHi: "#34d399",
-    dark: { bg: "#061916", card: "#0d2b26", cardAlt: "#133b34", surface: "#16463e", surface2: "#194d44", surface3: "#1d594e", deep: "#08201c", deep2: "#0b2722", ringEmpty: "#133831", ringEmptyInk: "#4f857b" },
-    light: { bg: "#ecfdf5", card: "#ffffff", cardAlt: "#dff9ee", surface: "#cff5e5", surface2: "#d8f7ea", surface3: "#bcefd9", deep: "#e2f8ee", deep2: "#d6f4e7", ringEmpty: "#dcf4e9", ringEmptyInk: "#4b7766" }
+    dark: { bg: "#061916", card: "#0d2b26", cardAlt: "#133b34", surface: "#16463e", surface2: "#194d44", surface3: "#1d594e", deep: "#08201c", deep2: "#0b2722", ringEmpty: "#133831", ringEmptyInk: "#4f857b", navBg: "rgba(13,43,38,.88)" },
+    light: { bg: "#ecfdf5", card: "#ffffff", cardAlt: "#e6faf1", surface: "#cff5e5", surface2: "#ddf8ec", surface3: "#bcefd9", deep: "#e2f8ee", deep2: "#d6f4e7", ringEmpty: "#dcf4e9", ringEmptyInk: "#4b7766", navBg: "rgba(255,255,255,.90)" }
   },
   {
-    id: "taro",
-    name: "Tím Khoai Môn",
-    vibe: "Mộng mơ, chill nghệ",
+    id: "taro", name: "Tím Khoai Môn", short: "Khoai môn",
     accent: "#9333ea", accentHi: "#c084fc",
-    dark: { bg: "#11081d", card: "#201036", cardAlt: "#2b1647", surface: "#351c57", surface2: "#391e5e", surface3: "#43246e", deep: "#170b28", deep2: "#1c0e30", ringEmpty: "#2b1745", ringEmptyInk: "#7e659e" },
-    light: { bg: "#faf5ff", card: "#ffffff", cardAlt: "#f3e8ff", surface: "#e9d5ff", surface2: "#efe0ff", surface3: "#dec2ff", deep: "#f5ecff", deep2: "#ede0ff", ringEmpty: "#efe4fc", ringEmptyInk: "#6b5485" }
+    dark: { bg: "#11081d", card: "#201036", cardAlt: "#2b1647", surface: "#351c57", surface2: "#391e5e", surface3: "#43246e", deep: "#170b28", deep2: "#1c0e30", ringEmpty: "#2b1745", ringEmptyInk: "#7e659e", navBg: "rgba(32,16,54,.88)" },
+    light: { bg: "#faf5ff", card: "#ffffff", cardAlt: "#f5ecff", surface: "#e9d5ff", surface2: "#f0e3ff", surface3: "#dec2ff", deep: "#f5ecff", deep2: "#ede0ff", ringEmpty: "#efe4fc", ringEmptyInk: "#6b5485", navBg: "rgba(255,255,255,.90)" }
   },
   {
-    id: "peach-rose",
-    name: "Hồng Đào",
-    vibe: "Ngọt ngào, dễ thương",
+    id: "peach-rose", name: "Hồng Đào", short: "Hồng đào",
     accent: "#db2777", accentHi: "#f472b6",
-    dark: { bg: "#1d0814", card: "#320f23", cardAlt: "#431530", surface: "#521a3b", surface2: "#591d40", surface3: "#66224a", deep: "#250a1a", deep2: "#2c0d20", ringEmpty: "#42152f", ringEmptyInk: "#9c5e82" },
-    light: { bg: "#fdf2f8", card: "#ffffff", cardAlt: "#fce7f3", surface: "#fbcfe8", surface2: "#fdd8ee", surface3: "#f9bddf", deep: "#fef0f8", deep2: "#fbe3f1", ringEmpty: "#fce5f2", ringEmptyInk: "#854f6e" }
+    dark: { bg: "#1d0814", card: "#320f23", cardAlt: "#431530", surface: "#521a3b", surface2: "#591d40", surface3: "#66224a", deep: "#250a1a", deep2: "#2c0d20", ringEmpty: "#42152f", ringEmptyInk: "#9c5e82", navBg: "rgba(50,15,35,.88)" },
+    light: { bg: "#fdf2f8", card: "#ffffff", cardAlt: "#fcebf5", surface: "#fbcfe8", surface2: "#fdddf0", surface3: "#f9bddf", deep: "#fef0f8", deep2: "#fbe3f1", ringEmpty: "#fce5f2", ringEmptyInk: "#854f6e", navBg: "rgba(255,255,255,.90)" }
   },
   {
-    id: "sunset",
-    name: "Cam Hoàng Hôn",
-    vibe: "Ấm áp, năng lượng",
+    id: "sunset", name: "Cam Hoàng Hôn", short: "Hoàng hôn",
     accent: "#ea580c", accentHi: "#fb923c",
-    dark: { bg: "#1c0f06", card: "#30190b", cardAlt: "#402210", surface: "#4f2a14", surface2: "#572e16", surface3: "#64361a", deep: "#241308", deep2: "#2a160a", ringEmpty: "#3f2211", ringEmptyInk: "#9c7054" },
-    light: { bg: "#fff7ed", card: "#ffffff", cardAlt: "#ffedd5", surface: "#fed7aa", surface2: "#ffe1be", surface3: "#fdc78d", deep: "#fff2e4", deep2: "#ffe8d1", ringEmpty: "#ffebd6", ringEmptyInk: "#855e43" }
+    dark: { bg: "#1c0f06", card: "#30190b", cardAlt: "#402210", surface: "#4f2a14", surface2: "#572e16", surface3: "#64361a", deep: "#241308", deep2: "#2a160a", ringEmpty: "#3f2211", ringEmptyInk: "#9c7054", navBg: "rgba(48,25,11,.88)" },
+    light: { bg: "#fff7ed", card: "#ffffff", cardAlt: "#fff0de", surface: "#fed7aa", surface2: "#ffe5c7", surface3: "#fdc78d", deep: "#fff2e4", deep2: "#ffe8d1", ringEmpty: "#ffebd6", ringEmptyInk: "#855e43", navBg: "rgba(255,255,255,.90)" }
   },
   {
-    id: "honey",
-    name: "Vàng Mật Ong",
-    vibe: "Sáng sủa, vui tươi",
+    id: "honey", name: "Vàng Mật Ong", short: "Mật ong",
     accent: "#ca8a04", accentHi: "#facc15",
-    dark: { bg: "#191505", card: "#2c2409", cardAlt: "#3b310d", surface: "#493c11", surface2: "#504213", surface3: "#5c4c17", deep: "#201a06", deep2: "#261f08", ringEmpty: "#3a300d", ringEmptyInk: "#968548" },
-    light: { bg: "#fefce8", card: "#ffffff", cardAlt: "#fef9c3", surface: "#fef08a", surface2: "#fef4a6", surface3: "#fde668", deep: "#fefbe0", deep2: "#fef6c4", ringEmpty: "#fcf6c5", ringEmptyInk: "#7d6d2d" }
+    dark: { bg: "#191505", card: "#2c2409", cardAlt: "#3b310d", surface: "#493c11", surface2: "#504213", surface3: "#5c4c17", deep: "#201a06", deep2: "#261f08", ringEmpty: "#3a300d", ringEmptyInk: "#968548", navBg: "rgba(44,36,9,.88)" },
+    light: { bg: "#fefce8", card: "#ffffff", cardAlt: "#fef9d0", surface: "#fef08a", surface2: "#fef5b3", surface3: "#fde668", deep: "#fefbe0", deep2: "#fef6c4", ringEmpty: "#fcf6c5", ringEmptyInk: "#7d6d2d", navBg: "rgba(255,255,255,.90)" }
   },
   {
-    id: "wine",
-    name: "Đỏ Rượu Vang",
-    vibe: "Cá tính, nổi bật",
+    id: "wine", name: "Đỏ Rượu Vang", short: "Rượu vang",
     accent: "#dc2626", accentHi: "#f87171",
-    dark: { bg: "#1d080a", card: "#330e12", cardAlt: "#441318", surface: "#54181e", surface2: "#5c1a21", surface3: "#6b1f27", deep: "#260a0d", deep2: "#2c0c10", ringEmpty: "#421318", ringEmptyInk: "#9e5c63" },
-    light: { bg: "#fef2f2", card: "#ffffff", cardAlt: "#fee2e2", surface: "#fecaca", surface2: "#fed5d5", surface3: "#fcb5b5", deep: "#fff0f0", deep2: "#fee2e2", ringEmpty: "#fde2e2", ringEmptyInk: "#854c4c" }
+    dark: { bg: "#1d080a", card: "#330e12", cardAlt: "#441318", surface: "#54181e", surface2: "#5c1a21", surface3: "#6b1f27", deep: "#260a0d", deep2: "#2c0c10", ringEmpty: "#421318", ringEmptyInk: "#9e5c63", navBg: "rgba(51,14,18,.88)" },
+    light: { bg: "#fef2f2", card: "#ffffff", cardAlt: "#fee8e8", surface: "#fecaca", surface2: "#fedada", surface3: "#fcb5b5", deep: "#fff0f0", deep2: "#fee2e2", ringEmpty: "#fde2e2", ringEmptyInk: "#854c4c", navBg: "rgba(255,255,255,.90)" }
   },
   {
-    id: "forest",
-    name: "Xanh Rừng Sâu",
-    vibe: "Điềm tĩnh, thư giãn",
+    id: "forest", name: "Xanh Rừng Sâu", short: "Rừng sâu",
     accent: "#16a34a", accentHi: "#4ade80",
-    dark: { bg: "#08180e", card: "#102b1a", cardAlt: "#163b24", surface: "#1b482c", surface2: "#1e4f30", surface3: "#245c39", deep: "#0b2013", deep2: "#0e2617", ringEmpty: "#163923", ringEmptyInk: "#528564" },
-    light: { bg: "#f0fdf4", card: "#ffffff", cardAlt: "#dcfce7", surface: "#bbf7d0", surface2: "#c9fad9", surface3: "#a3f0be", deep: "#ebfcf1", deep2: "#dcfce7", ringEmpty: "#dcf8e5", ringEmptyInk: "#4b785a" }
+    dark: { bg: "#08180e", card: "#102b1a", cardAlt: "#163b24", surface: "#1b482c", surface2: "#1e4f30", surface3: "#245c39", deep: "#0b2013", deep2: "#0e2617", ringEmpty: "#163923", ringEmptyInk: "#528564", navBg: "rgba(16,43,26,.88)" },
+    light: { bg: "#f0fdf4", card: "#ffffff", cardAlt: "#e4fceb", surface: "#bbf7d0", surface2: "#d1fbe0", surface3: "#a3f0be", deep: "#ebfcf1", deep2: "#dcfce7", ringEmpty: "#dcf8e5", ringEmptyInk: "#4b785a", navBg: "rgba(255,255,255,.90)" }
   },
   {
-    id: "glacier",
-    name: "Xanh Băng Giá",
-    vibe: "Trong trẻo, hiện đại",
+    id: "glacier", name: "Xanh Băng Giá", short: "Băng giá",
     accent: "#0891b2", accentHi: "#22d3ee",
-    dark: { bg: "#06181e", card: "#0c2933", cardAlt: "#113846", surface: "#154454", surface2: "#184b5d", surface3: "#1c576c", deep: "#081f27", deep2: "#0b252e", ringEmpty: "#113644", ringEmptyInk: "#4d8094" },
-    light: { bg: "#ecfeff", card: "#ffffff", cardAlt: "#cffafe", surface: "#a5f3fc", surface2: "#b9f6fd", surface3: "#87eaf6", deep: "#e5fcff", deep2: "#d4f9fe", ringEmpty: "#d5f7fc", ringEmptyInk: "#46757d" }
+    dark: { bg: "#06181e", card: "#0c2933", cardAlt: "#113846", surface: "#154454", surface2: "#184b5d", surface3: "#1c576c", deep: "#081f27", deep2: "#0b252e", ringEmpty: "#113644", ringEmptyInk: "#4d8094", navBg: "rgba(12,41,51,.88)" },
+    light: { bg: "#ecfeff", card: "#ffffff", cardAlt: "#daf9fd", surface: "#a5f3fc", surface2: "#c2f7fd", surface3: "#87eaf6", deep: "#e5fcff", deep2: "#d4f9fe", ringEmpty: "#d5f7fc", ringEmptyInk: "#46757d", navBg: "rgba(255,255,255,.90)" }
   },
   {
-    id: "charcoal",
-    name: "Than Chì Tối Giản",
-    vibe: "Trung tính, sang xịn",
+    id: "charcoal", name: "Than Chì Tối Giản", short: "Than chì",
     accent: "#64748b", accentHi: "#cbd5e1",
-    dark: { bg: "#101114", card: "#1a1c21", cardAlt: "#23262d", surface: "#2b2f38", surface2: "#2f333d", surface3: "#373c47", deep: "#14161a", deep2: "#17191e", ringEmpty: "#23262e", ringEmptyInk: "#767d8c" },
-    light: { bg: "#f4f5f7", card: "#ffffff", cardAlt: "#e9ecf0", surface: "#dce1e7", surface2: "#e3e7ec", surface3: "#cfd6df", deep: "#eef0f3", deep2: "#e5e8ed", ringEmpty: "#e4e8ee", ringEmptyInk: "#5b6370" }
+    dark: { bg: "#101114", card: "#1a1c21", cardAlt: "#23262d", surface: "#2b2f38", surface2: "#2f333d", surface3: "#373c47", deep: "#14161a", deep2: "#17191e", ringEmpty: "#23262e", ringEmptyInk: "#767d8c", navBg: "rgba(26,28,33,.90)" },
+    light: { bg: "#f4f5f7", card: "#ffffff", cardAlt: "#eceff3", surface: "#dce1e7", surface2: "#e5e9ee", surface3: "#cfd6df", deep: "#eef0f3", deep2: "#e5e8ed", ringEmpty: "#e4e8ee", ringEmptyInk: "#5b6370", navBg: "rgba(255,255,255,.90)" }
   }
 ];
 
@@ -1008,24 +1226,24 @@ function applyTheme() {
   const isLight = themeMode === "light";
   document.body.classList.toggle("theme-light", isLight);
   const tokens = isLight ? pal.light : pal.dark;
-  const rootStyle = document.documentElement.style;
-  rootStyle.setProperty("--bg", tokens.bg);
-  rootStyle.setProperty("--card", tokens.card);
-  rootStyle.setProperty("--card-alt", tokens.cardAlt);
-  rootStyle.setProperty("--surface", tokens.surface);
-  rootStyle.setProperty("--surface-2", tokens.surface2);
-  rootStyle.setProperty("--surface-3", tokens.surface3);
-  rootStyle.setProperty("--deep", tokens.deep);
-  rootStyle.setProperty("--deep-2", tokens.deep2);
-  rootStyle.setProperty("--ring-empty", tokens.ringEmpty);
-  rootStyle.setProperty("--ring-empty-ink", tokens.ringEmptyInk);
-  rootStyle.setProperty("--accent", pal.accent);
-  rootStyle.setProperty("--accent-hi", isLight ? pal.accent : pal.accentHi);
+  const rs = document.documentElement.style;
+  rs.setProperty("--bg", tokens.bg);
+  rs.setProperty("--card", tokens.card);
+  rs.setProperty("--card-alt", tokens.cardAlt);
+  rs.setProperty("--surface", tokens.surface);
+  rs.setProperty("--surface-2", tokens.surface2);
+  rs.setProperty("--surface-3", tokens.surface3);
+  rs.setProperty("--deep", tokens.deep);
+  rs.setProperty("--deep-2", tokens.deep2);
+  rs.setProperty("--ring-empty", tokens.ringEmpty);
+  rs.setProperty("--ring-empty-ink", tokens.ringEmptyInk);
+  rs.setProperty("--nav-bg", tokens.navBg);
+  rs.setProperty("--accent", pal.accent);
+  rs.setProperty("--accent-hi", isLight ? pal.accent : pal.accentHi);
   const metaTheme = document.querySelector('meta[name="theme-color"]');
   if (metaTheme) metaTheme.setAttribute("content", tokens.bg);
   if (tab === "s") requestAnimationFrame(() => render());
 }
-
 function setThemeMode(mode) {
   if (mode !== "light" && mode !== "dark") return;
   themeMode = mode;
@@ -1033,7 +1251,6 @@ function setThemeMode(mode) {
   applyTheme();
   if (tab === "b") render();
 }
-
 function setThemePalette(id) {
   if (!THEME_PALETTES.some(p => p.id === id)) return;
   themePaletteId = id;
@@ -1056,7 +1273,7 @@ const getAll = () => wrap(store("readonly").getAll());
 const put = r => wrap(store("readwrite").put(r));
 const remove = id => wrap(store("readwrite").delete(id));
 
-/* ---------- Categories State & Helpers ---------- */
+/* ---------- Categories, Profile, Planned & Budgets ---------- */
 function loadCats() {
   try {
     const raw = JSON.parse(localStorage.getItem(CAT_STORAGE_KEY));
@@ -1069,23 +1286,100 @@ function loadCats() {
   } catch {}
   return DEFAULT_CATS.map(c => ({ ...c }));
 }
+function loadBudgets() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(BUDGET_STORAGE_KEY));
+    if (raw && typeof raw === "object") {
+      return {
+        defaultMonthly: Number(raw.defaultMonthly) > 0 ? Math.round(Number(raw.defaultMonthly)) : 0,
+        categories: (raw.categories && typeof raw.categories === "object") ? raw.categories : {}
+      };
+    }
+  } catch {}
+  return { defaultMonthly: 0, categories: {} };
+}
+function loadPlanned() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(PLANNED_STORAGE_KEY));
+    if (Array.isArray(raw)) return raw;
+  } catch {}
+  return [];
+}
+function loadSkippedRecurring() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(PLANNED_SKIP_KEY));
+    if (raw && typeof raw === "object") return raw;
+  } catch {}
+  return {};
+}
+
+let budgets = loadBudgets();
+let planned = loadPlanned();
+let skippedRecurring = loadSkippedRecurring();
+
+function persistBudgets() {
+  try { localStorage.setItem(BUDGET_STORAGE_KEY, JSON.stringify(budgets)); } catch {}
+}
+function persistPlanned() {
+  try { localStorage.setItem(PLANNED_STORAGE_KEY, JSON.stringify(planned)); } catch {}
+  try { localStorage.setItem(PLANNED_SKIP_KEY, JSON.stringify(skippedRecurring)); } catch {}
+}
+
+function ensureRecurringForMonth(monthKey) {
+  const seriesMap = new Map();
+  planned.forEach(item => {
+    if (item.recurring && item.seriesId) {
+      const prev = seriesMap.get(item.seriesId);
+      if (!prev || item.month > prev.month) seriesMap.set(item.seriesId, item);
+    }
+  });
+  let changed = false;
+  seriesMap.forEach((tmpl, seriesId) => {
+    if (monthKey <= tmpl.month) return;
+    const skipKey = `${seriesId}_${monthKey}`;
+    if (skippedRecurring[skipKey]) return;
+    const exists = planned.some(x => x.seriesId === seriesId && x.month === monthKey);
+    if (exists) return;
+    let newDue = "";
+    if (tmpl.dueDate) {
+      const dayNum = Number(tmpl.dueDate.split("-")[2]) || 1;
+      const [y, m] = monthKey.split("-").map(Number);
+      const maxD = new Date(y, m, 0).getDate();
+      newDue = `${y}-${pad(m)}-${pad(Math.min(dayNum, maxD))}`;
+    }
+    planned.push({
+      id: "pl_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+      seriesId,
+      title: tmpl.title,
+      amount: tmpl.amount,
+      category: tmpl.category,
+      month: monthKey,
+      dueDate: newDue,
+      recurring: true,
+      status: "pending",
+      actualAmount: null,
+      linkedExpenseId: null,
+      ts: Date.now()
+    });
+    changed = true;
+  });
+  if (changed) persistPlanned();
+}
+
+function getMonthPlanned(monthKey) {
+  ensureRecurringForMonth(monthKey);
+  return planned.filter(x => x.month === monthKey);
+}
+
 const USER_STORAGE_KEY = "chitieu_username_v1";
 const AVATAR_STORAGE_KEY = "chitieu_avatar_v1";
 function loadUserName() {
-  try {
-    const v = localStorage.getItem(USER_STORAGE_KEY);
-    return typeof v === "string" ? v.trim() : "";
-  } catch {
-    return "";
-  }
+  try { const v = localStorage.getItem(USER_STORAGE_KEY); return typeof v === "string" ? v.trim() : ""; }
+  catch { return ""; }
 }
 function loadAvatar() {
-  try {
-    const v = localStorage.getItem(AVATAR_STORAGE_KEY);
-    return typeof v === "string" && v.startsWith("data:image/") ? v : "";
-  } catch {
-    return "";
-  }
+  try { const v = localStorage.getItem(AVATAR_STORAGE_KEY); return typeof v === "string" && v.startsWith("data:image/") ? v : ""; }
+  catch { return ""; }
 }
 let userName = loadUserName();
 let userAvatar = loadAvatar();
@@ -1123,13 +1417,10 @@ async function fileToAvatarDataUrl(file) {
   const bmp = await createImageBitmap(file);
   const size = 256;
   const cv = document.createElement("canvas");
-  cv.width = size;
-  cv.height = size;
+  cv.width = size; cv.height = size;
   const ctx = cv.getContext("2d");
   const side = Math.min(bmp.width, bmp.height);
-  const sx = (bmp.width - side) / 2;
-  const sy = (bmp.height - side) / 2;
-  ctx.drawImage(bmp, sx, sy, side, side, 0, 0, size, size);
+  ctx.drawImage(bmp, (bmp.width - side) / 2, (bmp.height - side) / 2, side, side, 0, 0, size, size);
   return cv.toDataURL("image/jpeg", 0.82);
 }
 function saveUserName(val) {
@@ -1170,9 +1461,7 @@ function rebuildCategorySelect(selectedName) {
   const sel = $("ct");
   const currentVal = selectedName || (sel.value && sel.value !== ADD_CAT_VAL ? sel.value : "") || (cats[0] && cats[0].name) || "Linh tinh";
   const allNames = cats.map(c => c.name);
-  if (currentVal && !allNames.includes(currentVal)) {
-    allNames.unshift(currentVal);
-  }
+  if (currentVal && !allNames.includes(currentVal)) allNames.unshift(currentVal);
   const opts = allNames.map(name => `<option value="${esc(name)}">${esc(formatCatDisplay(name))}</option>`);
   opts.push(`<option value="${ADD_CAT_VAL}">➕ Thêm</option>`);
   sel.innerHTML = opts.join("");
@@ -1190,6 +1479,8 @@ function persistCats() {
 /* ---------- State ---------- */
 let list = [], tab = "l", cur = today().slice(0, 7), urls = [], dgUrls = [], pvUrl = null, viUrl = null;
 let E = null, PH = null, V = null, activeDay = null, expr = "";
+let pendingPlanId = null;
+let editingPlanId = null;
 
 async function load() {
   list = await getAll();
@@ -1200,24 +1491,75 @@ async function load() {
 
 function sumWhere(fn) { return list.reduce((s, x) => fn(x) ? s + x.a : s, 0); }
 
-function render() {
-  urls.forEach(URL.revokeObjectURL); urls = [];
+function renderHero() {
   const td = today();
-  $("t").textContent = mo(sumWhere(x => x.d === td));
-  $("m").textContent = "Tháng này: " + mo(sumWhere(x => x.d.slice(0, 7) === td.slice(0, 7)));
-  $("tl").className = tab === "l" ? "on" : "";
-  $("ts").className = tab === "s" ? "on" : "";
-  $("tb").className = tab === "b" ? "on" : "";
-  $("a").innerHTML = tab === "l" ? renderCalendar() : tab === "s" ? renderStats() : renderBackup();
+  const tdMonth = td.slice(0, 7);
+  const [ty, tm] = tdMonth.split("-").map(Number);
+  const todaySum = sumWhere(x => x.d === td);
+  const monthSum = sumWhere(x => x.d.slice(0, 7) === tdMonth);
+  const mPlanned = getMonthPlanned(tdMonth);
+  const pendingItems = mPlanned.filter(x => x.status !== "done");
+  const pendingSum = pendingItems.reduce((s, x) => s + x.amount, 0);
+  const projected = monthSum + pendingSum;
+
+  $("hero-m-pill").textContent = `Tháng ${tm}/${ty}`;
+  $("t").textContent = mo(todaySum);
+  $("m-val").textContent = shortMoney(monthSum);
+  $("p-val").textContent = shortMoney(pendingSum);
+  $("f-val").textContent = shortMoney(projected);
+
+  const badge = $("tp-badge");
+  if (pendingItems.length > 0) {
+    badge.textContent = pendingItems.length > 9 ? "9+" : String(pendingItems.length);
+    badge.hidden = false;
+  } else {
+    badge.hidden = true;
+  }
+
+  const limit = budgets.defaultMonthly;
+  const bwrap = $("hero-bwrap");
+  if (limit > 0) {
+    bwrap.hidden = false;
+    const spentPct = (monthSum / limit) * 100;
+    const planPct = (pendingSum / limit) * 100;
+    const shownSpent = Math.min(spentPct, 100);
+    const shownPlan = Math.min(planPct, Math.max(0, 100 - shownSpent));
+    $("hero-blbl").textContent = `Ngân sách: ${shortMoney(monthSum)} / ${shortMoney(limit)}`;
+    $("hero-bpct").textContent = `${Math.round(spentPct)}%`;
+    $("hero-bpct").style.color = spentPct >= 100 ? "var(--danger-hi)" : spentPct >= 80 ? "var(--warn)" : "var(--accent-hi)";
+    const fill = $("hero-bfill");
+    fill.style.width = shownSpent + "%";
+    fill.className = "prog-fill" + (spentPct >= 100 ? " is-over" : spentPct >= 80 ? " is-warn" : "");
+    const pfill = $("hero-bplan");
+    pfill.style.left = shownSpent + "%";
+    pfill.style.width = shownPlan + "%";
+  } else {
+    bwrap.hidden = true;
+  }
 }
 
-/* ---------- Calendar Home ---------- */
+function render() {
+  urls.forEach(URL.revokeObjectURL); urls = [];
+  renderHero();
+  $("tl").className = "bnav-btn" + (tab === "l" ? " on" : "");
+  $("tp").className = "bnav-btn" + (tab === "p" ? " on" : "");
+  $("ts").className = "bnav-btn" + (tab === "s" ? " on" : "");
+  $("tb").className = "bnav-btn" + (tab === "b" ? " on" : "");
+  $("a").innerHTML =
+    tab === "l" ? renderCalendar() :
+    tab === "p" ? renderPlannedTab() :
+    tab === "s" ? renderStats() :
+    renderSettings();
+}
+
+/* ---------- Minimalist Calendar Home ---------- */
 function renderCalendar() {
   const [cy, cm] = cur.split("-").map(Number);
   const firstDay = new Date(cy, cm - 1, 1).getDay();
   const offset = (firstDay + 6) % 7;
   const daysInMonth = new Date(cy, cm, 0).getDate();
   const td = today();
+  const tdMonth = td.slice(0, 7);
 
   const byDay = {};
   list.forEach(x => {
@@ -1232,42 +1574,294 @@ function renderCalendar() {
     const items = byDay[dateStr] || [];
     const has = items.length > 0;
     const isTd = dateStr === td;
-    const isPastOrToday = dateStr <= td;
+    const isFuture = dateStr > td;
 
-    let inner = "";
     if (has) {
+      let inner = "";
       const withPhoto = items.find(x => x.p);
       if (withPhoto) {
         const u = URL.createObjectURL(withPhoto.p);
         urls.push(u);
         inner += `<img src="${u}" alt="">`;
       } else {
-        inner += `<span>•</span>`;
+        inner += `<span>${esc(getCatIcon(items[0].c))}</span>`;
       }
-      if (items.length > 1 || !withPhoto) {
-        inner += `<span class="cbadge">${withPhoto ? "+" + (items.length - 1) : items.length}</span>`;
+      if (items.length > 1) {
+        inner += `<span class="cbadge">+${items.length - 1}</span>`;
       }
-    } else if (isPastOrToday) {
-      inner = `+`;
+      cells += `<button type="button" class="cday has ${isTd ? "td" : ""}" data-day="${dateStr}">
+        <div class="cring">${inner}</div>
+        <span class="cnum">${d}</span>
+        ${isTd ? '<span class="cdot"></span>' : ''}
+      </button>`;
+    } else {
+      cells += `<button type="button" class="cday ${isTd ? "td" : ""} ${isFuture ? "fut" : ""}" data-day="${dateStr}">
+        <div class="cday-min">${d}</div>
+        ${isTd ? '<span class="cdot"></span>' : ''}
+      </button>`;
     }
-
-    cells += `<button type="button" class="cday ${has ? "has" : ""} ${isTd ? "td" : ""}" data-day="${dateStr}">
-      <div class="cring">${inner}</div>
-      <span class="cnum">${d}</span>
-      ${isTd ? '<span class="cdot"></span>' : ''}
-    </button>`;
   }
 
   return `<div class="cal-wrap">
     <div class="cal-wm">${cm}</div>
-    <div class="cal-head">
+    <div class="cal-bar">
+      <button type="button" class="cal-nav-btn" onclick="shiftMonth(-1)" aria-label="Tháng trước">‹</button>
+      <div class="cal-bar-title">
+        <span>Tháng ${cm}, ${cy}</span>
+        ${cur !== tdMonth ? '<button type="button" class="cal-today-btn" id="cal-go-today">Hôm nay</button>' : ''}
+      </div>
+      <button type="button" class="cal-nav-btn" onclick="shiftMonth(1)" aria-label="Tháng sau">›</button>
+    </div>
+    <div class="cal-wk"><span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span>CN</span></div>
+    <div class="cal-grid">${cells}</div>
+  </div>`;
+}
+
+/* ---------- Planned & Budget Tab (Combined A + B) ---------- */
+function renderPlannedTab() {
+  const [cy, cm] = cur.split("-").map(Number);
+  const monthRows = list.filter(x => x.d.slice(0, 7) === cur);
+  const spentTotal = monthRows.reduce((s, x) => s + x.a, 0);
+  const items = getMonthPlanned(cur);
+  const pendingItems = items.filter(x => x.status !== "done").sort((a, b) => (a.dueDate || "9999").localeCompare(b.dueDate || "9999") || b.ts - a.ts);
+  const doneItems = items.filter(x => x.status === "done").sort((a, b) => (b.doneAt || 0) - (a.doneAt || 0));
+  const pendingTotal = pendingItems.reduce((s, x) => s + x.amount, 0);
+  const projectedTotal = spentTotal + pendingTotal;
+
+  const limit = budgets.defaultMonthly;
+  let budgetBodyHtml = "";
+  if (limit > 0) {
+    const remain = limit - projectedTotal;
+    const spentPct = (spentTotal / limit) * 100;
+    const planPct = (pendingTotal / limit) * 100;
+    const totalPct = spentPct + planPct;
+    const shownSpent = Math.min(spentPct, 100);
+    const shownPlan = Math.min(planPct, Math.max(0, 100 - shownSpent));
+    const fillCls = spentPct >= 100 ? "is-over" : spentPct >= 80 ? "is-warn" : "";
+
+    budgetBodyHtml = `
+      <div class="bud-kpis">
+        <div class="bud-kpi"><div class="bk-l">Đã chi</div><div class="bk-v">${shortMoney(spentTotal)}</div></div>
+        <div class="bud-kpi"><div class="bk-l">Dự chi còn</div><div class="bk-v">${shortMoney(pendingTotal)}</div></div>
+        <div class="bud-kpi ${remain < 0 ? "is-over" : "is-ok"}"><div class="bk-l">${remain < 0 ? "Vượt mức" : "Còn lại"}</div><div class="bk-v">${shortMoney(Math.abs(remain))}</div></div>
+      </div>
+      <div class="prog-track" style="height:10px">
+        <div class="prog-fill ${fillCls}" style="width:${shownSpent}%"></div>
+        <div class="prog-plan" style="left:${shownSpent}%;width:${shownPlan}%"></div>
+      </div>
+      <div class="bud-legend">
+        <span><i class="bud-dot" style="background:var(--accent)"></i>Đã chi ${Math.round(spentPct)}%</span>
+        <span><i class="bud-dot" style="background:var(--accent-hi);opacity:.55"></i>Dự phóng ${Math.round(totalPct)}%</span>
+        <span style="margin-left:auto;font-weight:700;color:var(--ink-2)">Hạn mức: ${mo(limit)}</span>
+      </div>`;
+  } else {
+    budgetBodyHtml = `
+      <div class="bud-kpis">
+        <div class="bud-kpi"><div class="bk-l">Đã chi</div><div class="bk-v">${shortMoney(spentTotal)}</div></div>
+        <div class="bud-kpi"><div class="bk-l">Dự chi còn</div><div class="bk-v">${shortMoney(pendingTotal)}</div></div>
+        <div class="bud-kpi"><div class="bk-l">Dự phóng</div><div class="bk-v">${shortMoney(projectedTotal)}</div></div>
+      </div>
+      <div class="row" style="margin-top:4px"><button type="button" id="open-budget-empty" class="on">Đặt hạn mức tháng</button></div>`;
+  }
+
+  const catTotals = {};
+  monthRows.forEach(x => catTotals[x.c] = (catTotals[x.c] || 0) + x.a);
+  const catBudEntries = Object.entries(budgets.categories || {}).filter(([, v]) => Number(v) > 0);
+  const catBudHtml = catBudEntries.length ? `<div class="cat-bud-list">${catBudEntries.map(([cName, cap]) => {
+    const spent = catTotals[cName] || 0;
+    const pct = (spent / cap) * 100;
+    const barW = Math.min(pct, 100);
+    const cls = pct >= 100 ? "is-over" : pct >= 80 ? "is-warn" : "";
+    const numColor = pct >= 100 ? "var(--danger-hi)" : pct >= 80 ? "var(--warn)" : "var(--ink-2)";
+    return `<div class="cat-bud-item">
+      <div class="cat-bud-top">
+        <span class="cat-bud-name">${esc(formatCatDisplay(cName))}</span>
+        <span class="cat-bud-nums" style="color:${numColor}">${shortMoney(spent)} / ${shortMoney(cap)} (${Math.round(pct)}%)</span>
+      </div>
+      <div class="prog-track"><div class="prog-fill ${cls}" style="width:${barW}%"></div></div>
+    </div>`;
+  }).join("")}</div>` : "";
+
+  const fmtDue = d => d ? `📅 ${d.split("-").reverse().slice(0, 2).join("/")}` : "";
+  const pendingHtml = pendingItems.length ? pendingItems.map(item => `
+    <div class="plan-card" data-pid="${esc(item.id)}">
+      <div class="plan-main">
+        <div class="plan-ico">${esc(getCatIcon(item.category))}</div>
+        <div class="plan-info">
+          <div class="plan-title">${esc(item.title)}</div>
+          <div class="plan-tags">
+            <span class="plan-tag">${esc(item.category)}</span>
+            ${item.dueDate ? `<span class="plan-tag">${fmtDue(item.dueDate)}</span>` : ""}
+            ${item.recurring ? `<span class="plan-tag">🔁 Hàng tháng</span>` : ""}
+          </div>
+        </div>
+        <div class="plan-amt">${mo(item.amount)}</div>
+      </div>
+      <div class="plan-acts">
+        <button type="button" class="pa-done" data-pact="pay">✓ Đã chi</button>
+        <button type="button" class="pa-edit" data-pact="edit">Sửa</button>
+        <button type="button" class="pa-del" data-pact="del">Xóa</button>
+      </div>
+    </div>`).join("") : `<div class="empty" style="padding:20px 10px">Chưa có khoản dự chi nào cho tháng ${cm}/${cy}.</div>`;
+
+  const doneHtml = doneItems.length ? `
+    <div class="plan-done-head">Đã hoàn thành (${doneItems.length})</div>
+    <div class="plan-list">${doneItems.map(item => {
+      const actualNote = (item.actualAmount && item.actualAmount !== item.amount)
+        ? `Thực chi: ${mo(item.actualAmount)}`
+        : "Đã chuyển sang Chi tiêu";
+      return `<div class="plan-card is-done" data-pid="${esc(item.id)}">
+        <div class="plan-main">
+          <div class="plan-ico">${esc(getCatIcon(item.category))}</div>
+          <div class="plan-info">
+            <div class="plan-title">${esc(item.title)}</div>
+            <div class="plan-tags"><span class="plan-tag">${esc(actualNote)}</span></div>
+          </div>
+          <div class="plan-amt">${mo(item.actualAmount || item.amount)}</div>
+        </div>
+        <div class="plan-acts">
+          <button type="button" class="pa-undo" data-pact="undo">Hoàn tác</button>
+          <button type="button" class="pa-del" data-pact="del">Xóa</button>
+        </div>
+      </div>`;
+    }).join("")}</div>` : "";
+
+  return `<div class="card" style="padding:12px 14px">
+    <div class="mnav">
       <button type="button" onclick="shiftMonth(-1)" aria-label="Tháng trước">‹</button>
-      <span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span>CN</span>
+      <b>Tháng ${cm}/${cy}</b>
       <button type="button" onclick="shiftMonth(1)" aria-label="Tháng sau">›</button>
     </div>
-    <div class="cal-grid">${cells}</div>
-    <div class="cal-foot">Tháng ${cm}/${cy} · Bấm vào ngày để xem ảnh hoặc thêm chi tiêu</div>
+  </div>
+  <div class="card">
+    <div class="sec-head">
+      <b>Ngân sách tháng</b>
+      <button type="button" id="open-budget-modal" class="chip-btn">Thiết lập</button>
+    </div>
+    ${budgetBodyHtml}
+    ${catBudHtml}
+  </div>
+  <div class="card">
+    <div class="sec-head">
+      <b>Khoản sắp chi (${pendingItems.length})</b>
+      <button type="button" id="open-plan-modal" class="chip-btn primary">+ Thêm dự chi</button>
+    </div>
+    <div class="plan-list">${pendingHtml}</div>
+    ${doneHtml}
   </div>`;
+}
+
+/* ---------- Planned & Budget Modals Logic ---------- */
+function openPlanModal(editItem) {
+  editingPlanId = editItem ? editItem.id : null;
+  $("pmgr-title").textContent = editItem ? "Sửa khoản dự chi" : "Thêm khoản dự chi";
+  $("pl-title").value = editItem ? editItem.title : "";
+  $("pl-amt").value = editItem ? numFmt(editItem.amount) : "";
+  const allNames = cats.map(c => c.name);
+  if (editItem && editItem.category && !allNames.includes(editItem.category)) allNames.unshift(editItem.category);
+  $("pl-cat").innerHTML = allNames.map(n => `<option value="${esc(n)}">${esc(formatCatDisplay(n))}</option>`).join("");
+  $("pl-cat").value = editItem ? editItem.category : (allNames[0] || "Linh tinh");
+  $("pl-due").value = editItem ? (editItem.dueDate || "") : "";
+  $("pl-rec").checked = Boolean(editItem && editItem.recurring);
+  if (!$("pmgr").open) $("pmgr").showModal();
+  setTimeout(() => $("pl-title").focus(), 40);
+}
+
+function savePlanModal() {
+  const title = $("pl-title").value.trim();
+  const amount = parseMoneyInput($("pl-amt").value);
+  const category = $("pl-cat").value || (cats[0] && cats[0].name) || "Linh tinh";
+  const dueDate = $("pl-due").value || "";
+  const recurring = $("pl-rec").checked;
+  if (!title) return alert("Nhập tên khoản dự chi trước đã.");
+  if (!(amount > 0)) return alert("Nhập số tiền dự kiến lớn hơn 0.");
+
+  if (editingPlanId) {
+    const idx = planned.findIndex(x => x.id === editingPlanId);
+    if (idx >= 0) {
+      const prev = planned[idx];
+      const seriesId = recurring ? (prev.seriesId || ("sr_" + Date.now().toString(36))) : null;
+      planned[idx] = { ...prev, title, amount, category, dueDate, recurring, seriesId };
+    }
+  } else {
+    const targetMonth = dueDate ? dueDate.slice(0, 7) : cur;
+    planned.push({
+      id: "pl_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+      seriesId: recurring ? ("sr_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5)) : null,
+      title, amount, category,
+      month: targetMonth,
+      dueDate,
+      recurring,
+      status: "pending",
+      actualAmount: null,
+      linkedExpenseId: null,
+      ts: Date.now()
+    });
+  }
+  persistPlanned();
+  $("pmgr").close();
+  render();
+}
+
+function payPlannedItem(pid) {
+  const item = planned.find(x => x.id === pid);
+  if (!item) return;
+  pendingPlanId = item.id;
+  const td = today();
+  const useDate = (item.month === td.slice(0, 7)) ? td : (item.dueDate || `${item.month}-01`);
+  prepareForm({ a: item.amount, n: item.title, c: item.category, d: useDate, p: null }, useDate, true);
+  $("ef-plan-banner").textContent = `Đang chốt dự chi: ${item.title} (có thể sửa số tiền thật hoặc chụp bill)`;
+  $("ef-plan-banner").hidden = false;
+  if (!$("f").open) $("f").showModal();
+}
+
+function undoPlannedItem(pid) {
+  const item = planned.find(x => x.id === pid);
+  if (!item) return;
+  item.status = "pending";
+  item.actualAmount = null;
+  item.doneAt = null;
+  persistPlanned();
+  render();
+}
+
+function deletePlannedItem(pid) {
+  const idx = planned.findIndex(x => x.id === pid);
+  if (idx < 0) return;
+  const item = planned[idx];
+  if (!confirm(`Xóa khoản dự chi "${item.title}"?`)) return;
+  if (item.recurring && item.seriesId) {
+    skippedRecurring[`${item.seriesId}_${item.month}`] = true;
+  }
+  planned.splice(idx, 1);
+  persistPlanned();
+  render();
+}
+
+function openBudgetModal() {
+  $("bud-month-inp").value = budgets.defaultMonthly > 0 ? numFmt(budgets.defaultMonthly) : "";
+  $("bmgr-cat-list").innerHTML = cats.map(c => {
+    const val = Number((budgets.categories || {})[c.name]) || 0;
+    return `<div class="bmgr-cat-row">
+      <span>${esc(formatCatDisplay(c.name))}</span>
+      <input type="text" inputmode="numeric" class="bmgr-cat-inp" data-cat="${esc(c.name)}" placeholder="Không giới hạn" value="${val > 0 ? numFmt(val) : ""}">
+    </div>`;
+  }).join("");
+  $("bmgr-cat-list").querySelectorAll(".bmgr-cat-inp").forEach(bindLiveMoneyFormat);
+  if (!$("bmgr").open) $("bmgr").showModal();
+}
+
+function saveBudgetModal() {
+  budgets.defaultMonthly = parseMoneyInput($("bud-month-inp").value);
+  const nextCats = {};
+  $("bmgr-cat-list").querySelectorAll(".bmgr-cat-inp").forEach(inp => {
+    const v = parseMoneyInput(inp.value);
+    if (v > 0) nextCats[inp.dataset.cat] = v;
+  });
+  budgets.categories = nextCats;
+  persistBudgets();
+  $("bmgr").close();
+  render();
 }
 
 /* ---------- Day Gallery Modal ---------- */
@@ -1306,134 +1900,76 @@ function shiftMonth(k) {
   cur = `${y}-${pad(m)}`; render();
 }
 
+/* ---------- Stats Tab: Flat Modern Donut Chart ---------- */
 const PIE_PALETTE = [
-  "#4f81bd", "#c0504d", "#9bbb59", "#8064a2",
-  "#4bacc6", "#f79646", "#e5989b", "#76b041",
-  "#f4a261", "#6c8ebf", "#b56576", "#52b788"
+  "#3b82f6", "#f43f5e", "#10b981", "#a855f7",
+  "#f59e0b", "#06b6d4", "#ec4899", "#84cc16",
+  "#f97316", "#6366f1", "#14b8a6", "#e11d48"
 ];
 
-function drawCategoryPie(sorted, total) {
+function drawCategoryDonut(sorted, total, count) {
   const cv = $("pie-cv");
   if (!cv) return;
+  const styles = getComputedStyle(document.body);
+  const inkCol = styles.getPropertyValue("--ink").trim() || "#ffffff";
+  const mutedCol = styles.getPropertyValue("--muted").trim() || "#9db0c7";
+  const trackCol = styles.getPropertyValue("--surface").trim() || "#193657";
+
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  const cssW = Math.min(cv.parentElement ? cv.parentElement.clientWidth - 16 : 520, 520);
-  const cssH = 260;
-  cv.width = Math.round(cssW * dpr);
-  cv.height = Math.round(cssH * dpr);
-  cv.style.width = cssW + "px";
-  cv.style.height = cssH + "px";
+  const cssSize = Math.min(cv.parentElement ? cv.parentElement.clientWidth : 260, 260);
+  cv.width = Math.round(cssSize * dpr);
+  cv.height = Math.round(cssSize * dpr);
+  cv.style.width = cssSize + "px";
+  cv.style.height = cssSize + "px";
 
   const ctx = cv.getContext("2d");
   ctx.save();
   ctx.scale(dpr, dpr);
-  ctx.clearRect(0, 0, cssW, cssH);
+  ctx.clearRect(0, 0, cssSize, cssSize);
 
-  if (!sorted.length || !(total > 0)) {
-    ctx.fillStyle = "#9db0c7";
-    ctx.font = "14px system-ui, Arial, sans-serif";
-    ctx.textAlign = "center";
-    ctx.fillText("Chưa có dữ liệu để vẽ biểu đồ tròn", cssW / 2, cssH / 2);
-    ctx.restore();
-    return;
-  }
+  const cx = cssSize / 2;
+  const cy = cssSize / 2;
+  const r = cssSize * 0.38;
+  const lineW = cssSize * 0.14;
 
-  const cx = cssW * 0.56;
-  const cy = cssH * 0.50;
-  const rx = Math.min(cssW * 0.24, 118);
-  const ry = rx * 0.72;
-  const depth = 11;
+  // Base subtle ring
+  ctx.beginPath();
+  ctx.arc(cx, cy, r, 0, Math.PI * 2);
+  ctx.strokeStyle = trackCol;
+  ctx.lineWidth = lineW;
+  ctx.stroke();
 
-  let startAngle = -Math.PI / 2;
-  const slices = sorted.map(([c, v], i) => {
-    const angle = (v / total) * Math.PI * 2;
-    const midAngle = startAngle + angle / 2;
-    const pct = (v / total) * 100;
-    const color = PIE_PALETTE[i % PIE_PALETTE.length];
-    const s = { name: c, label: formatCatDisplay(c), val: v, pct, startAngle, endAngle: startAngle + angle, midAngle, color };
-    startAngle += angle;
-    return s;
-  });
-
-  for (let yOff = depth; yOff >= 1; yOff--) {
-    slices.forEach(s => {
+  if (sorted.length && total > 0) {
+    const gap = sorted.length > 1 ? 0.032 : 0;
+    let start = -Math.PI / 2;
+    sorted.forEach(([, v], i) => {
+      const fullAngle = (v / total) * Math.PI * 2;
+      const drawAngle = Math.max(fullAngle - gap, 0.015);
       ctx.beginPath();
-      ctx.ellipse(cx, cy + yOff, rx, ry, 0, s.startAngle, s.endAngle);
-      ctx.strokeStyle = s.color;
-      ctx.globalAlpha = yOff === depth ? 0.45 : 0.28;
-      ctx.lineWidth = 2;
+      ctx.arc(cx, cy, r, start + gap / 2, start + gap / 2 + drawAngle);
+      ctx.strokeStyle = PIE_PALETTE[i % PIE_PALETTE.length];
+      ctx.lineWidth = lineW;
+      ctx.lineCap = sorted.length > 1 ? "butt" : "round";
       ctx.stroke();
+      start += fullAngle;
     });
   }
-  ctx.globalAlpha = 1;
 
-  slices.forEach(s => {
-    ctx.beginPath();
-    ctx.moveTo(cx, cy);
-    ctx.ellipse(cx, cy, rx, ry, 0, s.startAngle, s.endAngle);
-    ctx.closePath();
-    ctx.fillStyle = s.color;
-    ctx.fill();
-    ctx.lineWidth = 1.5;
-    ctx.strokeStyle = "#0b1b30";
-    ctx.stroke();
-  });
+  // Center text
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = mutedCol;
+  ctx.font = "600 11.5px -apple-system,system-ui,sans-serif";
+  ctx.fillText("Tổng chi tháng", cx, cy - 18);
 
-  const leftSlices = [];
-  const rightSlices = [];
-  slices.forEach(s => {
-    const cosA = Math.cos(s.midAngle);
-    if (cosA < 0) leftSlices.push(s);
-    else rightSlices.push(s);
-  });
+  ctx.fillStyle = inkCol;
+  ctx.font = "800 18px -apple-system,system-ui,sans-serif";
+  ctx.fillText(total > 0 ? shortMoney(total) : "0 đ", cx, cy + 2);
 
-  const placeCallouts = (group, side) => {
-    if (!group.length) return;
-    const padTop = 24;
-    const padBot = cssH - 22;
-    const step = group.length > 1 ? Math.min(34, (padBot - padTop) / (group.length - 1)) : 0;
-    const baseY = group.length === 1 ? cy : padTop;
+  ctx.fillStyle = mutedCol;
+  ctx.font = "600 11.5px -apple-system,system-ui,sans-serif";
+  ctx.fillText(`${count} khoản chi`, cx, cy + 22);
 
-    group.forEach((s, idx) => {
-      const ly = Math.min(padBot, Math.max(padTop, baseY + idx * step));
-      const px = cx + Math.cos(s.midAngle) * rx * 0.72;
-      const py = cy + Math.sin(s.midAngle) * ry * 0.72;
-      const elbowX = side === "left" ? Math.max(96, cx - rx - 22) : Math.min(cssW - 96, cx + rx + 22);
-      const endX = side === "left" ? 12 : cssW - 12;
-
-      ctx.beginPath();
-      ctx.arc(px, py, 2.8, 0, Math.PI * 2);
-      ctx.fillStyle = "#e5e7eb";
-      ctx.fill();
-
-      ctx.beginPath();
-      ctx.moveTo(px, py);
-      ctx.lineTo(elbowX, ly);
-      ctx.lineTo(endX, ly);
-      ctx.strokeStyle = "#94a3b8";
-      ctx.lineWidth = 1;
-      ctx.stroke();
-
-      const pctTxt = s.pct.toFixed(1).replace(".", ",") + "%";
-      ctx.font = "600 11px system-ui, Arial, sans-serif";
-      ctx.fillStyle = "#f1f5f9";
-      if (side === "left") {
-        ctx.textAlign = "left";
-        ctx.fillText(s.label, endX, ly - 9);
-        ctx.fillStyle = "#9db0c7";
-        ctx.font = "700 11px system-ui, Arial, sans-serif";
-        ctx.fillText(pctTxt, endX, ly + 11);
-      } else {
-        ctx.textAlign = "right";
-        ctx.fillText(s.label, endX, ly - 9);
-        ctx.fillStyle = "#9db0c7";
-        ctx.font = "700 11px system-ui, Arial, sans-serif";
-        ctx.fillText(pctTxt, endX, ly + 11);
-      }
-    });
-  };
-
-  placeCallouts(leftSlices, "left");
-  placeCallouts(rightSlices, "right");
   ctx.restore();
 }
 
@@ -1446,13 +1982,17 @@ function renderStats() {
 
   const legendHtml = sorted.length
     ? sorted.map(([c, v], i) => {
-        const pct = total > 0 ? ((v / total) * 100).toFixed(1).replace(".", ",") + "%" : "0,0%";
+        const pctVal = total > 0 ? (v / total) * 100 : 0;
+        const pctTxt = pctVal.toFixed(1).replace(".", ",") + "%";
         const dotColor = PIE_PALETTE[i % PIE_PALETTE.length];
         return `<div class="pie-row">
-          <span class="pie-dot" style="background:${dotColor}"></span>
-          <span class="pie-name">${esc(formatCatDisplay(c))}</span>
-          <span class="pie-pct">${pct}</span>
-          <span class="pie-amt">${mo(v)}</span>
+          <div class="pie-row-top">
+            <span class="pie-dot" style="background:${dotColor}"></span>
+            <span class="pie-name">${esc(formatCatDisplay(c))}</span>
+            <span class="pie-pct">${pctTxt}</span>
+            <span class="pie-amt">${mo(v)}</span>
+          </div>
+          <div class="pie-bar-bg"><div class="pie-bar-fg" style="width:${Math.max(pctVal, 2)}%;background:${dotColor}"></div></div>
         </div>`;
       }).join("")
     : '<div class="empty">Tháng này chưa có khoản chi</div>';
@@ -1470,17 +2010,11 @@ function renderStats() {
     });
   }
   const mm = Math.max(...months.map(x => x.v), 1);
-  const shortMoney = v => {
-    if (!v) return "0";
-    if (v >= 1000000) return (v / 1000000).toFixed(v % 1000000 === 0 ? 0 : 1).replace(".", ",") + "tr";
-    if (v >= 1000) return Math.round(v / 1000).toLocaleString("vi-VN") + "k";
-    return Math.round(v).toLocaleString("vi-VN");
-  };
-  const cols = months.map(x => `<div class="${x.key === cur ? "cur" : ""}"><span class="col-val" title="${mo(x.v)}">${shortMoney(x.v)}</span><i style="height:${Math.max(x.v / mm * 80, x.v ? 4 : 0)}px"></i><span>${x.shortLabel}</span></div>`).join("");
+  const cols = months.map(x => `<div class="${x.key === cur ? "cur" : ""}"><span class="col-val" title="${mo(x.v)}">${x.v ? shortMoney(x.v) : "0"}</span><i style="height:${Math.max(x.v / mm * 80, x.v ? 5 : 0)}px"></i><span>${x.shortLabel}</span></div>`).join("");
 
   const fmtPctDelta = (currVal, prevVal) => {
     if (prevVal === 0 && currVal === 0) return `<span class="delta-flat">0%</span>`;
-    if (prevVal === 0 && currVal > 0) return `<span class="delta-up">Mới (+100%+)</span>`;
+    if (prevVal === 0 && currVal > 0) return `<span class="delta-up">Mới</span>`;
     const diffPct = ((currVal - prevVal) / prevVal) * 100;
     const rounded = Math.abs(diffPct).toFixed(1).replace(".", ",") + "%";
     if (Math.abs(diffPct) < 0.05) return `<span class="delta-flat">0%</span>`;
@@ -1507,9 +2041,7 @@ function renderStats() {
 
   const totalCmpHtml = months.map((m, idx) => {
     let chgHtml = `<span class="delta-flat">Mốc đầu</span>`;
-    if (idx > 0) {
-      chgHtml = `${fmtPctDelta(m.v, months[idx - 1].v)} <span class="small">vs ${months[idx - 1].shortLabel}</span>`;
-    }
+    if (idx > 0) chgHtml = `${fmtPctDelta(m.v, months[idx - 1].v)} <span class="small">vs ${months[idx - 1].shortLabel}</span>`;
     return `<div class="m-cmp-box">
       <div class="lbl">${esc(m.label)}</div>
       <div class="val">${shortMoney(m.v)}</div>
@@ -1528,14 +2060,14 @@ function renderStats() {
           { lbl: months[2].shortLabel, val: m2, chg: `${fmtPctDelta(m2, m1)} vs ${months[1].shortLabel}` }
         ].map(cell => `<div class="cat-3m-mcell">
           <span>${esc(cell.lbl)}</span>
-          <span class="m-amt">${shortMoney(cell.val)}</span>
+          <span class="m-amt">${cell.val ? shortMoney(cell.val) : "0"}</span>
           <span class="m-chg">${cell.chg}</span>
         </div>`).join("");
 
         return `<div class="cat-3m-card">
           <div class="cat-3m-head">
             <span class="cat-3m-name">${i === 0 ? "👑 " : ""}${esc(formatCatDisplay(cName))}</span>
-            <span class="cat-3m-sum">Tổng: ${mo(info.total)}</span>
+            <span class="cat-3m-sum">${mo(info.total)}</span>
           </div>
           <div class="cat-3m-months">${cells}</div>
         </div>`;
@@ -1544,13 +2076,13 @@ function renderStats() {
 
   const topBannerHtml = top3mCat
     ? `<div class="top-cat-banner">🏆 Chi nhiều nhất 3 tháng (${esc(months[0].label)} – ${esc(months[2].label)}): <b>${esc(formatCatDisplay(top3mCat[0]))}</b> (${mo(top3mCat[1].total)} / ${mo(total3m)})</div>`
-    : `<div class="top-cat-banner">🏆 Chưa có hạng mục chi tiêu nào trong 3 tháng gần nhất.</div>`;
+    : `<div class="top-cat-banner">🏆 Chưa có dữ liệu 3 tháng gần nhất.</div>`;
 
-  requestAnimationFrame(() => drawCategoryPie(sorted, total));
+  requestAnimationFrame(() => drawCategoryDonut(sorted, total, rows.length));
 
   return `<div class="card">
-    <div class="mnav"><button onclick="shiftMonth(-1)" aria-label="Tháng trước">‹</button><b>Tháng ${cm}/${cy}</b><button onclick="shiftMonth(1)" aria-label="Tháng sau">›</button></div>
-    <h2 style="margin:12px 0 0">${mo(total)}</h2>
+    <div class="mnav"><button type="button" onclick="shiftMonth(-1)" aria-label="Tháng trước">‹</button><b>Tháng ${cm}/${cy}</b><button type="button" onclick="shiftMonth(1)" aria-label="Tháng sau">›</button></div>
+    <h2 style="margin:12px 0 0;font-variant-numeric:tabular-nums">${mo(total)}</h2>
     <div class="small">${rows.length} khoản chi</div>
   </div>
   <div class="pie-card">
@@ -1567,7 +2099,6 @@ function renderStats() {
     <b>3 tháng gần nhất</b>
     <div class="cols">${cols}</div>
     <div class="detail-3m">
-      <div class="small" style="margin-bottom:6px"><b>Thống kê chi tiết 3 tháng (${esc(months[0].label)} – ${esc(months[2].label)})</b></div>
       ${topBannerHtml}
       <div class="m-cmp-grid">${totalCmpHtml}</div>
       <div class="cat-3m-list">${cat3mHtml}</div>
@@ -1575,24 +2106,21 @@ function renderStats() {
   </div>`;
 }
 
-function renderBackup() {
+/* ---------- Settings Tab (Giao diện -> Hạng mục -> Tài khoản & Sao lưu) ---------- */
+function renderSettings() {
   const modeToggleHtml = `<div class="mode-toggle-row">
-    <button type="button" class="mode-opt-btn ${themeMode === "dark" ? "active" : ""}" data-theme-mode="dark">🌙 Giao diện Tối</button>
-    <button type="button" class="mode-opt-btn ${themeMode === "light" ? "active" : ""}" data-theme-mode="light">☀️ Giao diện Sáng</button>
+    <button type="button" class="mode-opt-btn ${themeMode === "dark" ? "active" : ""}" data-theme-mode="dark">🌙 Tối</button>
+    <button type="button" class="mode-opt-btn ${themeMode === "light" ? "active" : ""}" data-theme-mode="light">☀️ Sáng</button>
   </div>`;
 
   const paletteCardsHtml = THEME_PALETTES.map(p => {
     const active = p.id === themePaletteId;
-    const toneSample = themeMode === "light" ? p.light.cardAlt : p.dark.card;
-    return `<button type="button" class="palette-card ${active ? "active" : ""}" data-palette-id="${esc(p.id)}">
-      <span class="palette-swatches">
-        <span class="palette-dot" style="background:${p.accent}"></span>
-        <span class="palette-dot" style="background:${toneSample}"></span>
+    const toneSample = themeMode === "light" ? p.light.bg : p.dark.card;
+    return `<button type="button" class="palette-card ${active ? "active" : ""}" data-palette-id="${esc(p.id)}" title="${esc(p.name)}">
+      <span class="palette-swatch" style="background:linear-gradient(135deg,${p.accent} 52%,${toneSample} 52%)">
+        ${active ? '<span class="palette-check">✓</span>' : ''}
       </span>
-      <span class="palette-meta">
-        <div class="palette-name">${esc(p.name)}</div>
-        <div class="palette-vibe">${esc(p.vibe)}</div>
-      </span>
+      <span class="palette-name">${esc(p.short)}</span>
     </button>`;
   }).join("");
 
@@ -1617,7 +2145,7 @@ function renderBackup() {
     <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border)">
       <b>Sao lưu dữ liệu</b>
       <div class="row"><button id="exp" class="save">Xuất file</button><button id="imb">Nhập file</button></div>
-      <p class="small">${list.length} khoản chi đang lưu.</p>
+      <p class="small" style="margin:8px 0 0">${list.length} khoản chi · ${planned.length} khoản dự chi.</p>
     </div>
   </div>`;
 }
@@ -1630,7 +2158,6 @@ function getActivePickerIcon() {
   }
   return newCatIcon;
 }
-
 function renderIconPicker() {
   const activeIc = getActivePickerIcon();
   if (pickerTarget.type === "row" && cats[pickerTarget.idx]) {
@@ -1642,7 +2169,6 @@ function renderIconPicker() {
     `<button type="button" class="icon-opt ${ic === activeIc ? "active" : ""}" data-ic="${ic}">${ic}</button>`
   ).join("");
 }
-
 function renderCatManagerList() {
   $("cat-list").innerHTML = cats.length ? cats.map((c, idx) => `
     <div class="cat-item" data-idx="${idx}">
@@ -1653,9 +2179,8 @@ function renderCatManagerList() {
         <button type="button" class="cat-mini-btn del-c" data-act="del">Xóa</button>
       </div>
     </div>
-  `).join("") : `<div class="small" style="text-align:center;padding:14px">Chưa có hạng mục nào. Hãy thêm một hạng mục mới ở trên.</div>`;
+  `).join("") : `<div class="small" style="text-align:center;padding:14px">Chưa có hạng mục nào.</div>`;
 }
-
 function openCatManager() {
   pickerTarget = { type: "new" };
   $("new-cat-name").value = "";
@@ -1664,68 +2189,60 @@ function openCatManager() {
   renderCatManagerList();
   if (!$("cmgr").open) $("cmgr").showModal();
 }
-
 function applyPickedIcon(ic) {
   if (pickerTarget.type === "row") {
     const idx = pickerTarget.idx;
-    if (cats[idx]) {
-      cats[idx].icon = ic;
-      persistCats();
-    }
+    if (cats[idx]) { cats[idx].icon = ic; persistCats(); }
   } else {
     newCatIcon = ic;
     $("new-cat-icon-btn").textContent = ic;
     renderIconPicker();
   }
 }
-
 function addCategory() {
   const name = $("new-cat-name").value.trim();
   const icon = newCatIcon || "📌";
   if (!name) return alert("Nhập tên hạng mục trước đã.");
-  if (cats.some(c => c.name.toLowerCase() === name.toLowerCase())) {
-    return alert("Hạng mục này đã tồn tại.");
-  }
+  if (cats.some(c => c.name.toLowerCase() === name.toLowerCase())) return alert("Hạng mục này đã tồn tại.");
   cats.push({ name, icon });
   $("new-cat-name").value = "";
   pickerTarget = { type: "new" };
   persistCats();
   rebuildCategorySelect(name);
 }
-
 async function renameExpensesCategory(oldName, newName) {
   if (oldName === newName) return;
   const affected = list.filter(x => x.c === oldName);
-  for (const item of affected) {
-    await put({ ...item, c: newName });
+  for (const item of affected) await put({ ...item, c: newName });
+  let plChanged = false;
+  planned.forEach(p => { if (p.category === oldName) { p.category = newName; plChanged = true; } });
+  if (plChanged) persistPlanned();
+  if (budgets.categories && budgets.categories[oldName]) {
+    budgets.categories[newName] = budgets.categories[oldName];
+    delete budgets.categories[oldName];
+    persistBudgets();
   }
   if (affected.length) await load();
 }
-
 async function saveCategoryRow(idx, rowEl) {
   const current = cats[idx];
   if (!current) return;
   const newIcon = current.icon || "📌";
   const newName = rowEl.querySelector(".cat-item-name").value.trim();
   if (!newName) return alert("Tên hạng mục không được để trống.");
-  const dup = cats.some((c, i) => i !== idx && c.name.toLowerCase() === newName.toLowerCase());
-  if (dup) return alert("Tên hạng mục này đã được dùng.");
-
+  if (cats.some((c, i) => i !== idx && c.name.toLowerCase() === newName.toLowerCase())) return alert("Tên hạng mục này đã được dùng.");
   const oldName = current.name;
   cats[idx] = { name: newName, icon: newIcon };
   persistCats();
   if ($("ct").value === oldName) rebuildCategorySelect(newName);
   await renameExpensesCategory(oldName, newName);
 }
-
 function deleteCategoryRow(idx) {
   if (cats.length <= 1) return alert("Cần giữ lại ít nhất 1 hạng mục.");
   const target = cats[idx];
   if (!target) return;
   if (!confirm(`Xóa hạng mục "${target.name}"? Các khoản chi cũ vẫn giữ nguyên tên hạng mục.`)) return;
-  if (pickerTarget.type === "row" && pickerTarget.idx === idx) {
-    pickerTarget = { type: "new" };
-  }
+  if (pickerTarget.type === "row" && pickerTarget.idx === idx) pickerTarget = { type: "new" };
   cats.splice(idx, 1);
   persistCats();
 }
@@ -1752,9 +2269,7 @@ function formatExpr(s) {
   return s.replace(/\d+/g, m => Number(m).toLocaleString("vi-VN"))
           .replace(/\//g, " ÷ ").replace(/\*/g, " × ").replace(/\+/g, " + ").replace(/-/g, " − ");
 }
-function updateAmtDisplay() {
-  $("amt-disp").textContent = formatExpr(expr);
-}
+function updateAmtDisplay() { $("amt-disp").textContent = formatExpr(expr); }
 function evalExpr() {
   if (!expr) return 0;
   const clean = expr.replace(/[^0-9+\-*/().]/g, "").replace(/[+\-*/]+$/, "");
@@ -1762,21 +2277,12 @@ function evalExpr() {
   try {
     const val = Function('"use strict";return (' + clean + ')')();
     return Number.isFinite(val) && val > 0 ? Math.round(val) : 0;
-  } catch {
-    return 0;
-  }
+  } catch { return 0; }
 }
 function pressKey(k) {
   if (k === "C") { expr = ""; return updateAmtDisplay(); }
-  if (k === "back") {
-    expr = expr.length > 0 ? expr.slice(0, -1) : "";
-    return updateAmtDisplay();
-  }
-  if (k === "=") {
-    const res = evalExpr();
-    expr = res > 0 ? String(res) : "";
-    return updateAmtDisplay();
-  }
+  if (k === "back") { expr = expr.length > 0 ? expr.slice(0, -1) : ""; return updateAmtDisplay(); }
+  if (k === "=") { const res = evalExpr(); expr = res > 0 ? String(res) : ""; return updateAmtDisplay(); }
   const ops = ["+", "-", "*", "/"];
   if (ops.includes(k)) {
     if (!expr) return;
@@ -1800,8 +2306,12 @@ function pressKey(k) {
   if (expr.length < 18) expr += k;
   updateAmtDisplay();
 }
-function prepareForm(x, defaultDate) {
-  E = x || null;
+function prepareForm(x, defaultDate, isFromPlan = false) {
+  E = (!isFromPlan && x) ? x : null;
+  if (!isFromPlan) {
+    pendingPlanId = null;
+    $("ef-plan-banner").hidden = true;
+  }
   expr = x ? String(Math.round(x.a)) : "";
   updateAmtDisplay();
   $("nt").value = x ? x.n : "";
@@ -1825,23 +2335,97 @@ async function pick(e) {
   if (!file) return;
   try { setPhoto(await resize(file)); afterPhoto(); } catch { alert("Không đọc được ảnh này."); }
 }
+
+function checkBudgetThresholdAlert(monthKey, catVal, prevMonthSum, newMonthSum, prevCatSum, newCatSum) {
+  const catCap = Number((budgets.categories || {})[catVal]) || 0;
+  if (catCap > 0) {
+    const prevP = (prevCatSum / catCap) * 100;
+    const newP = (newCatSum / catCap) * 100;
+    if (newP >= 100 && prevP < 100) {
+      showCustomPopup({
+        icon: "🚨",
+        tag: `Vượt hạn mức · ${catVal}`,
+        msg: `Thủng ngân sách "${catVal}" rồi má ơi! Đã xài ${mo(newCatSum)} / ${mo(catCap)} (${Math.round(newP)}%), phanh lại gấp nha!`,
+        tone: "roast"
+      });
+      return true;
+    }
+    if (newP >= 80 && prevP < 80) {
+      showCustomPopup({
+        icon: "⚠️",
+        tag: `Sắp chạm trần · ${catVal}`,
+        msg: `Hạng mục "${catVal}" đã xài tới ${Math.round(newP)}% ngân sách (${mo(newCatSum)} / ${mo(catCap)}). Ráng tém lại tới cuối tháng nha!`,
+        tone: "warn"
+      });
+      return true;
+    }
+  }
+  const mCap = budgets.defaultMonthly;
+  if (mCap > 0) {
+    const prevM = (prevMonthSum / mCap) * 100;
+    const newM = (newMonthSum / mCap) * 100;
+    if (newM >= 100 && prevM < 100) {
+      showCustomPopup({
+        icon: "🔥",
+        tag: `Cháy ngân sách tháng ${monthKey.slice(5)}`,
+        msg: `Chính thức vượt hạn mức tháng rồi kìa! Tổng chi đã lên ${mo(newMonthSum)} / ${mo(mCap)} (${Math.round(newM)}%). Khóa ví lại liền!`,
+        tone: "roast"
+      });
+      return true;
+    }
+    if (newM >= 80 && prevM < 80) {
+      showCustomPopup({
+        icon: "⏳",
+        tag: `Cảnh báo ngân sách tháng ${monthKey.slice(5)}`,
+        msg: `Mới đó đã bay ${Math.round(newM)}% ngân sách cả tháng (${mo(newMonthSum)} / ${mo(mCap)}) rồi đó, từ nay chi tiêu nhẹ tay lại nha!`,
+        tone: "warn"
+      });
+      return true;
+    }
+  }
+  return false;
+}
+
 async function save() {
   const a = evalExpr();
   if (!(a > 0)) return alert("Nhập số tiền lớn hơn 0");
   const isNew = !E;
   const catVal = ($("ct").value && $("ct").value !== ADD_CAT_VAL) ? $("ct").value : ((cats[0] && cats[0].name) || "Linh tinh");
   const noteVal = $("nt").value.trim();
+  const dateVal = $("dt").value || today();
+  const mKey = dateVal.slice(0, 7);
+
+  const prevMonthSum = isNew ? sumWhere(x => x.d.slice(0, 7) === mKey) : 0;
+  const prevCatSum = isNew ? sumWhere(x => x.d.slice(0, 7) === mKey && x.c === catVal) : 0;
+
   const r = E ? { ...E } : { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 8), ts: Date.now() };
-  Object.assign(r, { a, n: noteVal, c: catVal, d: $("dt").value || today(), p: PH || null });
+  Object.assign(r, { a, n: noteVal, c: catVal, d: dateVal, p: PH || null });
   try { await put(r); } catch { return alert("Không lưu được. Bộ nhớ trình duyệt có thể đã đầy."); }
+
+  if (pendingPlanId) {
+    const pItem = planned.find(x => x.id === pendingPlanId);
+    if (pItem) {
+      pItem.status = "done";
+      pItem.actualAmount = a;
+      pItem.linkedExpenseId = r.id;
+      pItem.doneAt = Date.now();
+      persistPlanned();
+    }
+    pendingPlanId = null;
+    $("ef-plan-banner").hidden = true;
+  }
+
   $("f").close();
   await load();
-  if (isNew) showRoastFeedback(catVal, a, noteVal);
+
+  if (isNew) {
+    const alerted = checkBudgetThresholdAlert(mKey, catVal, prevMonthSum, prevMonthSum + a, prevCatSum, prevCatSum + a);
+    if (!alerted) showRoastFeedback(catVal, a, noteVal);
+  }
 }
 
 /* ---------- Detail / Viewer ---------- */
 let dayViewerItems = [], dayViewerIdx = -1;
-
 function fmtFullDate(d, ts) {
   const [y, m, day] = d.split("-").map(Number);
   let timeStr = "";
@@ -1851,12 +2435,10 @@ function fmtFullDate(d, ts) {
   }
   return `${timeStr}ngày ${day} tháng ${m}, ${y}`;
 }
-
 function renderViewerItem(item, dir) {
   if (!item) return;
   V = item;
   if (viUrl) { URL.revokeObjectURL(viUrl); viUrl = null; }
-
   const stage = $("vd-stage");
   if (dir) {
     stage.style.transition = "none";
@@ -1870,27 +2452,20 @@ function renderViewerItem(item, dir) {
     stage.style.transform = "";
     stage.style.opacity = "1";
   }
-
   const hasPhoto = Boolean(V.p);
   $("vi").hidden = $("vd-scrim").hidden = !hasPhoto;
   $("vd-noimg").hidden = hasPhoto;
-  if (hasPhoto) {
-    viUrl = URL.createObjectURL(V.p);
-    $("vi").src = viUrl;
-  }
-
+  if (hasPhoto) { viUrl = URL.createObjectURL(V.p); $("vi").src = viUrl; }
   $("vd-time").textContent = `📅 ${fmtFullDate(V.d, V.ts)}`;
   $("vd-cat").textContent = formatCatDisplay(V.c);
   $("vd-amt").textContent = numFmt(V.a);
   $("vd-note").textContent = V.n || "Không ghi chú";
-
   const totalInDay = dayViewerItems.length || 1;
   const pos = dayViewerIdx >= 0 ? dayViewerIdx + 1 : 1;
   $("vd-counter").textContent = `🖼️ ${pos}/${totalInDay}`;
   $("vd-prev").disabled = dayViewerIdx <= 0;
   $("vd-next").disabled = dayViewerIdx < 0 || dayViewerIdx >= dayViewerItems.length - 1;
 }
-
 function showItem(id, dir = 0) {
   const target = list.find(x => x.id === id);
   if (!target) return;
@@ -1899,7 +2474,6 @@ function showItem(id, dir = 0) {
   renderViewerItem(target, dir);
   if (!$("v").open) $("v").showModal();
 }
-
 function stepDayItem(delta) {
   const nextIdx = dayViewerIdx + delta;
   if (nextIdx < 0 || nextIdx >= dayViewerItems.length) return;
@@ -1914,7 +2488,6 @@ $("vd-stage").addEventListener("touchstart", e => {
   swipeStartY = e.touches[0].clientY;
   swiping = true;
 }, { passive: true });
-
 $("vd-stage").addEventListener("touchmove", e => {
   if (!swiping || e.touches.length !== 1) return;
   const dx = e.touches[0].clientX - swipeStartX;
@@ -1924,25 +2497,29 @@ $("vd-stage").addEventListener("touchmove", e => {
     $("vd-stage").style.transform = `translateX(${dx * 0.35}px)`;
   }
 }, { passive: true });
-
 $("vd-stage").addEventListener("touchend", e => {
   if (!swiping) return;
   swiping = false;
-  const endX = e.changedTouches[0].clientX;
-  const dx = endX - swipeStartX;
+  const dx = e.changedTouches[0].clientX - swipeStartX;
   $("vd-stage").style.transition = "transform .2s ease,opacity .2s ease";
   $("vd-stage").style.transform = "translateX(0)";
-  if (Math.abs(dx) > 48) {
-    if (dx < 0) stepDayItem(1);
-    else stepDayItem(-1);
-  }
+  if (Math.abs(dx) > 48) { if (dx < 0) stepDayItem(1); else stepDayItem(-1); }
 }, { passive: true });
 
-/* ---------- Backup ---------- */
+/* ---------- Backup v3 (Backward compatible v1/v2) ---------- */
 const toDataURL = b => new Promise(ok => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(b); });
 async function exportData() {
   const items = await Promise.all(list.map(async x => ({ ...x, p: x.p ? await toDataURL(x.p) : null })));
-  const blob = new Blob([JSON.stringify({ v: 2, cats, items })], { type: "application/json" });
+  const payload = {
+    v: 3,
+    cats,
+    items,
+    planned,
+    budgets,
+    skippedRecurring,
+    theme: { mode: themeMode, palette: themePaletteId }
+  };
+  const blob = new Blob([JSON.stringify(payload)], { type: "application/json" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob); a.download = `chitieu-${today()}.json`; a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
@@ -1951,13 +2528,30 @@ async function importData(file) {
   try {
     const data = JSON.parse(await file.text());
     if (!Array.isArray(data.items)) throw 0;
-    if (!confirm(`Nhập ${data.items.length} khoản chi? Khoản trùng sẽ được ghi đè.`)) return;
+    const planCount = Array.isArray(data.planned) ? data.planned.length : 0;
+    if (!confirm(`Nhập ${data.items.length} khoản chi${planCount ? ` và ${planCount} khoản dự chi` : ""}? Khoản trùng sẽ được ghi đè.`)) return;
     if (Array.isArray(data.cats) && data.cats.length) {
       cats = data.cats.filter(c => c && typeof c.name === "string" && c.name.trim()).map(c => ({
         name: c.name.trim(),
         icon: (typeof c.icon === "string" && c.icon.trim()) ? c.icon.trim() : "📌"
       }));
       persistCats();
+    }
+    if (Array.isArray(data.planned)) {
+      planned = data.planned;
+      if (data.skippedRecurring && typeof data.skippedRecurring === "object") skippedRecurring = data.skippedRecurring;
+      persistPlanned();
+    }
+    if (data.budgets && typeof data.budgets === "object") {
+      budgets = {
+        defaultMonthly: Number(data.budgets.defaultMonthly) > 0 ? Math.round(Number(data.budgets.defaultMonthly)) : 0,
+        categories: (data.budgets.categories && typeof data.budgets.categories === "object") ? data.budgets.categories : {}
+      };
+      persistBudgets();
+    }
+    if (data.theme && typeof data.theme === "object") {
+      if (data.theme.mode === "light" || data.theme.mode === "dark") setThemeMode(data.theme.mode);
+      if (data.theme.palette) setThemePalette(data.theme.palette);
     }
     for (const x of data.items) {
       if (!x.id || !(x.a > 0) || !x.d) continue;
@@ -1981,27 +2575,18 @@ async function checkCamPermission() {
     camPermState = st.state;
     st.onchange = () => { camPermState = st.state; };
     return st.state;
-  } catch {
-    return "unknown";
-  }
+  } catch { return "unknown"; }
 }
-
 async function camStart(deviceId) {
   camStop(); $("ce").hidden = true;
   const perm = await checkCamPermission();
-  if (perm === "denied") {
-    $("ce").hidden = false;
-    return false;
-  }
+  if (perm === "denied") { $("ce").hidden = false; return false; }
   const v = { width: { ideal: 1920 }, height: { ideal: 1920 } };
   if (deviceId) v.deviceId = { exact: deviceId }; else v.facingMode = { ideal: cam.facing };
   try {
     cam.stream = await navigator.mediaDevices.getUserMedia({ video: v, audio: false });
     camPermState = "granted";
-  } catch {
-    $("ce").hidden = false;
-    return false;
-  }
+  } catch { $("ce").hidden = false; return false; }
   $("cv").srcObject = cam.stream; $("cv").play().catch(() => {});
   cam.cap = track().getCapabilities ? track().getCapabilities() : {};
   cam.torch = false; $("fl").classList.remove("act"); $("fl").hidden = !cam.cap.torch;
@@ -2069,18 +2654,34 @@ $("fl").onclick = async () => {
 /* ---------- Events ---------- */
 $("roast-close").onclick = hideRoastFeedback;
 $("tl").onclick = () => { tab = "l"; render(); };
+$("tp").onclick = () => { tab = "p"; render(); };
 $("ts").onclick = () => { tab = "s"; render(); };
 $("tb").onclick = () => { tab = "b"; render(); };
 $("o").onclick = () => { prepareForm(); openCam(); };
-$("x").onclick = () => $("f").close();
-$("sv").onclick = e => {
-  e.stopPropagation();
-  save();
-};
+$("x").onclick = () => { pendingPlanId = null; $("ef-plan-banner").hidden = true; $("f").close(); };
+$("sv").onclick = e => { e.stopPropagation(); save(); };
 $("c").onclick = openCam;
 $("g").onclick = () => $("gal").click();
 $("cam").onchange = $("gal").onchange = pick;
 $("rp").onclick = () => setPhoto(null);
+
+bindLiveMoneyFormat($("pl-amt"));
+bindLiveMoneyFormat($("bud-month-inp"));
+$("pl-quick").onclick = e => {
+  const b = e.target.closest("button[data-q]");
+  if (b) $("pl-amt").value = numFmt(Number(b.dataset.q));
+};
+$("bud-quick").onclick = e => {
+  const b = e.target.closest("button[data-q]");
+  if (!b) return;
+  const v = Number(b.dataset.q);
+  $("bud-month-inp").value = v > 0 ? numFmt(v) : "";
+};
+$("pmgr-close").onclick = $("pl-cancel").onclick = () => $("pmgr").close();
+$("pl-save").onclick = savePlanModal;
+$("bmgr-close").onclick = $("bmgr-cancel").onclick = () => $("bmgr").close();
+$("bmgr-save").onclick = saveBudgetModal;
+
 let prevCatVal = (cats[0] && cats[0].name) || "Linh tinh";
 $("ct").addEventListener("focus", () => {
   if ($("ct").value && $("ct").value !== ADD_CAT_VAL) prevCatVal = $("ct").value;
@@ -2104,12 +2705,8 @@ $("acc-av-file").onchange = async e => {
   const file = e.target.files[0];
   e.target.value = "";
   if (!file) return;
-  try {
-    const dataUrl = await fileToAvatarDataUrl(file);
-    saveAvatarDataUrl(dataUrl);
-  } catch {
-    alert("Không đọc được ảnh avatar này.");
-  }
+  try { saveAvatarDataUrl(await fileToAvatarDataUrl(file)); }
+  catch { alert("Không đọc được ảnh avatar này."); }
 };
 $("amgr-close").onclick = () => $("amgr").close();
 $("acc-save-btn").onclick = () => { saveUserName($("acc-name-inp").value); $("amgr").close(); };
@@ -2120,10 +2717,7 @@ $("acc-name-inp").addEventListener("keydown", e => {
 $("cmgr-close").onclick = () => $("cmgr").close();
 $("add-cat-btn").onclick = addCategory;
 $("new-cat-name").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); addCategory(); } });
-$("new-cat-icon-btn").onclick = () => {
-  pickerTarget = { type: "new" };
-  renderIconPicker();
-};
+$("new-cat-icon-btn").onclick = () => { pickerTarget = { type: "new" }; renderIconPicker(); };
 $("icon-picker-grid").onclick = e => {
   const b = e.target.closest(".icon-opt[data-ic]");
   if (b) applyPickedIcon(b.dataset.ic);
@@ -2132,12 +2726,7 @@ $("cat-list").onclick = e => {
   const row = e.target.closest(".cat-item");
   if (!row) return;
   const idx = Number(row.dataset.idx);
-  const iconBtn = e.target.closest(".cat-item-icon-btn");
-  if (iconBtn) {
-    pickerTarget = { type: "row", idx };
-    renderIconPicker();
-    return;
-  }
+  if (e.target.closest(".cat-item-icon-btn")) { pickerTarget = { type: "row", idx }; renderIconPicker(); return; }
   const btn = e.target.closest("button[data-act]");
   if (!btn) return;
   if (btn.dataset.act === "save") saveCategoryRow(idx, row);
@@ -2146,48 +2735,33 @@ $("cat-list").onclick = e => {
 $("f").addEventListener("gesturestart", e => e.preventDefault(), { passive: false });
 $("f").addEventListener("dblclick", e => e.preventDefault());
 
-let activeKeyEl = null;
-let lastPointerPressAt = 0;
-
+let activeKeyEl = null, lastPointerPressAt = 0;
 function clearActiveKey() {
-  if (activeKeyEl) {
-    activeKeyEl.classList.remove("is-down");
-    activeKeyEl = null;
-  }
+  if (activeKeyEl) { activeKeyEl.classList.remove("is-down"); activeKeyEl = null; }
 }
-
 $("keypad").addEventListener("pointerdown", e => {
   const btn = e.target.closest("button.ef-key");
   if (!btn) return;
-  if (document.activeElement && typeof document.activeElement.blur === "function") {
-    document.activeElement.blur();
-  }
+  if (document.activeElement && typeof document.activeElement.blur === "function") document.activeElement.blur();
   e.preventDefault();
   clearActiveKey();
   activeKeyEl = btn;
   btn.classList.add("is-down");
   lastPointerPressAt = Date.now();
-  if (btn.id === "sv") {
-    save();
-  } else if (btn.dataset.k) {
-    pressKey(btn.dataset.k);
-  }
+  if (btn.id === "sv") save();
+  else if (btn.dataset.k) pressKey(btn.dataset.k);
 });
-
 $("keypad").addEventListener("pointerup", clearActiveKey);
 $("keypad").addEventListener("pointercancel", clearActiveKey);
 $("keypad").addEventListener("pointerleave", clearActiveKey);
-
 $("keypad").addEventListener("click", e => {
-  if (Date.now() - lastPointerPressAt < 450) {
-    e.preventDefault();
-    return;
-  }
+  if (Date.now() - lastPointerPressAt < 450) { e.preventDefault(); return; }
   const btn = e.target.closest("button.ef-key");
   if (!btn) return;
   if (btn.id === "sv") save();
   else if (btn.dataset.k) pressKey(btn.dataset.k);
 });
+
 $("cl").onclick = () => $("v").close();
 $("vd-prev").onclick = () => stepDayItem(-1);
 $("vd-next").onclick = () => stepDayItem(1);
@@ -2199,14 +2773,26 @@ $("del").onclick = async () => {
 $("imp").onchange = e => { const f = e.target.files[0]; e.target.value = ""; if (f) importData(f); };
 
 $("a").onclick = e => {
+  if (e.target.id === "cal-go-today") { cur = today().slice(0, 7); return render(); }
   const cday = e.target.closest(".cday");
   if (cday) {
     const d = cday.dataset.day;
-    const hasItems = list.some(x => x.d === d);
-    if (hasItems) return openDayGallery(d);
+    if (list.some(x => x.d === d)) return openDayGallery(d);
     prepareForm(null, d);
     return openCam();
   }
+  const pactBtn = e.target.closest("button[data-pact]");
+  if (pactBtn) {
+    const card = pactBtn.closest(".plan-card");
+    const pid = card && card.dataset.pid;
+    if (!pid) return;
+    if (pactBtn.dataset.pact === "pay") return payPlannedItem(pid);
+    if (pactBtn.dataset.pact === "edit") return openPlanModal(planned.find(x => x.id === pid));
+    if (pactBtn.dataset.pact === "undo") return undoPlannedItem(pid);
+    if (pactBtn.dataset.pact === "del") return deletePlannedItem(pid);
+  }
+  if (e.target.id === "open-plan-modal") return openPlanModal(null);
+  if (e.target.id === "open-budget-modal" || e.target.id === "open-budget-empty") return openBudgetModal();
   const modeBtn = e.target.closest("[data-theme-mode]");
   if (modeBtn) return setThemeMode(modeBtn.dataset.themeMode);
   const palBtn = e.target.closest("[data-palette-id]");
@@ -2224,6 +2810,25 @@ $("dg-grid").onclick = e => {
   if (card) showItem(card.dataset.id);
 };
 
+/* ---------- Service Worker (Instant Update) ---------- */
+function registerSW() {
+  if (!("serviceWorker" in navigator)) return;
+  const hadController = Boolean(navigator.serviceWorker.controller);
+  let reloaded = false;
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (hadController && !reloaded) {
+      reloaded = true;
+      location.reload();
+    }
+  });
+  navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(reg => {
+    reg.update().catch(() => {});
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") reg.update().catch(() => {});
+    });
+  }).catch(() => {});
+}
+
 /* ---------- Init ---------- */
 (async () => {
   applyTheme();
@@ -2234,7 +2839,7 @@ $("dg-grid").onclick = e => {
   if (navigator.storage?.persist) navigator.storage.persist();
   await checkCamPermission();
   await load();
-  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+  registerSW();
 })();
 </script>
 </body>
