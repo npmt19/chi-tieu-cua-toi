@@ -441,7 +441,7 @@ input,select{width:100%;margin:6px 0;padding:12px 13px;border:1px solid var(--bo
       <div class="hs-v" id="p-val">0 đ</div>
     </div>
     <div class="hero-stat is-accent">
-      <div class="hs-l">Dự phóng</div>
+      <div class="hs-l">Dự phòng</div>
       <div class="hs-v" id="f-val">0 đ</div>
     </div>
   </div>
@@ -1651,7 +1651,7 @@ function renderPlannedTab() {
       </div>
       <div class="bud-legend">
         <span><i class="bud-dot" style="background:var(--accent)"></i>Đã chi ${Math.round(spentPct)}%</span>
-        <span><i class="bud-dot" style="background:var(--accent-hi);opacity:.55"></i>Dự phóng ${Math.round(totalPct)}%</span>
+        <span><i class="bud-dot" style="background:var(--accent-hi);opacity:.55"></i>Dự phòng ${Math.round(totalPct)}%</span>
         <span style="margin-left:auto;font-weight:700;color:var(--ink-2)">Hạn mức: ${mo(limit)}</span>
       </div>`;
   } else {
@@ -1659,7 +1659,7 @@ function renderPlannedTab() {
       <div class="bud-kpis">
         <div class="bud-kpi"><div class="bk-l">Đã chi</div><div class="bk-v">${shortMoney(spentTotal)}</div></div>
         <div class="bud-kpi"><div class="bk-l">Dự chi còn</div><div class="bk-v">${shortMoney(pendingTotal)}</div></div>
-        <div class="bud-kpi"><div class="bk-l">Dự phóng</div><div class="bk-v">${shortMoney(projectedTotal)}</div></div>
+        <div class="bud-kpi"><div class="bk-l">Dự phòng</div><div class="bk-v">${shortMoney(projectedTotal)}</div></div>
       </div>
       <div class="row" style="margin-top:4px"><button type="button" id="open-budget-empty" class="on">Đặt hạn mức tháng</button></div>`;
   }
